@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>习概期末刷题 · 手机极速版</title>
+<style>
+:root {
+  --bg: #f5f4ef;
+  --surface: #ffffff;
+  --surface-alt: #f0eee8;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #e4e2da;
+  --accent: #c83e37;
+  --accent-soft: #fef2f2;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --shadow: 0 3px 14px rgba(15, 23, 42, 0.06);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #162033;
+  --surface-alt: #1f2d45;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #2c3b55;
+  --accent: #f87171;
+  --accent-soft: rgba(248, 113, 113, 0.16);
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.16);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.16);
+  --blue: #60a5fa;
+  --blue-soft: rgba(96, 165, 250, 0.16);
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+* {
+  box-sizing: border-box;
+  margin: 0; padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html, body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  line-height: 1.6;
+  font-size: 15px;
+  touch-action: manipulation;
+  overscroll-behavior-y: none;
+}
+button, select { font-family: inherit; color: inherit; font-size: inherit; }
+button { border: none; background: none; cursor: pointer; }
+
+/* Fixed Top Header */
+.m-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  padding-top: var(--safe-t);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.m-header-top {
+  height: 48px; padding: 0 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.m-seg {
+  display: flex; background: var(--surface-alt); border-radius: 10px; padding: 3px; gap: 2px;
+}
+.m-seg-btn {
+  padding: 5px 11px; border-radius: 8px; font-size: 13px; font-weight: 700;
+  color: var(--text-muted); transition: all 0.14s; white-space: nowrap;
+}
+.m-seg-btn.active { background: var(--accent); color: #fff; box-shadow: 0 2px 6px rgba(200,62,55,0.28); }
+.m-top-right { display: flex; align-items: center; gap: 6px; }
+.m-icon-btn {
+  height: 34px; padding: 0 10px; border-radius: 9px; font-size: 13px; font-weight: 600;
+  background: var(--surface-alt); border: 1px solid var(--border);
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.m-icon-btn.on { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+
+/* Thin progress track */
+.m-prog-track { height: 3px; background: var(--surface-alt); width: 100%; }
+.m-prog-fill { height: 100%; background: var(--ok); transition: width 0.25s ease; }
+
+/* Sub-toolbar (Quick toggles) */
+.m-subbar {
+  padding: 6px 12px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  font-size: 12.5px; overflow-x: auto; scrollbar-width: none;
+}
+.m-subbar::-webkit-scrollbar { display: none; }
+.m-pills { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.m-pill {
+  padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text-muted);
+  white-space: nowrap;
+}
+.m-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.m-pill.blue-on { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+.m-pill.ok-on { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+
+/* Main Scroll Area */
+.m-main {
+  max-width: 640px; margin: 0 auto;
+  padding: calc(92px + var(--safe-t)) 12px calc(86px + var(--safe-b));
+  min-height: 100vh;
+}
+
+/* Question Card */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 16px;
+  box-shadow: var(--shadow);
+}
+.q-top-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 12px;
+}
+.q-tags { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.tag {
+  font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 6px;
+  background: var(--surface-alt); color: var(--text-muted);
+}
+.tag.ch { background: var(--blue-soft); color: var(--blue); }
+.tag.ok { background: var(--ok-soft); color: var(--ok); }
+.tag.bad { background: var(--accent-soft); color: var(--accent); }
+.q-counter { font-size: 13px; font-weight: 700; color: var(--text-muted); flex-shrink: 0; }
+
+.q-stem {
+  font-size: 17.5px; font-weight: 700; line-height: 1.72;
+  margin-bottom: 18px; letter-spacing: 0.15px;
+}
+
+/* Instant-tap Blank Slot inside stem */
+.blank-slot {
+  display: inline-block; min-width: 72px; text-align: center;
+  padding: 1px 10px; margin: 0 3px; border-radius: 8px;
+  border-bottom: 2.5px solid var(--accent);
+  background: var(--accent-soft); color: var(--accent);
+  font-weight: 800; font-size: 16px; vertical-align: baseline;
+  transition: all 0.16s;
+}
+.blank-slot.ok {
+  border-bottom-color: var(--ok); background: var(--ok-soft); color: var(--ok);
+}
+.blank-slot.clickable { cursor: pointer; border: 1.5px dashed var(--accent); }
+.blank-slot.clickable.ok { border: 1.5px solid var(--ok); }
+
+/* Large Thumb-friendly Options */
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt {
+  width: 100%; min-height: 54px; padding: 13px 14px; border-radius: 13px;
+  border: 1.5px solid var(--border); background: var(--surface-alt);
+  display: flex; align-items: center; gap: 11px; text-align: left;
+  font-size: 15.5px; font-weight: 500; line-height: 1.5;
+  transition: transform 0.08s ease, background 0.14s, border-color 0.14s;
+}
+.opt:active:not(:disabled) { transform: scale(0.985); }
+.opt-badge {
+  flex-shrink: 0; width: 28px; height: 28px; border-radius: 9px;
+  background: var(--surface); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 13.5px; color: var(--text-muted);
+}
+.opt-mark { margin-left: auto; font-size: 17px; font-weight: 900; flex-shrink: 0; }
+
+/* Instant Feedback States */
+.opt.is-right {
+  background: var(--ok-soft); border-color: var(--ok); color: var(--text); font-weight: 600;
+}
+.opt.is-right .opt-badge { background: var(--ok); border-color: var(--ok); color: #fff; }
+.opt.is-right .opt-mark { color: var(--ok); }
+
+.opt.is-wrong {
+  background: var(--accent-soft); border-color: var(--accent); color: var(--text);
+}
+.opt.is-wrong .opt-badge { background: var(--accent); border-color: var(--accent); color: #fff; }
+.opt.is-wrong .opt-mark { color: var(--accent); }
+
+/* Instant Verdict Banner */
+.verdict {
+  margin-top: 14px; padding: 13px 14px; border-radius: 12px;
+  background: var(--surface-alt); border: 1px solid var(--border);
+  animation: fadeUp 0.16s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.verdict.ok { border-left: 4px solid var(--ok); }
+.verdict.bad { border-left: 4px solid var(--accent); }
+.verdict.info { border-left: 4px solid var(--blue); }
+.v-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 15px; font-weight: 800; margin-bottom: 6px;
+}
+.v-head .ok-t { color: var(--ok); }
+.v-head .bad-t { color: var(--accent); }
+.v-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+.v-tip {
+  font-size: 13.5px; line-height: 1.65; padding: 9px 11px; border-radius: 9px;
+  background: var(--surface); border: 1px solid var(--border);
+}
+.v-reset-btn {
+  margin-top: 12px; width: 100%; height: 46px; border-radius: 11px;
+  background: var(--accent); color: #fff; font-size: 15px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  box-shadow: 0 3px 10px rgba(200, 62, 55, 0.25);
+}
+.v-reset-btn:active { transform: scale(0.985); }
+.v-unarchive-btn {
+  margin-top: 10px; width: 100%; height: 40px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text-muted);
+  font-size: 13.5px; font-weight: 600;
+}
+
+/* Flashcard quick buttons */
+.flash-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.f-big-btn {
+  height: 50px; border-radius: 12px; font-size: 15px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.f-big-btn.ok { background: var(--ok); color: #fff; }
+.f-big-btn.bad { background: var(--accent-soft); color: var(--accent); border: 1.5px solid var(--accent); }
+.f-big-btn.reveal { grid-column: 1 / -1; background: var(--accent); color: #fff; }
+
+/* Fixed Bottom Thumb Bar */
+.m-bottom {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+  padding: 8px 12px calc(8px + var(--safe-b));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.05);
+}
+.m-bottom-inner {
+  max-width: 640px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 8px; align-items: center;
+}
+.b-btn {
+  height: 44px; border-radius: 12px; font-size: 14.5px; font-weight: 700;
+  background: var(--surface-alt); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 12px;
+}
+.b-btn:active:not(:disabled) { transform: scale(0.97); }
+.b-btn:disabled { opacity: 0.4; }
+.b-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.b-btn.starred { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+
+/* Bottom Sheet Drawer */
+.sheet-mask {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(15, 23, 42, 0.48);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.sheet {
+  width: 100%; max-width: 640px; max-height: 82vh;
+  background: var(--surface); border-radius: 20px 20px 0 0;
+  padding: 16px 16px calc(18px + var(--safe-b));
+  overflow-y: auto;
+  animation: slideUp 0.18s ease;
+}
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.sheet-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.sheet-title { font-size: 16px; font-weight: 800; }
+.sheet-filters { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.sheet-filters select {
+  width: 100%; height: 40px; padding: 0 10px; border-radius: 10px;
+  background: var(--surface-alt); border: 1px solid var(--border); font-size: 14px;
+}
+.sheet-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 10px; }
+.s-cell {
+  height: 38px; border-radius: 9px; font-size: 13px; font-weight: 700;
+  background: var(--surface-alt); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; position: relative;
+}
+.s-cell.cur { border: 2px solid var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.s-cell.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.s-cell.bad { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.s-cell.star::after { content: "★"; position: absolute; top: -4px; right: 0; font-size: 10px; color: var(--warn); }
+
+/* Analysis View */
+.ana-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+  padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.ana-card h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 10px; }
+.bar-item { padding: 7px 6px; border-radius: 8px; margin-bottom: 6px; cursor: pointer; }
+.bar-item:active { background: var(--surface-alt); }
+.bar-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; gap: 8px; }
+.bar-bg { height: 8px; background: var(--surface-alt); border-radius: 99px; overflow: hidden; }
+.bar-fg { height: 100%; background: var(--accent); border-radius: 99px; }
+.bar-fg.blue { background: var(--blue); }
+
+.cheat-item {
+  padding: 10px 12px; border-radius: 10px; background: var(--surface-alt);
+  margin-bottom: 8px; font-size: 13.5px; line-height: 1.6;
+}
+.cheat-item b { color: var(--accent); }
+
+.empty-box {
+  text-align: center; padding: 48px 18px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 16px; color: var(--text-muted);
+}
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="m-header">
+  <div class="m-header-top">
+    <div class="m-seg">
+      <button class="m-seg-btn active" data-tab="wrong" onclick="switchTab('wrong')">错题 <span id="cntW">0</span></button>
+      <button class="m-seg-btn" data-tab="fill" onclick="switchTab('fill')">填空 <span id="cntF">0</span></button>
+      <button class="m-seg-btn" data-tab="ana" onclick="switchTab('ana')">规律</button>
+    </div>
+    <div class="m-top-right">
+      <button class="m-icon-btn on" id="autoNextBtn" onclick="toggleAutoNext()" title="做对后自动归档并切下一题">⚡自动切</button>
+      <button class="m-icon-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+    </div>
+  </div>
+  <div class="m-prog-track"><div class="m-prog-fill" id="topProg" style="width:0%"></div></div>
+  <div class="m-subbar" id="subBar"></div>
+</header>
+
+<main class="m-main" id="mainHost"></main>
+
+<footer class="m-bottom" id="bottomBar">
+  <div class="m-bottom-inner">
+    <button class="b-btn" id="prevBtn" onclick="step(-1)">‹ 上一题</button>
+    <button class="b-btn" id="starBtn" onclick="toggleStar()">☆</button>
+    <button class="b-btn" onclick="openSheet()">☷ 题卡</button>
+    <button class="b-btn primary" id="nextBtn" onclick="step(1)">下一题 ›</button>
+  </div>
+</footer>
+
+<div class="sheet-mask hidden" id="sheetMask" onclick="closeSheet(event)">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sheet-head">
+      <span class="sheet-title" id="sheetTitle">题卡与筛选</span>
+      <div style="display:flex;gap:8px">
+        <button class="m-pill" onclick="resetAllProgress()">重置进度</button>
+        <button class="m-pill" onclick="closeSheet()">关闭</button>
+      </div>
+    </div>
+    <div class="sheet-filters" id="sheetFilters"></div>
+    <div style="font-size:12px;color:var(--text-muted);display:flex;justify-content:space-between">
+      <span>绿=做对已归档 · 红=曾错待重做 · ★=重点</span>
+      <span id="sheetStat"></span>
+    </div>
+    <div class="sheet-grid" id="sheetGrid"></div>
+  </div>
+</div>
+
+<script>
+const INITIAL_DATA = {"meta": {"sources": ["模拟题一", "模拟题二"]}, "wrong_questions": [{"id": "p1_q38", "source": "模拟题一", "qnum": 38, "qtype": "单选题", "score": 1, "page": 50, "stem": "实现中华民族伟大复兴是一个接续推进的历史过程。改革开放之初，我们党在设计我国社会主义现代化蓝图时，结合中国实际提出从解决温饱、实现小康进而基本实现现代化的（）发展战略。", "options": {"A": "全面建设小康社会", "B": "社会主义工业化", "C": "“两步走”", "D": "“三步走”"}, "user_answer": "B", "correct_answer": "D", "orig_analysis": "", "chapter": "第二章 以中国式现代化全面推进中华民族伟大复兴", "error_type": "时间节点与历史分期混淆", "tip": "改革开放之初（1987年党的十三大正式确立）提出“三步走”战略：①解决温饱→②达到小康→③基本实现现代化；“两步走”是新时代（十九大/二十大）2020-2035-本世纪中叶的安排。"}, {"id": "p1_q49", "source": "模拟题一", "qnum": 49, "qtype": "单选题", "score": 1, "page": 49, "stem": "随着科学社会主义在21世纪的中国焕发新的蓬勃生机，（）正成为振兴世界社会主义的中流砥柱。", "options": {"A": "中国特色社会主义", "B": "毛泽东思想", "C": "邓小平理论", "D": "习近平新时代中国特色社会主义思想"}, "user_answer": "D", "correct_answer": "A", "orig_analysis": "", "chapter": "第一章 新时代坚持和发展中国特色社会主义", "error_type": "热词/大词惯性吸附", "tip": "注意主语层级：题干讲的是“科学社会主义在21世纪的中国焕发新的蓬勃生机”，对应的是作为道路/制度/实践整体的“中国特色社会主义”，而非单个指导思想。"}, {"id": "p1_q54", "source": "模拟题一", "qnum": 54, "qtype": "单选题", "score": 1, "page": 48, "stem": "党的十九大把习近平新时代中国特色社会主义思想确立为（）。", "options": {"A": "党的根本路线", "B": "社会发展的指南针", "C": "党中央的核心思想", "D": "党必须长期坚持的指导思想"}, "user_answer": "C", "correct_answer": "D", "orig_analysis": "", "chapter": "导论", "error_type": "固定官方表述记混", "tip": "规范表述：党的十九大把习近平新时代中国特色社会主义思想确立为“党必须长期坚持的指导思想”并庄严写入党章（与第92题联动记忆）。"}, {"id": "p1_q57", "source": "模拟题一", "qnum": 57, "qtype": "单选题", "score": 1, "page": 47, "stem": "毛泽东在1949年党的七届二中全会报告中，已经提出解决建立独立的完整的工业体系问题，该报告发表于下列哪个历史时期？（）", "options": {"A": "新民主主义革命时期", "B": "社会主义革命和建设时期", "C": "改革开放和社会主义现代化建设新时期", "D": "中国特色社会主义新时代"}, "user_answer": "B", "correct_answer": "A", "orig_analysis": "1949年3月尚处于新民主主义革命时期，中华人民共和国于同年10月成立，新中国成立后的工业体系建设不能与这一报告的提出时间混淆。", "chapter": "第二章 以中国式现代化全面推进中华民族伟大复兴", "error_type": "时间节点与历史分期混淆", "tip": "牢记1949年10月1日分水岭：1949年3月七届二中全会在建国前，属“新民主主义革命时期”；建国后到1978年才属“社会主义革命和建设时期”（对照第131题）。"}, {"id": "p1_q58", "source": "模拟题一", "qnum": 58, "qtype": "单选题", "score": 1, "page": 47, "stem": "世界百年未有之大变局正在加速演变，（）仍然是时代主题，但是不稳定不确定性更加突出。", "options": {"A": "发展与共享", "B": "和平与融合", "C": "和平与发展", "D": "开放与包容"}, "user_answer": "D", "correct_answer": "C", "orig_analysis": "", "chapter": "第十六章 中国特色大国外交和推动构建人类命运共同体", "error_type": "固定官方表述记混", "tip": "教材恒定判断：“和平与发展”仍然是时代主题，不要被看似新潮的“开放与包容”带偏。"}, {"id": "p1_q61", "source": "模拟题一", "qnum": 61, "qtype": "单选题", "score": 1, "page": 46, "stem": "《中国共产党章程》规定，党的最高领导机关是党的（）。", "options": {"A": "中央政治局常务委员会", "B": "中央政治局", "C": "全国代表大会和它所产生的中央委员会", "D": "中央委员会"}, "user_answer": "D", "correct_answer": "C", "orig_analysis": "", "chapter": "第三章 坚持党的全面领导", "error_type": "审题与选项完整性疏漏", "tip": "党章明确规定：党的最高领导机关是“党的全国代表大会和它所产生的中央委员会”，缺一不可，不能只选中央委员会。"}, {"id": "p1_q72", "source": "模拟题一", "qnum": 72, "qtype": "单选题", "score": 1, "page": 45, "stem": "维护党中央权威和集中统一领导，最关键的要求是（）。", "options": {"A": "把地方和部门利益置于党中央决策部署之上", "B": "以部门党组织代替党中央行使集中统一领导职责", "C": "坚决维护习近平同志党中央的核心、全党的核心地位", "D": "以个别党员的意见代替党的集体决定"}, "user_answer": "B", "correct_answer": "C", "orig_analysis": "", "chapter": "第三章 坚持党的全面领导", "error_type": "审题与选项完整性疏漏", "tip": "B项“以部门党组织代替党中央”本身就是错误表述（属于扫读过快踩坑）；最关键要求是坚决维护习近平总书记党中央的核心、全党的核心地位。"}, {"id": "p1_q75", "source": "模拟题一", "qnum": 75, "qtype": "单选题", "score": 1, "page": 44, "stem": "习近平总书记指出：“现代化的最终目标是实现（）。”", "options": {"A": "人自由而全面的发展", "B": "社会主义现代化强国目标", "C": "共同富裕", "D": "中华民族伟大复兴"}, "user_answer": "C", "correct_answer": "A", "orig_analysis": "", "chapter": "第二章 以中国式现代化全面推进中华民族伟大复兴", "error_type": "同章姊妹概念/定位混淆", "tip": "精准区分：共同富裕是“中国特色社会主义的本质要求、中国式现代化的重要特征”；而“现代化的最终目标”是马克思主义的终极价值追求——“人自由而全面的发展”。"}, {"id": "p1_q78", "source": "模拟题一", "qnum": 78, "qtype": "单选题", "score": 1, "page": 43, "stem": "（）是中国社会主义民主政治的特有形式和独特优势，是党的群众路线在政治领域的重要体现。", "options": {"A": "社会主义市场经济体制", "B": "民主集中制", "C": "协商民主", "D": "新发展理念"}, "user_answer": "B", "correct_answer": "C", "orig_analysis": "", "chapter": "第八章 发展全过程人民民主", "error_type": "同章姊妹概念/定位混淆", "tip": "第八章高频金句：看到“特有形式和独特优势”“群众路线在政治领域的重要体现”→秒选“协商民主”。民主集中制是党的根本组织原则和领导制度。"}, {"id": "p1_q92", "source": "模拟题一", "qnum": 92, "qtype": "单选题", "score": 1, "page": 42, "stem": "（）通过了关于《中国共产党章程（修正案）》的决议，把习近平新时代中国特色社会主义思想写入党章。", "options": {"A": "党的十七大", "B": "党的十八大", "C": "党的十九大", "D": "党的二十大"}, "user_answer": "D", "correct_answer": "C", "orig_analysis": "", "chapter": "导论", "error_type": "时间节点与历史分期混淆", "tip": "2017年党的十九大将习近平新时代中国特色社会主义思想确立为指导思想并写入党章；2018年十三届全国人大一次会议写入宪法。"}, {"id": "p1_q98", "source": "模拟题一", "qnum": 98, "qtype": "单选题", "score": 1, "page": 41, "stem": "马克思、恩格斯在创建和领导无产阶级政党的实践中，明确提出无产阶级政党不是自由松散的俱乐部，而是肩负重大历史使命的新型政党，必须维护党的权威。这段材料主要体现出（）。", "options": {"A": "维护党中央权威和集中统一领导，是一个成熟的马克思主义执政党的重大建党原则", "B": "强调党的纪律性，是马克思主义政党区别于其他政党的本质特征", "C": "维护党的权威只需强调个人服从，无须形成统一的路线方针政策", "D": "马克思主义政党只要维护党的权威就能完成历史使命"}, "user_answer": "B", "correct_answer": "A", "orig_analysis": "", "chapter": "第三章 坚持党的全面领导", "error_type": "固定官方表述记混", "tip": "紧扣题干关键词“维护党的权威”→对应第三章原句“维护党中央权威和集中统一领导，是一个成熟的马克思主义执政党的重大建党原则”。另外，党区别于其他政党的显著标志是“人民立场”（见填空500）或“勇于自我革命”，而非B项。"}, {"id": "p1_q99", "source": "模拟题一", "qnum": 99, "qtype": "单选题", "score": 1, "page": 41, "stem": "坚定制度自信，就是坚信（）是当代中国发展进步的根本制度保障，是具有明显制度优势、强大自我完善能力的先进制度。", "options": {"A": "人民代表大会制度", "B": "民主集中制", "C": "中国特色社会主义制度", "D": "党的领导"}, "user_answer": "A", "correct_answer": "C", "orig_analysis": "", "chapter": "第一章 新时代坚持和发展中国特色社会主义", "error_type": "同章姊妹概念/定位混淆", "tip": "层级区分：“制度自信”对应的是顶层的“中国特色社会主义制度”（根本制度保障）；人民代表大会制度是“根本政治制度”。"}, {"id": "p1_q101", "source": "模拟题一", "qnum": 101, "qtype": "单选题", "score": 1, "page": 40, "stem": "全面深化改革必须坚持和完善繁荣发展社会主义先进文化的制度，确立和坚持（）在意识形态领域指导地位的根本制度。", "options": {"A": "中国特色社会主义", "B": "空想社会主义", "C": "马克思主义", "D": "自由主义"}, "user_answer": "A", "correct_answer": "C", "orig_analysis": "", "chapter": "第五章 全面深化改革开放", "error_type": "热词/大词惯性吸附", "tip": "固定制度表述：“坚持马克思主义在意识形态领域指导地位的根本制度”（党的十九届四中全会明确确立）。"}, {"id": "p1_q103", "source": "模拟题一", "qnum": 103, "qtype": "单选题", "score": 1, "page": 39, "stem": "2023年3月5日，习近平总书记在参加十四届全国人大一次会议江苏代表团审议时强调：“（）是全面建设社会主义现代化国家的首要任务，是新时代我国发展壮大的必由之路。”", "options": {"A": "高质量发展", "B": "中国特色社会主义", "C": "坚持党的全面领导", "D": "团结奋斗"}, "user_answer": "C", "correct_answer": "A", "orig_analysis": "", "chapter": "第六章 推动高质量发展", "error_type": "热词/大词惯性吸附", "tip": "二十大及教材核心定性：看到“全面建设社会主义现代化国家的首要任务”→无条件选“高质量发展”！不要一见到“坚持党的全面领导”就默认它是答案。"}, {"id": "p1_q104", "source": "模拟题一", "qnum": 104, "qtype": "单选题", "score": 1, "page": 39, "stem": "改革开放以来特别是加入世界贸易组织后，我国深度参与国际分工，融入国际大循环，形成市场和资源（）的发展格局，对我们抓住经济全球化机遇快速提升经济实力、改善人民生活发挥了重要作用。", "options": {"A": "“全产业链自主可控”", "B": "“内外循环并重”", "C": "“两头在外”", "D": "“以内需为主”"}, "user_answer": "B", "correct_answer": "C", "orig_analysis": "", "chapter": "第六章 推动高质量发展", "error_type": "时间节点与历史分期混淆", "tip": "注意时态！题干说的是“入世后、融入国际大循环”的历史阶段，当时形成了市场和资源“两头在外”（原料和市场都在国外）的格局；正因国际环境变化，新时代才转向“以国内大循环为主体、国内国际双循环相互促进”。"}, {"id": "p1_q108", "source": "模拟题一", "qnum": 108, "qtype": "单选题", "score": 1, "page": 38, "stem": "从教育大国迈向教育强国，必须以改革创新为动力。教材概括的三个要求依次是：主动（）、有力（）、奋力（）。", "options": {"A": "超前布局；应对变局；开拓新局", "B": "应对变局；开拓新局；超前布局", "C": "开拓新局；超前布局；应对变局", "D": "超前布局；回避变局；维持旧局"}, "user_answer": "C", "correct_answer": "A", "orig_analysis": "", "chapter": "第七章 社会主义现代化建设的教育、科技、人才战略", "error_type": "固定官方表述记混", "tip": "按动词搭配+时间逻辑记：先【主动】超前布局（未雨绸缪）→再【有力】应对变局（化解风险）→终【奋力】开拓新局（开创新面）。口诀：主超、有应、奋开。"}, {"id": "p1_q114", "source": "模拟题一", "qnum": 114, "qtype": "单选题", "score": 1, "page": 37, "stem": "党的十八大以来，以习近平同志为核心的党中央坚持马克思主义的立场观点方法，从社会主义实践的历史经验和中国特色社会主义发展的现实需要出发，把（）作为“四个全面”战略布局中具有突破性和先导性的关键环节、具有新的历史特点的伟大斗争的重要方面。", "options": {"A": "全面建设社会主义现代化国家", "B": "全面依法治国", "C": "全面深化改革", "D": "全面从严治党"}, "user_answer": "D", "correct_answer": "C", "orig_analysis": "", "chapter": "第五章 全面深化改革开放", "error_type": "同章姊妹概念/定位混淆", "tip": "“四个全面”各司其职：现代化国家=引领性战略目标；全面深化改革=具有突破性和先导性的关键环节（动力）；全面依法治国=法治保障；全面从严治党=政治保证。"}, {"id": "p1_q117", "source": "模拟题一", "qnum": 117, "qtype": "单选题", "score": 1, "page": 36, "stem": "实施乡村振兴战略的总目标是（）。", "options": {"A": "实现产业兴旺、生态宜居", "B": "实现乡风文明、治理有效", "C": "实现农业农村现代化", "D": "实现农业农村优先发展"}, "user_answer": "A", "correct_answer": "C", "orig_analysis": "", "chapter": "第六章 推动高质量发展", "error_type": "同章姊妹概念/定位混淆", "tip": "乡村振兴“四总”必背表（与第156题联动）：①总目标=农业农村现代化；②总方针=坚持农业农村优先发展；③总要求=产业兴旺、生态宜居、乡风文明、治理有效、生活富裕；④制度保障=建立健全城乡融合发展体制机制和政策体系。"}, {"id": "p1_q119", "source": "模拟题一", "qnum": 119, "qtype": "单选题", "score": 1, "page": 35, "stem": "人民当家作主是社会主义民主政治的本质特征，（）是党领导人民治理国家的基本方式。", "options": {"A": "依法治国", "B": "坚持系统观念", "C": "全过程民主", "D": "民主集中制"}, "user_answer": "C", "correct_answer": "A", "orig_analysis": "", "chapter": "第八章 发展全过程人民民主", "error_type": "热词/大词惯性吸附", "tip": "“三者有机统一”铁三角：党的领导（根本保证）、人民当家作主（本质特征）、依法治国（基本方式）。题干已经给了人民当家作主，空缺处必是“依法治国”。"}, {"id": "p1_q120", "source": "模拟题一", "qnum": 120, "qtype": "单选题", "score": 1, "page": 35, "stem": "古今中外，由于政治发展道路选择错误而导致社会动荡、国家分裂、人亡政息的例子比比皆是。走中国特色社会主义政治发展道路，必须始终保持（）。如果这一点把握不好、把握不牢，走偏了方向，不仅社会主义民主很难发展好，而且会给党和人民的事业带来损害。", "options": {"A": "政治信念", "B": "政治立场", "C": "政治定力", "D": "政治品格"}, "user_answer": "A", "correct_answer": "C", "orig_analysis": "", "chapter": "第八章 发展全过程人民民主", "error_type": "固定官方表述记混", "tip": "抓题干语境：“把握不牢、走偏了方向”→说明需要稳得住方向、不动摇的“政治定力”！"}, {"id": "p1_q127", "source": "模拟题一", "qnum": 127, "qtype": "单选题", "score": 1, "page": 34, "stem": "推动高质量发展，要更好统筹质的有效提升和量的合理增长，坚持质量第一、（）优先。", "options": {"A": "利益", "B": "速度", "C": "人才", "D": "效益"}, "user_answer": "C", "correct_answer": "D", "orig_analysis": "", "chapter": "第六章 推动高质量发展", "error_type": "热词/大词惯性吸附", "tip": "固定八字经济表述：“坚持质量第一、效益优先”。质量与效益是一对孪生经济指标。"}, {"id": "p1_q128", "source": "模拟题一", "qnum": 128, "qtype": "单选题", "score": 1, "page": 34, "stem": "（）召开的中央经济工作会议对习近平经济思想首次作出概括。", "options": {"A": "2017年12月", "B": "2021年12月", "C": "2022年5月", "D": "2024年5月"}, "user_answer": "D", "correct_answer": "A", "orig_analysis": "", "chapter": "第六章 推动高质量发展", "error_type": "时间节点与历史分期混淆", "tip": "重要时间轴：2017年12月中央经济工作会议首次概括“习近平新时代中国特色社会主义经济思想”（当时提“七个坚持”）；另注：中央经济工作会议通常在每年12月召开，C/D的5月可直接排除！"}, {"id": "p1_q129", "source": "模拟题一", "qnum": 129, "qtype": "单选题", "score": 1, "page": 33, "stem": "2021年11月5日，习近平总书记在参加北京市区人大代表换届选举投票时强调，（），是人民代表大会制度的基础，是人民当家作主的重要体现。", "options": {"A": "选举人大代表", "B": "全国人民代表大会常务委员会", "C": "中国共产党的领导", "D": "《中华人民共和国民法典》"}, "user_answer": "B", "correct_answer": "A", "orig_analysis": "", "chapter": "第八章 发展全过程人民民主", "error_type": "审题与选项完整性疏漏", "tip": "题干直接送分！前提写明了“在参加北京市区**人大代表换届选举投票**时强调”，紧扣语境答案必是“选举人大代表”。"}, {"id": "p1_q131", "source": "模拟题一", "qnum": 131, "qtype": "单选题", "score": 1, "page": 32, "stem": "民主是中国共产党和中国人民始终不渝坚持的重要理念。（）时期，人民当家作主的政治架构、经济基础、法律原则、制度框架基本确立并不断发展，我国人民民主大厦巍然耸立。", "options": {"A": "社会主义改革", "B": "社会主义革命和建设", "C": "改革开放", "D": "新民主主义革命"}, "user_answer": "D", "correct_answer": "B", "orig_analysis": "", "chapter": "第八章 发展全过程人民民主", "error_type": "时间节点与历史分期混淆", "tip": "对比本卷第109题与第57题：新民主主义革命时期（1949前）是“争取民主、实现飞跃、从梦想变为现实”；社会主义革命和建设时期（1949-1978）才是“政治架构、经济基础、法律原则、制度框架基本确立”（1954年宪法、人大制度等均在建国后确立）。"}, {"id": "p1_q137", "source": "模拟题一", "qnum": 137, "qtype": "单选题", "score": 1, "page": 31, "stem": "2023年《中共中央 国务院关于促进民营经济发展壮大的意见》指出，（）是推进中国式现代化的生力军，是高质量发展的重要基础。", "options": {"A": "民营经济", "B": "国营企业", "C": "外资企业", "D": "集体经济"}, "user_answer": "B", "correct_answer": "A", "orig_analysis": "", "chapter": "第六章 推动高质量发展", "error_type": "审题与选项完整性疏漏", "tip": "题干文件名都直接写了《关于促进**民营经济**发展壮大的意见》！民营经济是推进中国式现代化的生力军（公有制经济是主体，国有经济是主导，民营经济是生力军）。"}, {"id": "p1_q139", "source": "模拟题一", "qnum": 139, "qtype": "单选题", "score": 1, "page": 30, "stem": "习近平总书记指出：“我们全面深化改革，不是因为中国特色社会主义制度不好，而是要使它更好。”这体现出（）。", "options": {"A": "推进国家治理体系和治理能力现代化，必须更好发挥中国特色社会主义制度优势", "B": "国家治理体系和治理能力是一个国家制度和制度执行能力的集中体现", "C": "推进国家治理体系和治理能力现代化，必须加强社会主义政治建设", "D": "全面深化改革开放是解决中国所有问题的关键一招"}, "user_answer": "D", "correct_answer": "A", "orig_analysis": "", "chapter": "第五章 全面深化改革开放", "error_type": "热词/大词惯性吸附", "tip": "引文核心落在“不是制度不好，而是使它更好”→重点是肯定并更好发挥“中国特色社会主义制度优势”；D项“解决所有问题”说法绝对且偏离引文落脚点。"}, {"id": "p1_q140", "source": "模拟题一", "qnum": 140, "qtype": "单选题", "score": 1, "page": 30, "stem": "（）是经济社会发展和国家现代化的基本规律，对于应对激烈国际竞争、发挥我国发展潜在力量和后发优势具有基础性战略意义。", "options": {"A": "自主创新能力", "B": "教育优先发展", "C": "人才引领驱动", "D": "科技自立自强"}, "user_answer": "A", "correct_answer": "C", "orig_analysis": "人才引领驱动是经济社会发展和国家现代化的基本规律；科技自立自强是决定我国生存和发展的基础能力。", "chapter": "第七章 社会主义现代化建设的教育、科技、人才战略", "error_type": "同章姊妹概念/定位混淆", "tip": "第七章三剑客定位对照：①教育优先发展→基础性、先导性、全局性地位；②科技自立自强→国家强盛之基、安全之要，决定生存发展的基础能力；③人才引领驱动→经济社会发展和国家现代化的基本规律。"}, {"id": "p1_q142", "source": "模拟题一", "qnum": 142, "qtype": "单选题", "score": 1, "page": 29, "stem": "（）是中国特色社会主义制度的重要支柱，是新时代推动实现高质量发展的制度基础。", "options": {"A": "社会主义市场经济体制", "B": "社会主义基本经济制度", "C": "基层群众自治制度", "D": "以非公有制经济为主体"}, "user_answer": "A", "correct_answer": "B", "orig_analysis": "", "chapter": "第六章 推动高质量发展", "error_type": "同章姊妹概念/定位混淆", "tip": "包含关系：社会主义基本经济制度包含三项（所有制、分配制度、社会主义市场经济体制），因此“重要支柱、制度基础”是总领性的“社会主义基本经济制度”。"}, {"id": "p1_q144", "source": "模拟题一", "qnum": 144, "qtype": "单选题", "score": 1, "page": 28, "stem": "（）是科技创新的源头。我国面临的很多“卡脖子”技术问题，根子是对其的研究跟不上。", "options": {"A": "应用研究", "B": "综合研究", "C": "开发研究", "D": "基础研究"}, "user_answer": "C", "correct_answer": "D", "orig_analysis": "", "chapter": "第七章 社会主义现代化建设的教育、科技、人才战略", "error_type": "同章姊妹概念/定位混淆", "tip": "“源头”“根子”→必选“基础研究”（习近平总书记多次强调“加强基础研究，是实现高水平科技自立自强的迫切要求”）。"}, {"id": "p1_q148", "source": "模拟题一", "qnum": 148, "qtype": "单选题", "score": 1, "page": 27, "stem": "党的十九大报告指出，发展教育事业，要健全学生资助制度，使绝大多数城乡新增劳动力接受（）教育、更多接受高等教育。", "options": {"A": "义务阶段", "B": "职业阶段", "C": "高中阶段", "D": "大学阶段"}, "user_answer": "A", "correct_answer": "C", "orig_analysis": "", "chapter": "第七章 社会主义现代化建设的教育、科技、人才战略", "error_type": "固定官方表述记混", "tip": "逻辑推导：义务教育是国家强制普及的（不是“绝大多数”而是全部），所以紧接高等教育之前的台阶是“高中阶段”教育。"}, {"id": "p1_q149", "source": "模拟题一", "qnum": 149, "qtype": "单选题", "score": 1, "page": 27, "stem": "改革、发展、稳定的作用，依次表述正确的是（）。", "options": {"A": "改革是强大动力，发展是解决经济社会问题的关键，稳定是改革发展的前提", "B": "改革是前提，发展是强大动力，稳定是解决经济社会问题的关键", "C": "改革是关键，发展是前提，稳定是强大动力", "D": "改革、发展、稳定相互独立，不需要统筹"}, "user_answer": "B", "correct_answer": "A", "orig_analysis": "", "chapter": "第五章 全面深化改革开放", "error_type": "同章姊妹概念/定位混淆", "tip": "铁律口诀：“改动力、发关键、稳前提”（改革是经济社会发展的强大动力，发展是解决一切经济社会问题的关键，稳定是改革发展的前提）。"}, {"id": "p1_q153", "source": "模拟题一", "qnum": 153, "qtype": "单选题", "score": 1, "page": 26, "stem": "党的二十届三中全会《决定》提出，健全基层党组织领导的（）机制，完善基层民主制度体系和工作体系。", "options": {"A": "基层群众自治", "B": "协商民主", "C": "人民代表大会", "D": "“一国两制”体制"}, "user_answer": "C", "correct_answer": "A", "orig_analysis": "", "chapter": "第八章 发展全过程人民民主", "error_type": "审题与选项完整性疏漏", "tip": "题干前后两次强调“基层”——“基层党组织领导”“完善基层民主制度体系”，直接对应“基层群众自治”机制。"}, {"id": "p1_q155", "source": "模拟题一", "qnum": 155, "qtype": "单选题", "score": 1, "page": 25, "stem": "2013年党的十八届三中全会提出（），标志着党对社会主义建设规律和改革开放规律认识的深化，为当时决胜全面建成小康社会及此后现代化建设提供了重要指导。", "options": {"A": "改革开放理念", "B": "全面深化改革总目标", "C": "建设社会主义现代化国家目标", "D": "全面建成小康社会目标"}, "user_answer": "D", "correct_answer": "B", "orig_analysis": "", "chapter": "第五章 全面深化改革开放", "error_type": "时间节点与历史分期混淆", "tip": "十八届三中全会（2013）核心贡献是首次提出“全面深化改革总目标”（完善和发展中国特色社会主义制度，推进国家治理体系和治理能力现代化）。注：紧挨着的第154题你就答对了十八届三中全会=全面深化改革，做题要注意前后线索呼应！"}, {"id": "p1_q156", "source": "模拟题一", "qnum": 156, "qtype": "单选题", "score": 1, "page": 25, "stem": "建设农业强国，必须走中国特色社会主义乡村振兴道路、实施乡村振兴战略，其总方针是（）。", "options": {"A": "农业农村现代化", "B": "建立健全城乡融合发展体制机制和政策体系", "C": "坚持农业农村优先发展", "D": "产业兴旺、生态宜居、乡风文明、治理有效、生活富裕"}, "user_answer": "D", "correct_answer": "C", "orig_analysis": "", "chapter": "第六章 推动高质量发展", "error_type": "同章姊妹概念/定位混淆", "tip": "四个选项正好分别是乡村振兴的四大要素：A=总目标，B=制度保障，C=总方针，D=总要求！务必与第117题成对攻克。"}, {"id": "p1_q158", "source": "模拟题一", "qnum": 158, "qtype": "单选题", "score": 1, "page": 24, "stem": "统战工作的关键是要（），发扬“团结——批评——团结”的优良传统，在尊重多样性中寻求一致性，找到最大公约数、画出最大同心圆。", "options": {"A": "坚持求同存异", "B": "坚持党的领导", "C": "坚持同一性", "D": "坚持多样性"}, "user_answer": "B", "correct_answer": "A", "orig_analysis": "", "chapter": "第八章 发展全过程人民民主", "error_type": "热词/大词惯性吸附", "tip": "精准区别统战的“根本”与“关键”：加强统战工作的“根本”在于坚持党的领导（见第165题）；统战工作的“关键”在于“坚持求同存异”（题干后半句“尊重多样性中寻求一致性”就是求同存异的解释）。"}, {"id": "p1_q159", "source": "模拟题一", "qnum": 159, "qtype": "单选题", "score": 1, "page": 24, "stem": "在庆祝改革开放40周年大会上，习近平总书记深情回顾党团结带领全国各族人民风雨同舟、披荆斩棘、砥砺奋进的非凡历程，他指出，（）是当代中国最显著的特征、最壮丽的气象。", "options": {"A": "中国式现代化", "B": "改革开放", "C": "全过程人民民主", "D": "社会主义市场经济体制"}, "user_answer": "A", "correct_answer": "B", "orig_analysis": "", "chapter": "第五章 全面深化改革开放", "error_type": "热词/大词惯性吸附", "tip": "题干明确提示场合是“庆祝**改革开放**40周年大会”（2018年，当时尚未主推中国式现代化表述），“改革开放”是当代中国最显著的特征、最壮丽的气象。"}, {"id": "p1_q160", "source": "模拟题一", "qnum": 160, "qtype": "单选题", "score": 1, "page": 23, "stem": "2021年1月11日，习近平在省部级主要领导干部学习贯彻党的十九届五中全会精神专题研讨班上强调：“当前和今后一个时期，虽然我国发展仍然处于重要战略机遇期，但机遇和挑战都有新的发展变化，机遇和挑战之大都前所未有，总体上（）。”", "options": {"A": "没有挑战，只有机遇", "B": "挑战与机遇一致", "C": "挑战大于机遇", "D": "机遇大于挑战"}, "user_answer": "B", "correct_answer": "D", "orig_analysis": "", "chapter": "第二章 以中国式现代化全面推进中华民族伟大复兴", "error_type": "固定官方表述记混", "tip": "战略判断标准口径：时与势在我们一边，总体上“机遇大于挑战”（教材第二章/新发展阶段原话）。"}, {"id": "p1_q165", "source": "模拟题一", "qnum": 165, "qtype": "单选题", "score": 1, "page": 22, "stem": "加强新时代统一战线工作，根本在于坚持党的领导。党对统一战线的领导主要是（），主要体现为党委领导而不是部门领导、集体领导而不是个人领导。", "options": {"A": "思想领导", "B": "政策领导", "C": "组织领导", "D": "政治领导"}, "user_answer": "C", "correct_answer": "D", "orig_analysis": "", "chapter": "第八章 发展全过程人民民主", "error_type": "同章姊妹概念/定位混淆", "tip": "统战对象包括各民主党派、无党派人士、宗教界等，党与民主党派在组织上是独立的，因此党对统一战线的领导主要是“政治领导”（政治原则、政治方向、重大方针政策的领导），绝不是组织领导！"}, {"id": "p1_q166", "source": "模拟题一", "qnum": 166, "qtype": "单选题", "score": 1, "page": 22, "stem": "（），是社会主义改革的内在要求和基本目的，也是新时代全面深化改革的关键所在。", "options": {"A": "解放和增强社会活力", "B": "解放思想", "C": "维持固化的利益格局不变", "D": "解放和发展社会生产力"}, "user_answer": "D", "correct_answer": "A", "orig_analysis": "本题对应解放和增强社会活力；解放思想是思想前提，解放和发展生产力是鲜明特征和首要任务，应区分三者。", "chapter": "第五章 全面深化改革开放", "error_type": "同章姊妹概念/定位混淆", "tip": "第五章“三个解放”精准区分：①解放思想=思想前提；②解放和发展社会生产力=鲜明特征和首要任务；③解放和增强社会活力=内在要求、基本目的、关键所在。"}, {"id": "p1_q168", "source": "模拟题一", "qnum": 168, "qtype": "单选题", "score": 1, "page": 21, "stem": "在新发展理念中，（）注重解决社会公平正义问题，是中国特色社会主义的本质要求。", "options": {"A": "创新", "B": "协调", "C": "开放", "D": "共享"}, "user_answer": "B", "correct_answer": "D", "orig_analysis": "", "chapter": "第六章 推动高质量发展", "error_type": "同章姊妹概念/定位混淆", "tip": "新发展理念“五解决”必背：创新→发展动力；协调→发展不平衡；绿色→人与自然和谐共生；开放→发展内外联动；共享→社会公平正义（本质要求）。"}, {"id": "p1_q169", "source": "模拟题一", "qnum": 169, "qtype": "单选题", "score": 1, "page": 21, "stem": "新时代，统一战线面临的时和势、肩负的使命和任务发生了重大变化。新时代爱国统一战线的历史责任是（）。", "options": {"A": "高举爱国主义、社会主义旗帜", "B": "促进中华儿女大团结", "C": "坚持和完善中国特色社会主义制度", "D": "巩固和维护国家安全的民心基础"}, "user_answer": "C", "correct_answer": "B", "orig_analysis": "", "chapter": "第八章 发展全过程人民民主", "error_type": "热词/大词惯性吸附", "tip": "统战核心使命就是画大“同心圆”、团结人→新时代爱国统一战线的历史责任是“促进中华儿女大团结”（二十大/中央统战工作会议原话）。"}, {"id": "p1_q173", "source": "模拟题一", "qnum": 173, "qtype": "单选题", "score": 1, "page": 20, "stem": "（）是发展行动的先导，是管全局、管根本、管方向、管长远的东西，是发展思路、发展方式、发展着力点的集中体现。", "options": {"A": "发展理念", "B": "发展格局", "C": "发展方向", "D": "发展策略"}, "user_answer": "B", "correct_answer": "A", "orig_analysis": "", "chapter": "第六章 推动高质量发展", "error_type": "同章姊妹概念/定位混淆", "tip": "抓关键词“行动的先导”“管全局、管根本、管方向、管长远”→思想先导必是“发展理念”（发展格局强调的是经济循环的空间与结构安排）。"}, {"id": "p1_q179", "source": "模拟题一", "qnum": 179, "qtype": "单选题", "score": 1, "page": 19, "stem": "坚持和完善基层群众自治制度，要把党的领导贯穿基层群众自治全过程和各方面，要健全以（）为基本形式的企事业单位民主管理制度，维护职工合法权益。", "options": {"A": "职工代表大会", "B": "职工工会", "C": "领导层管理会", "D": "职工委员会"}, "user_answer": "D", "correct_answer": "A", "orig_analysis": "", "chapter": "第八章 发展全过程人民民主", "error_type": "固定官方表述记混", "tip": "基层群众自治三种基本形式：农村→村民委员会；城市社区→居民委员会；企事业单位→职工代表大会（不要因为前两者叫“委员会”就误选“职工委员会”！）。"}, {"id": "p2_q2", "source": "模拟题二", "qnum": 2, "qtype": "单选题", "score": 1, "stem": "党的十八大以来，我们党把生态文明建设摆在全局工作的突出位置，把（）纳入决胜全面建成小康社会三大攻坚战。", "options": {"A": "美丽中国建设", "B": "促进人与自然和谐共生", "C": "污染防治", "D": "生态文明建设"}, "user_answer": "未记录", "correct_answer": "C", "orig_analysis": "", "chapter": "第十二章 建设社会主义生态文明", "error_type": "同章姊妹概念/定位混淆", "tip": "决胜全面建成小康社会“三大攻坚战”：防范化解重大风险、精准脱贫、污染防治（精准落地词是“污染防治”，不是宽泛的生态文明建设或美丽中国）。"}, {"id": "p2_q7", "source": "模拟题二", "qnum": 7, "qtype": "单选题", "score": 1, "stem": "（）是政治和法治关系的集中反映，是全面依法治国的一个根本问题。", "options": {"A": "政府和法的关系", "B": "党和法的关系", "C": "人民和法的关系", "D": "道德和法的关系"}, "user_answer": "未记录", "correct_answer": "B", "orig_analysis": "", "chapter": "第九章 全面依法治国", "error_type": "同章姊妹概念/定位混淆", "tip": "第九章高频核心判断：全面依法治国的一个根本问题、政治和法治关系的集中反映→“党和法的关系”（党大还是法大是伪命题）。"}, {"id": "p2_q14", "source": "模拟题二", "qnum": 14, "qtype": "单选题", "score": 1, "stem": "（）是凝心聚力的兴国之魂、强国之魂。", "options": {"A": "中国文化", "B": "中国精神", "C": "中国道路", "D": "中国力量"}, "user_answer": "未记录", "correct_answer": "B", "orig_analysis": "", "chapter": "第十章 建设社会主义文化强国", "error_type": "固定官方表述记混", "tip": "看到“兴国之魂、强国之魂”→秒选“中国精神”（以爱国主义为核心的民族精神和以改革创新为核心的时代精神）。"}, {"id": "p2_q15", "source": "模拟题二", "qnum": 15, "qtype": "单选题", "score": 1, "stem": "党的二十大报告指出，坚持多劳多得，鼓励勤劳致富，要促进（），增加低收入者收入，扩大中等收入群体。", "options": {"A": "按劳分配", "B": "共同富裕", "C": "机会公平", "D": "财富流动"}, "user_answer": "未记录", "correct_answer": "C", "orig_analysis": "", "chapter": "第十一章 以保障和改善民生为重点加强社会建设", "error_type": "固定官方表述记混", "tip": "二十大报告原句：“坚持多劳多得，鼓励勤劳致富，促进机会公平，增加低收入者收入，扩大中等收入群体。”不要被热词“共同富裕/按劳分配”带偏。"}, {"id": "p2_q18", "source": "模拟题二", "qnum": 18, "qtype": "单选题", "score": 1, "stem": "扎实推进碳达峰碳中和，要把（）切实贯彻到“双碳”工作全过程，既坚定不移走绿色低碳发展的新路子，又不急于求成、偏激冒进。", "options": {"A": "综合观念", "B": "全局观念", "C": "系统观念", "D": "发展观念"}, "user_answer": "未记录", "correct_answer": "C", "orig_analysis": "", "chapter": "第十二章 建设社会主义生态文明", "error_type": "固定官方表述记混", "tip": "“既……又……”统筹兼顾、防“一刀切”冒进→贯彻“系统观念”（“六个必须坚持”中的高频方法论）。"}, {"id": "p2_q21", "source": "模拟题二", "qnum": 21, "qtype": "单选题", "score": 1, "stem": "（）把“增强绿水青山就是金山银山的意识”等写入党章，2018年3月十三届全国人大一次会议通过的宪法修正案把生态文明写入宪法。", "options": {"A": "党的二十大", "B": "党的二十届三中全会", "C": "党的十九届三中全会", "D": "党的十九大"}, "user_answer": "未记录", "correct_answer": "D", "orig_analysis": "", "chapter": "第十二章 建设社会主义生态文明", "error_type": "时间节点与历史分期混淆", "tip": "2017年党的十九大写入党章三件大事可一起记：①习近平新时代中国特色社会主义思想；②坚持总体国家安全观；③增强绿水青山就是金山银山的意识！紧接着2018年3月入宪。"}, {"id": "p2_q25", "source": "模拟题二", "qnum": 25, "qtype": "单选题", "score": 1, "stem": "处理好绿水青山和金山银山的关系，关键在人，关键在（）。", "options": {"A": "效益", "B": "钱", "C": "思路", "D": "高质量发展"}, "user_answer": "未记录", "correct_answer": "C", "orig_analysis": "", "chapter": "第十二章 建设社会主义生态文明", "error_type": "固定官方表述记混", "tip": "习近平总书记原话：“关键在人，关键在思路。”转变发展思路才能把生态优势转化为经济优势。"}, {"id": "p2_q31", "source": "模拟题二", "qnum": 31, "qtype": "单选题", "score": 1, "stem": "我国自然保护地体系以（）为主体、以（）为基础、以（）为补充。依次应填入（）。", "options": {"A": "国家公园；自然保护区；各类自然公园", "B": "自然保护区；国家公园；城市建设用地", "C": "各类自然公园；城市绿地；国家公园", "D": "城市绿地；各类自然公园；自然保护区"}, "user_answer": "未记录", "correct_answer": "A", "orig_analysis": "", "chapter": "第十二章 建设社会主义生态文明", "error_type": "固定官方表述记混", "tip": "三级阶梯口诀：主体=国家公园（最高级）、基础=自然保护区（最广基础）、补充=各类自然公园。"}, {"id": "p2_q33", "source": "模拟题二", "qnum": 33, "qtype": "单选题", "score": 1, "stem": "关于共建共治共享的社会治理理念。其中，（）是共同参与社会治理，要求树立大社会观、大治理观，打造全民参与的开放治理体系，是社会治理的关键。", "options": {"A": "共治", "B": "共享", "C": "共商", "D": "共建"}, "user_answer": "未记录", "correct_answer": "A", "orig_analysis": "", "chapter": "第十一章 以保障和改善民生为重点加强社会建设", "error_type": "同章姊妹概念/定位混淆", "tip": "“共建共治共享”精准三分：共建=基础（共同参与社会建设）；共治=关键（共同参与社会治理）；共享=目标（共同享有社会治理成果）。"}, {"id": "p2_q35", "source": "模拟题二", "qnum": 35, "qtype": "单选题", "score": 1, "stem": "让改革发展成果更多更公平惠及全体人民，使人民（）更加充实、更有保障、更可持续。", "options": {"A": "幸福感、获得感、道德感", "B": "满足感、幸福感、安全感", "C": "获得感、满足感、安全感", "D": "获得感、幸福感、安全感"}, "user_answer": "未记录", "correct_answer": "D", "orig_analysis": "", "chapter": "第十一章 以保障和改善民生为重点加强社会建设", "error_type": "固定官方表述记混", "tip": "铁打的民生三感与顺序：“获得感、幸福感、安全感”（没有满足感、道德感）。"}, {"id": "p2_q36", "source": "模拟题二", "qnum": 36, "qtype": "单选题", "score": 1, "stem": "党的二十大报告提出，发展壮大医疗卫生队伍，把医疗卫生工作重点放在（）。", "options": {"A": "城镇和城市", "B": "偏远山区", "C": "东部地区", "D": "农村和社区"}, "user_answer": "未记录", "correct_answer": "D", "orig_analysis": "", "chapter": "第十一章 以保障和改善民生为重点加强社会建设", "error_type": "固定官方表述记混", "tip": "二十大报告原句：把医疗卫生工作重点放在基层——“农村和社区”。"}, {"id": "p2_q38", "source": "模拟题二", "qnum": 38, "qtype": "单选题", "score": 1, "stem": "社会主义核心价值观建设，说到底是人的思想建设、（），聚焦的是造就具有正确世界观人生观价值观的建设者。", "options": {"A": "素质建设", "B": "道德建设", "C": "灵魂建设", "D": "政治建设"}, "user_answer": "未记录", "correct_answer": "C", "orig_analysis": "", "chapter": "第十章 建设社会主义文化强国", "error_type": "固定官方表述记混", "tip": "教材第十章原句：社会主义核心价值观建设，说到底是人的“思想建设、灵魂建设”。"}, {"id": "p2_q44", "source": "模拟题二", "qnum": 44, "qtype": "单选题", "score": 1, "stem": "1997年，（）确立依法治国为治理国家的基本方略，把建设社会主义法治国家，确定为社会主义现代化建设的重要目标。", "options": {"A": "党的十四大", "B": "党的十五大", "C": "党的十三届四中全会", "D": "党的十六大"}, "user_answer": "未记录", "correct_answer": "B", "orig_analysis": "", "chapter": "第九章 全面依法治国", "error_type": "时间节点与历史分期混淆", "tip": "按5年一届速算党代会：1992十四大、1997十五大、2002十六大、2007十七大、2012十八大、2017十九大、2022二十大！1997必是十五大（与填空489联动记忆）。"}, {"id": "p2_q45", "source": "模拟题二", "qnum": 45, "qtype": "单选题", "score": 1, "stem": "我们讲依宪治国、依宪执政，就包括坚持宪法确定的（）地位不动摇。", "options": {"A": "人民当家作主", "B": "中国共产党领导", "C": "社会主义法治国家", "D": "宪法权威"}, "user_answer": "未记录", "correct_answer": "B", "orig_analysis": "", "chapter": "第九章 全面依法治国", "error_type": "同章姊妹概念/定位混淆", "tip": "依宪治国、依宪执政，包括“坚持宪法确定的中国共产党领导地位不动摇，坚持宪法确定的人民民主专政的国体和人民代表大会制度的政体不动摇”。"}, {"id": "p2_q46", "source": "模拟题二", "qnum": 46, "qtype": "单选题", "score": 1, "stem": "中国重信守诺，已经将应对气候变化全面融入国家经济社会发展战略，实施一系列应对气候变化的战略、措施和行动，倡议各方携手应对气候变化挑战，努力推动构建（）的全球气候治理体系。", "options": {"A": "公平合理、合作共赢", "B": "互信互敬、尊重包容", "C": "诚信友善、相互理解", "D": "协同共进、和谐共生"}, "user_answer": "未记录", "correct_answer": "A", "orig_analysis": "", "chapter": "第十二章 建设社会主义生态文明", "error_type": "固定官方表述记混", "tip": "全球气候治理体系固定八字定语：“公平合理、合作共赢”。"}, {"id": "p2_q48", "source": "模拟题二", "qnum": 48, "qtype": "单选题", "score": 1, "stem": "根据《习近平法治思想学习纲要（2025年版）》，习近平法治思想的核心要义概括为“十二个坚持”，其中居于首位的是（）。", "options": {"A": "坚持以人民为中心", "B": "坚持党对全面依法治国的领导", "C": "坚持中国特色社会主义法治道路", "D": "坚持依宪治国、依宪执政"}, "user_answer": "未记录", "correct_answer": "B", "orig_analysis": "", "chapter": "第九章 全面依法治国", "error_type": "同章姊妹概念/定位混淆", "tip": "无论是“十一个坚持”还是2025版“十二个坚持”，排在第一条、管方向统全局的永远是“坚持党对全面依法治国的领导”。"}, {"id": "p2_q49", "source": "模拟题二", "qnum": 49, "qtype": "单选题", "score": 1, "stem": "走中国特色社会主义法治道路，必须坚持法律面前人人平等。平等是（）。", "options": {"A": "推进全面依法治国的根本目的", "B": "我们的法治同西方资本主义国家的法治最大的区别", "C": "社会主义法律的基本属性", "D": "全面依法治国的根本保证"}, "user_answer": "未记录", "correct_answer": "C", "orig_analysis": "", "chapter": "第九章 全面依法治国", "error_type": "同章姊妹概念/定位混淆", "tip": "法治道路五原则精准定位：党的领导=根本保证/最大区别；人民主体=根本目的（依法保障人民权益）；法律面前人人平等=社会主义法律的基本属性。"}, {"id": "p2_q50", "source": "模拟题二", "qnum": 50, "qtype": "单选题", "score": 1, "stem": "习近平总书记强调，一个现代化国家必然是法治国家，这体现出（）。", "options": {"A": "国家要走向现代化，必须实现法治化", "B": "现代化是法治化的前提", "C": "只要有完善的法律体系，就一定能成为现代化国家", "D": "现代化国家可以先发展经济，等经济发达了再考虑法治建设"}, "user_answer": "未记录", "correct_answer": "A", "orig_analysis": "", "chapter": "第九章 全面依法治国", "error_type": "审题与选项完整性疏漏", "tip": "逻辑排错：B项把因果倒置（法治化是现代化的必由之路，不是现代化后再法治化）；C项“只要…就一定”绝对化；D项违背同步推进原则。"}, {"id": "p2_q53", "source": "模拟题二", "qnum": 53, "qtype": "单选题", "score": 1, "stem": "为推进实施就业优先战略和积极的就业政策，必须健全（），完善重点群体就业支持体系，扩大高校毕业生就业渠道，稳定农民工等重点群体就业，加强困难群体就业兜底帮扶。", "options": {"A": "全方位公共就业", "B": "就业公共服务体系", "C": "城乡就业政策体系", "D": "劳动法律法规"}, "user_answer": "未记录", "correct_answer": "B", "orig_analysis": "", "chapter": "第十一章 以保障和改善民生为重点加强社会建设", "error_type": "固定官方表述记混", "tip": "二十大报告原句：“健全就业公共服务体系，完善重点群体就业支持体系。”注意与A项缺“体系”区分。"}, {"id": "p2_q54", "source": "模拟题二", "qnum": 54, "qtype": "单选题", "score": 1, "stem": "（）提出：“要像保护眼睛一样保护生态环境，像对待生命一样对待生态环境。”", "options": {"A": "邓小平", "B": "江泽民", "C": "胡锦涛", "D": "习近平"}, "user_answer": "未记录", "correct_answer": "D", "orig_analysis": "", "chapter": "第十二章 建设社会主义生态文明", "error_type": "固定官方表述记混", "tip": "习近平生态文明思想经典金句：“像保护眼睛一样保护生态环境，像对待生命一样对待生态环境。”"}, {"id": "p2_q67", "source": "模拟题二", "qnum": 67, "qtype": "单选题", "score": 1, "stem": "（）是为国家立心、为民族立魂的工作。", "options": {"A": "意识形态工作", "B": "新闻舆论", "C": "文化建设", "D": "思想政治教育"}, "user_answer": "未记录", "correct_answer": "A", "orig_analysis": "", "chapter": "第十章 建设社会主义文化强国", "error_type": "同章姊妹概念/定位混淆", "tip": "第十章极易混金句：为国家立心、为民族立魂的工作→“意识形态工作”（不是泛指文化建设）。"}, {"id": "p2_q70", "source": "模拟题二", "qnum": 70, "qtype": "单选题", "score": 1, "stem": "要优化（），建立生育支持政策体系，降低生育、养育、教育成本。", "options": {"A": "人才强国战略", "B": "人口发展战略", "C": "生育保障战略", "D": "社会保障战略"}, "user_answer": "未记录", "correct_answer": "B", "orig_analysis": "", "chapter": "第十一章 以保障和改善民生为重点加强社会建设", "error_type": "固定官方表述记混", "tip": "二十大报告原句：“优化人口发展战略，建立生育支持政策体系，降低生育、养育、教育成本。”"}, {"id": "p2_q72", "source": "模拟题二", "qnum": 72, "qtype": "单选题", "score": 1, "stem": "坚持以人民为中心的发展思想，要在高质量发展中促进共同富裕，正确处理（）的关系，构建初次分配、再分配、三次分配协调配套的基础性制度安排。", "options": {"A": "效率和公平", "B": "收入和分配", "C": "经济和社会", "D": "政府和市场"}, "user_answer": "未记录", "correct_answer": "A", "orig_analysis": "", "chapter": "第十一章 以保障和改善民生为重点加强社会建设", "error_type": "同章姊妹概念/定位混淆", "tip": "分配制度与共同富裕的核心辩证关系就是“效率和公平”的关系（做大蛋糕看效率，分好蛋糕看公平）。"}, {"id": "p2_q76", "source": "模拟题二", "qnum": 76, "qtype": "单选题", "score": 1, "stem": "（）第一次明确提出了坚持马克思主义在意识形态领域指导地位的根本制度。", "options": {"A": "党的十九大", "B": "党的十九届三中全会", "C": "党的十九届四中全会", "D": "党的十九届六中全会"}, "user_answer": "未记录", "correct_answer": "C", "orig_analysis": "", "chapter": "第十章 建设社会主义文化强国", "error_type": "时间节点与历史分期混淆", "tip": "规律秒记：凡是首次确立或系统总结“根本制度/基本制度/重要制度”的会议，首选2019年“党的十九届四中全会”（专题研究制度与治理现代化）！"}, {"id": "p2_q84", "source": "模拟题二", "qnum": 84, "qtype": "单选题", "score": 1, "stem": "党的二十大报告提出，到2035年生态环境根本好转，（）目标基本实现。", "options": {"A": "健康中国", "B": "美丽中国", "C": "平安中国", "D": "数字中国"}, "user_answer": "未记录", "correct_answer": "B", "orig_analysis": "", "chapter": "第十二章 建设社会主义生态文明", "error_type": "审题与选项完整性疏漏", "tip": "对应关系：生态环境根本好转→“美丽中国”目标基本实现（到本世纪中叶全面建成美丽中国）。"}, {"id": "p2_q86", "source": "模拟题二", "qnum": 86, "qtype": "单选题", "score": 1, "stem": "党的（）将建设中国特色社会主义法治体系、建设社会主义法治国家确定为全面推进依法治国的总目标，将建设中国特色社会主义法治体系确定为全面推进依法治国的总抓手，并作出顶层设计和战略部署。", "options": {"A": "二十大", "B": "十八届四中全会", "C": "十九大", "D": "十九届三中全会"}, "user_answer": "未记录", "correct_answer": "B", "orig_analysis": "", "chapter": "第九章 全面依法治国", "error_type": "时间节点与历史分期混淆", "tip": "与第100题成对必背！十八大（2012）=首次“提出”全面推进依法治国重大战略任务；十八届四中全会（2014）=专题研究依法治国、确立“总目标与总抓手”并作出顶层设计！"}, {"id": "p2_q87", "source": "模拟题二", "qnum": 87, "qtype": "单选题", "score": 1, "stem": "国家文化软实力集中体现了一个国家基于文化而具有的凝聚力和生命力，以及由此产生的吸引力和影响力。一个国家的文化软实力，从根本上说，取决于（）。", "options": {"A": "传播理念，以我为主，以理服人，以情动人", "B": "繁荣发展文化事业和文化产业", "C": "核心价值观的生命力、凝聚力、感召力", "D": "全面继承传统文化，全面排斥外来文化"}, "user_answer": "未记录", "correct_answer": "C", "orig_analysis": "", "chapter": "第十章 建设社会主义文化强国", "error_type": "同章姊妹概念/定位混淆", "tip": "第十章高频考点：国家文化软实力“从根本上说”取决于→“核心价值观的生命力、凝聚力、感召力”。"}, {"id": "p2_q90", "source": "模拟题二", "qnum": 90, "qtype": "单选题", "score": 1, "stem": "农业农村农民问题是关系国计民生的（）问题，必须始终把解决好“三农”问题作为全党工作重中之重。", "options": {"A": "基础性", "B": "根本性", "C": "原则性", "D": "政治性"}, "user_answer": "未记录", "correct_answer": "B", "orig_analysis": "", "chapter": "第十一章 以保障和改善民生为重点加强社会建设", "error_type": "固定官方表述记混", "tip": "原句精确用词：“三农”问题是关系国计民生的“根本性”问题（不要误选“基础性”）。"}, {"id": "p2_q95", "source": "模拟题二", "qnum": 95, "qtype": "单选题", "score": 1, "stem": "解决好（）问题，是民生改善的“温度计”，对国家长治久安具有重要支撑作用。", "options": {"A": "法治", "B": "教育", "C": "就业", "D": "医疗"}, "user_answer": "未记录", "correct_answer": "C", "orig_analysis": "", "chapter": "第十一章 以保障和改善民生为重点加强社会建设", "error_type": "固定官方表述记混", "tip": "就业是最基本的民生：既是经济发展的“晴雨表”，也是社会稳定的“压舱石”和民生改善的“温度计”。"}, {"id": "p2_q100", "source": "模拟题二", "qnum": 100, "qtype": "单选题", "score": 1, "stem": "党的（）提出全面推进依法治国的重大战略任务。", "options": {"A": "十八大", "B": "十八届四中全会", "C": "十九届四中全会", "D": "二十届三中全会"}, "user_answer": "未记录", "correct_answer": "A", "orig_analysis": "党的十八大提出全面推进依法治国；十八届四中全会专题研究并作出全面推进依法治国的战略部署。", "chapter": "第九章 全面依法治国", "error_type": "时间节点与历史分期混淆", "tip": "对照第86题：“提出”重大战略任务=十八大；“专题研究、确定总目标与总抓手”=十八届四中全会！"}, {"id": "p2_q103", "source": "模拟题二", "qnum": 103, "qtype": "单选题", "score": 1, "stem": "办好中国的事情，关键在党，关键在党要管党、从严治党。党要管党、从严治党必须从（）做起。", "options": {"A": "党内政治生活", "B": "党的政治纪律", "C": "党的纪律", "D": "党的优良传统"}, "user_answer": "未记录", "correct_answer": "A", "orig_analysis": "", "chapter": "第十七章 全面从严治党", "error_type": "同章姊妹概念/定位混淆", "tip": "第十七章四个高频起点区分：从严治党“必须从”→党内政治生活做起；治本之策→加强纪律建设；最重要最根本的纪律→政治纪律；核心→加强党的领导。"}, {"id": "p2_q104", "source": "模拟题二", "qnum": 104, "qtype": "单选题", "score": 1, "stem": "军队是要准备打仗的，一切工作都必须坚持（）标准，向能打仗、打胜仗聚焦。", "options": {"A": "战斗力", "B": "斗争力", "C": "战争力", "D": "硬实力"}, "user_answer": "未记录", "correct_answer": "A", "orig_analysis": "", "chapter": "第十四章 建设巩固国防和强大人民军队", "error_type": "固定官方表述记混", "tip": "强军思想唯一根本标准：“战斗力”标准（能打仗、打胜仗）。"}, {"id": "p2_q111", "source": "模拟题二", "qnum": 111, "qtype": "单选题", "score": 1, "stem": "历史和现实反复证明，搞乱一个社会、颠覆一个政权，往往先从意识形态领域打开缺口，先从搞乱对方思想入手。思想防线被攻破了，其他防线就很难守住。要把维护意识形态安全摆在（），落实意识形态工作责任制，把意识形态工作的领导权、管理权、话语权牢牢掌握在党的手中。", "options": {"A": "重要位置", "B": "首要位置", "C": "极端重要位置", "D": "基本位置"}, "user_answer": "未记录", "correct_answer": "C", "orig_analysis": "", "chapter": "第十章 建设社会主义文化强国", "error_type": "固定官方表述记混", "tip": "牢记副词程度：意识形态工作是党的一项“极端重要”的工作→维护意识形态安全摆在“极端重要位置”（注意不要误选“首要位置”，政治安全才是国家安全根本/首要）。"}, {"id": "p2_q117", "source": "模拟题二", "qnum": 117, "qtype": "单选题", "score": 1, "stem": "在党的纪律中，最重要、最根本、最关键，是维护党的团结统一根本保证的是（）。", "options": {"A": "组织纪律", "B": "政治纪律", "C": "群众纪律", "D": "工作纪律"}, "user_answer": "未记录", "correct_answer": "B", "orig_analysis": "", "chapter": "第十七章 全面从严治党", "error_type": "同章姊妹概念/定位混淆", "tip": "党的六大纪律（政治、组织、廉洁、群众、工作、生活）中，“政治纪律”永远是最重要、最根本、最关键的纪律。"}, {"id": "p2_q119", "source": "模拟题二", "qnum": 119, "qtype": "单选题", "score": 1, "stem": "加强（）是全面从严治党的治本之策，纪律严明是加强和规范党内政治生活的内在要求和重要保证。", "options": {"A": "思想建设", "B": "制度建设", "C": "纪律建设", "D": "组织建设"}, "user_answer": "未记录", "correct_answer": "C", "orig_analysis": "", "chapter": "第十七章 全面从严治党", "error_type": "审题与选项完整性疏漏", "tip": "题干下半句已经直接剧透答案——“纪律严明是……”！加强“纪律建设”是全面从严治党的治本之策。"}, {"id": "p2_q122", "source": "模拟题二", "qnum": 122, "qtype": "单选题", "score": 1, "stem": "为健全党统一领导、全面覆盖、权威高效的监督体系，并完善权力监督制约机制，党的二十大报告明确指出，要以（）为主导，促进各类监督贯通协调，让权力在阳光下运行。", "options": {"A": "党内监督", "B": "司法监督", "C": "社会监督", "D": "媒体监督"}, "user_answer": "未记录", "correct_answer": "A", "orig_analysis": "", "chapter": "第十七章 全面从严治党", "error_type": "同章姊妹概念/定位混淆", "tip": "在党和国家监督体系中，起主导作用的是“党内监督”（带动人大监督、民主监督、行政监督、司法监督、审计监督、财会监督、统计监督、群众监督、舆论监督贯通协调）。"}, {"id": "p2_q123", "source": "模拟题二", "qnum": 123, "qtype": "单选题", "score": 1, "stem": "我国是单一制国家，中央对包括香港、澳门特别行政区在内的所有地方行政区域拥有（）。", "options": {"A": "行政管理权", "B": "高度自治权", "C": "全面管治权", "D": "独立的司法权和终审权"}, "user_answer": "未记录", "correct_answer": "C", "orig_analysis": "", "chapter": "第十五章 坚持“一国两制”和推进祖国完全统一", "error_type": "同章姊妹概念/定位混淆", "tip": "主语区分：中央拥有的是“全面管治权”（源）；特别行政区享有的是“高度自治权”（流），两者相统一。"}, {"id": "p2_q152", "source": "模拟题二", "qnum": 152, "qtype": "单选题", "score": 1, "stem": "（）是国家安全的基础。维护国家安全，根本上是为了更好地满足人民对美好生活的需要。", "options": {"A": "政治安全", "B": "经济安全", "C": "外部安全", "D": "社会安全"}, "user_answer": "未记录", "correct_answer": "B", "orig_analysis": "", "chapter": "第十三章 维护和塑造国家安全", "error_type": "同章姊妹概念/定位混淆", "tip": "总体国家安全观“五大要素”必背口诀：以人民安全为宗旨、以政治安全为根本、以【经济安全为基础】、以军事科技文化社会安全为保障、以促进国际安全为依托！"}, {"id": "p2_q157", "source": "模拟题二", "qnum": 157, "qtype": "单选题", "score": 1, "stem": "2013年3月，习近平在首次出访期间向世界提出人类命运共同体理念的演讲场合是（）。", "options": {"A": "习近平在莫斯科国际关系学院发表演讲", "B": "习近平在纽约联合国总部演讲", "C": "习近平在联合国日内瓦总部演讲", "D": "习近平在第70届联合国大会讲话"}, "user_answer": "未记录", "correct_answer": "A", "orig_analysis": "", "chapter": "第十六章 中国特色大国外交和推动构建人类命运共同体", "error_type": "时间节点与历史分期混淆", "tip": "时间地点对应：2013年3月首次出访俄罗斯→在“莫斯科国际关系学院”首次提出人类命运共同体理念；2015年纽约联合国总部系统阐述；2017年日内瓦总部全面阐述“五个世界”。"}, {"id": "p2_q159", "source": "模拟题二", "qnum": 159, "qtype": "单选题", "score": 1, "stem": "发展壮大群防群治力量，要营造（）社会氛围，建设人人有责、人人尽责、人人享有的社会治理共同体。", "options": {"A": "见义勇为", "B": "尊老爱幼", "C": "爱岗敬业", "D": "家庭和睦"}, "user_answer": "未记录", "correct_answer": "A", "orig_analysis": "", "chapter": "第十一章 以保障和改善民生为重点加强社会建设", "error_type": "固定官方表述记混", "tip": "二十大报告原句：“发展壮大群防群治力量，营造见义勇为社会氛围，建设人人有责、人人尽责、人人享有的社会治理共同体。”"}, {"id": "p2_q165", "source": "模拟题二", "qnum": 165, "qtype": "单选题", "score": 1, "stem": "（）将“坚持总体国家安全观”纳入新时代坚持和发展中国特色社会主义的基本方略，并写入党章。", "options": {"A": "党的十八届三中全会", "B": "党的十九届六中全会", "C": "党的十九大", "D": "党的二十大"}, "user_answer": "未记录", "correct_answer": "C", "orig_analysis": "", "chapter": "第十三章 维护和塑造国家安全", "error_type": "时间节点与历史分期混淆", "tip": "“十四个坚持”基本方略是2017年“党的十九大”提出的，同时把总体国家安全观写入党章（与第21题、第一份92题捆绑记忆）。"}, {"id": "p2_q171", "source": "模拟题二", "qnum": 171, "qtype": "单选题", "score": 1, "stem": "“一国两制”下，香港、澳门的资本主义制度（）。", "options": {"A": "长期不变", "B": "逐步取消", "C": "短期过渡", "D": "依赖国际监督"}, "user_answer": "未记录", "correct_answer": "A", "orig_analysis": "", "chapter": "第十五章 坚持“一国两制”和推进祖国完全统一", "error_type": "固定官方表述记混", "tip": "“一国两制”是好制度，没有任何理由改变，必须长期坚持——香港、澳门原有资本主义制度和生活方式“长期不变”（与填空493联动）。"}, {"id": "p2_q180", "source": "模拟题二", "qnum": 180, "qtype": "单选题", "score": 1, "stem": "提高防范化解重大风险能力，各种风险都要防控，重点是防控可能迟滞甚至中断中华民族伟大复兴进程的（）。", "options": {"A": "系统性风险", "B": "不可控风险", "C": "局部风险", "D": "全局性风险"}, "user_answer": "未记录", "correct_answer": "D", "orig_analysis": "", "chapter": "第十三章 维护和塑造国家安全", "error_type": "同章姊妹概念/定位混淆", "tip": "注意与金融领域的“系统性风险”区分！涉及可能迟滞或中断中华民族伟大复兴进程的重大风险，教材原话是“全局性风险”。"}, {"id": "p2_q185", "source": "模拟题二", "qnum": 185, "qtype": "单选题", "score": 1, "stem": "全面从严治党，核心是（）。", "options": {"A": "加强党的领导", "B": "全面", "C": "严", "D": "治"}, "user_answer": "未记录", "correct_answer": "A", "orig_analysis": "", "chapter": "第十七章 全面从严治党", "error_type": "同章姊妹概念/定位混淆", "tip": "全面从严治党四字口诀：核心=加强党的领导；基础=在全面；关键=在严；要害=在治！一题串起四个考点。"}, {"id": "p2_q187", "source": "模拟题二", "qnum": 187, "qtype": "单选题", "score": 1, "stem": "（）是党的生命，是党的力量所在。", "options": {"A": "绝对领导", "B": "团结统一", "C": "廉洁", "D": "群众观点"}, "user_answer": "未记录", "correct_answer": "B", "orig_analysis": "", "chapter": "第十七章 全面从严治党", "error_type": "固定官方表述记混", "tip": "教材原话：“党的团结统一是党的生命，是党的力量所在。”"}, {"id": "p2_q188", "source": "模拟题二", "qnum": 188, "qtype": "单选题", "score": 1, "stem": "面对传统和非传统安全威胁相互交织，地区冲突和局部战争此起彼伏，人类社会面临前所未有的安全挑战。为应对全球性安全困境，习近平主席审时度势，创造性地提出了“全球安全倡议”，为破解人类安全赤字贡献了中国智慧和中国方案。该倡议的核心要义之一，是倡导坚持（）的安全观，以构建普遍安全的世界。", "options": {"A": "共同、综合、合作、可持续", "B": "和平、发展、合作、共赢", "C": "平等、开放、合作", "D": "公平、正义、民主、自由"}, "user_answer": "未记录", "correct_answer": "A", "orig_analysis": "", "chapter": "第十六章 中国特色大国外交和推动构建人类命运共同体", "error_type": "同章姊妹概念/定位混淆", "tip": "外交热词精准区分：新安全观=共同、综合、合作、可持续；时代潮流/旗帜=和平、发展、合作、共赢；全人类共同价值=和平、发展、公平、正义、民主、自由。"}, {"id": "p2_q189", "source": "模拟题二", "qnum": 189, "qtype": "单选题", "score": 1, "stem": "面对复杂多变的安全和发展环境，党的（）会议首次把统筹发展和安全纳入“十四五”时期我国经济社会发展的指导思想。", "options": {"A": "二十大", "B": "十八届三中全会", "C": "十九届五中全会", "D": "十九大"}, "user_answer": "未记录", "correct_answer": "C", "orig_analysis": "", "chapter": "第十三章 维护和塑造国家安全", "error_type": "时间节点与历史分期混淆", "tip": "审题送分锚点！“十四五”规划建议是在2020年“党的十九届五中全会”审议通过的（逢五中全会制定五年规划）。"}, {"id": "p2_q191", "source": "模拟题二", "qnum": 191, "qtype": "单选题", "score": 1, "stem": "党的二十大报告关于对外开放的表述是：中国坚持对外开放的基本国策，坚定奉行（）的开放战略。", "options": {"A": "互利共赢", "B": "合作共赢", "C": "互利互惠", "D": "普惠包容"}, "user_answer": "未记录", "correct_answer": "A", "orig_analysis": "", "chapter": "第十六章 中国特色大国外交和推动构建人类命运共同体", "error_type": "固定官方表述记混", "tip": "一字之差极易踩坑！开放战略固定搭配是“互利共赢”（不是“合作共赢”，合作共赢用于新型国际关系）。"}, {"id": "p2_q193", "source": "模拟题二", "qnum": 193, "qtype": "单选题", "score": 1, "stem": "深化同发展中国家团结合作，中国秉持的理念与原则是（），旨在实现互利共赢。", "options": {"A": "亲诚惠容和与邻为善、以邻为伴", "B": "真实亲诚理念和正确义利观", "C": "相互尊重、公平正义、合作共赢", "D": "独立自主、完全平等、互相尊重、互不干涉内部事务"}, "user_answer": "未记录", "correct_answer": "B", "orig_analysis": "", "chapter": "第十六章 中国特色大国外交和推动构建人类命运共同体", "error_type": "同章姊妹概念/定位混淆", "tip": "外交对象四组对照必背：A=周边外交（亲诚惠容、与邻为善以邻为伴）；B=发展中国家（真实亲诚理念和正确义利观）；C=新型国际关系；D=政党交往四原则！"}], "fill_questions": [{"id": "p1_f446", "source": "模拟题一", "qnum": 446, "qtype": "填空题", "score": 1, "page": 18, "stem": "习近平指出：“我们这么大一个党、这么大一个国家，如果没有[1]定于一尊的权威，党中央决定了的事都不去照办，还是各说各的话、各做各的事，那就什么事情也办不成了。”", "blanks": [["党中央"]], "answer_display": ["[1] 党中央"], "interchangeable": false, "orig_analysis": "", "chapter": "第三章 坚持党的全面领导"}, {"id": "p1_f447", "source": "模拟题一", "qnum": 447, "qtype": "填空题", "score": 1, "page": 18, "stem": "建设教育强国、科技强国、[1]具有内在一致性和相互支撑性。", "blanks": [["人才强国"]], "answer_display": ["[1] 人才强国"], "interchangeable": false, "orig_analysis": "", "chapter": "第七章 社会主义现代化建设的教育、科技、人才战略"}, {"id": "p1_f448", "source": "模拟题一", "qnum": 448, "qtype": "填空题", "score": 1, "page": 18, "stem": "[1]是国家繁荣发展的必由之路，注重的是解决发展内外联动问题。", "blanks": [["开放"]], "answer_display": ["[1] 开放"], "interchangeable": false, "orig_analysis": "", "chapter": "第六章 推动高质量发展"}, {"id": "p1_f449", "source": "模拟题一", "qnum": 449, "qtype": "填空题", "score": 1, "page": 17, "stem": "中国特色社会主义事业总体布局是（），战略布局是“四个全面”。", "blanks": [["五位一体"]], "answer_display": ["[1] 五位一体"], "interchangeable": false, "orig_analysis": "", "chapter": "第一章 新时代坚持和发展中国特色社会主义"}, {"id": "p1_f450", "source": "模拟题一", "qnum": 450, "qtype": "填空题", "score": 1, "page": 17, "stem": "[1]是中国特色社会主义的本质要求，是中国式现代化的重要特征。", "blanks": [["共同富裕"]], "answer_display": ["[1] 共同富裕"], "interchangeable": false, "orig_analysis": "", "chapter": "第四章 坚持以人民为中心"}, {"id": "p1_f451", "source": "模拟题一", "qnum": 451, "qtype": "填空题", "score": 1, "page": 17, "stem": "推动经济社会发展[1]化、低碳化，是实现高质量发展的关键环节。", "blanks": [["绿色"]], "answer_display": ["[1] 绿色"], "interchangeable": false, "orig_analysis": "", "chapter": "第六章 推动高质量发展"}, {"id": "p1_f452", "source": "模拟题一", "qnum": 452, "qtype": "填空题", "score": 1, "page": 16, "stem": "要全面建成新发展格局，必须着力推动实施扩大内需战略同深化[1]有机结合。", "blanks": [["供给侧结构性改革"]], "answer_display": ["[1] 供给侧结构性改革"], "interchangeable": false, "orig_analysis": "", "chapter": "第六章 推动高质量发展"}, {"id": "p1_f453", "source": "模拟题一", "qnum": 453, "qtype": "填空题", "score": 1, "page": 16, "stem": "在全面深化改革开放过程中，要坚持改革决策和[1]相统一、相衔接，做到改革和法治同步推进，增强改革的穿透力。", "blanks": [["立法决策"]], "answer_display": ["[1] 立法决策"], "interchangeable": false, "orig_analysis": "", "chapter": "第五章 全面深化改革开放"}, {"id": "p1_f454", "source": "模拟题一", "qnum": 454, "qtype": "填空题", "score": 1, "page": 16, "stem": "[1]是全面建设社会主义现代化国家的主心骨和领航者，具有严密的组织体系、强有力和广泛的社会动员能力。", "blanks": [["中国共产党"]], "answer_display": ["[1] 中国共产党"], "interchangeable": false, "orig_analysis": "", "chapter": "第三章 坚持党的全面领导"}, {"id": "p1_f455", "source": "模拟题一", "qnum": 455, "qtype": "填空题", "score": 1, "page": 15, "stem": "[1]制度是社会主义民主政治建设的基础。要发展基层民主，保障人民依法直接行使民主权利，实现自我管理、自我服务、自我教育、自我监督。", "blanks": [["基层群众自治"]], "answer_display": ["[1] 基层群众自治"], "interchangeable": false, "orig_analysis": "", "chapter": "第八章 发展全过程人民民主"}, {"id": "p1_f456", "source": "模拟题一", "qnum": 456, "qtype": "填空题", "score": 1, "page": 15, "stem": "[1]是中华民族自立于世界民族之林的奋斗基点，自主创新是我们攀登世界科技高峰的必由之路。", "blanks": [["自力更生"]], "answer_display": ["[1] 自力更生"], "interchangeable": false, "orig_analysis": "", "chapter": "第七章 社会主义现代化建设的教育、科技、人才战略"}, {"id": "p1_f457", "source": "模拟题一", "qnum": 457, "qtype": "填空题", "score": 1, "page": 15, "stem": "实施科教兴国战略，必须把教育摆在优先发展的战略地位，把（）作为提高社会生产力和综合国力的战略支撑。", "blanks": [["科技创新"]], "answer_display": ["[1] 科技创新"], "interchangeable": false, "orig_analysis": "", "chapter": "第七章 社会主义现代化建设的教育、科技、人才战略"}, {"id": "p1_f458", "source": "模拟题一", "qnum": 458, "qtype": "填空题", "score": 1, "page": 14, "stem": "中国特色社会主义进入新时代，我国社会主要矛盾已经转化为[1]和[2]之间的矛盾。", "blanks": [["人民日益增长的美好生活需要"], ["不平衡不充分的发展"]], "answer_display": ["[1] 人民日益增长的美好生活需要", "[2] 不平衡不充分的发展"], "interchangeable": true, "orig_analysis": "两空分别填写矛盾的两个方面，连接词“和”“之间”由题干提供，不属于第二空答案。", "chapter": "第一章 新时代坚持和发展中国特色社会主义"}, {"id": "p1_f459", "source": "模拟题一", "qnum": 459, "qtype": "填空题", "score": 1, "page": 14, "stem": "党的十一届三中全会深刻把握党和国家前途命运，作出实行[1]的历史性决策，推动我国社会主义事业进入新时期。", "blanks": [["改革开放"]], "answer_display": ["[1] 改革开放"], "interchangeable": false, "orig_analysis": "", "chapter": "第五章 全面深化改革开放"}, {"id": "p1_f460", "source": "模拟题一", "qnum": 460, "qtype": "填空题", "score": 1, "page": 14, "stem": "实践证明，[1]是中国走向发展繁荣的正确道路。", "blanks": [["中国特色社会主义道路"]], "answer_display": ["[1] 中国特色社会主义道路"], "interchangeable": false, "orig_analysis": "", "chapter": "第一章 新时代坚持和发展中国特色社会主义"}, {"id": "p1_f461", "source": "模拟题一", "qnum": 461, "qtype": "填空题", "score": 1, "page": 13, "stem": "中国特色社会主义是[1]理论逻辑和中国社会发展历史逻辑的辩证统一。", "blanks": [["科学社会主义"]], "answer_display": ["[1] 科学社会主义"], "interchangeable": false, "orig_analysis": "", "chapter": "第一章 新时代坚持和发展中国特色社会主义"}, {"id": "p1_f462", "source": "模拟题一", "qnum": 462, "qtype": "填空题", "score": 1, "page": 13, "stem": "中国特色社会主义道路自信、理论自信、制度自信、文化自信，来源于实践、来源于人民、来源于真理。[1]深刻揭示了社会主义必然代替资本主义的客观规律，这是我们坚定“四个自信”的理论支撑和根本依据。", "blanks": [["马克思主义"]], "answer_display": ["[1] 马克思主义"], "interchangeable": false, "orig_analysis": "", "chapter": "第一章 新时代坚持和发展中国特色社会主义"}, {"id": "p1_f463", "source": "模拟题一", "qnum": 463, "qtype": "填空题", "score": 1, "page": 13, "stem": "中国式现代化坚持从[1]出发，独立自主制定实现现代化的路线方针政策和战略。", "blanks": [["本国实际", "中国实际", "中国国情"]], "answer_display": ["[1] 本国实际//中国实际//中国国情"], "interchangeable": false, "orig_analysis": "", "chapter": "第二章 以中国式现代化全面推进中华民族伟大复兴"}, {"id": "p1_f464", "source": "模拟题一", "qnum": 464, "qtype": "填空题", "score": 1, "page": 12, "stem": "习近平总书记多次深刻阐述实现中华民族伟大复兴的中国梦，强调中国梦的内涵是国家富强、民族振兴、[1]。", "blanks": [["人民幸福"]], "answer_display": ["[1] 人民幸福"], "interchangeable": false, "orig_analysis": "", "chapter": "第二章 以中国式现代化全面推进中华民族伟大复兴"}, {"id": "p1_f465", "source": "模拟题一", "qnum": 465, "qtype": "填空题", "score": 1, "page": 12, "stem": "社会主义改革开放的出发点和落脚点，是为了更好实现和维护[1]，为了让老百姓过上好日子。", "blanks": [["人民利益"]], "answer_display": ["[1] 人民利益"], "interchangeable": false, "orig_analysis": "", "chapter": "第五章 全面深化改革开放"}, {"id": "p1_f466", "source": "模拟题一", "qnum": 466, "qtype": "填空题", "score": 1, "page": 12, "stem": "培养理想信念坚定的[1]，是巩固和发展社会主义制度、推动社会主义事业顺利发展的基本前提。", "blanks": [["社会主义建设者和接班人", "社会主义建设者和社会主义接班人", "社会主义建设者、社会主义接班人"]], "answer_display": ["[1] 社会主义建设者和接班人//社会主义建设者和社会主义接班人//社会主义建设者、社会主义接班人"], "interchangeable": false, "orig_analysis": "", "chapter": "第七章 社会主义现代化建设的教育、科技、人才战略"}, {"id": "p1_f468", "source": "模拟题一", "qnum": 468, "qtype": "填空题", "score": 1, "page": 11, "stem": "在“四个全面”战略布局中，居于引领地位的战略目标是[1]。", "blanks": [["全面建设社会主义现代化国家"]], "answer_display": ["[1] 全面建设社会主义现代化国家"], "interchangeable": false, "orig_analysis": "战略目标是全面建设社会主义现代化国家；全面深化改革、全面依法治国、全面从严治党是三大战略举措。", "chapter": "第一章 新时代坚持和发展中国特色社会主义"}, {"id": "p1_f469", "source": "模拟题一", "qnum": 469, "qtype": "填空题", "score": 1, "page": 11, "stem": "习近平总书记指出：“中国这么多人，[1]上去了，将来人才就会像井喷一样涌现出来。这是最有竞争力的。”", "blanks": [["教育"]], "answer_display": ["[1] 教育"], "interchangeable": false, "orig_analysis": "", "chapter": "第七章 社会主义现代化建设的教育、科技、人才战略"}, {"id": "p1_f470", "source": "模拟题一", "qnum": 470, "qtype": "填空题", "score": 1, "page": 11, "stem": "习近平总书记指出，坚持和加强[1]，关系党和国家前途命运，我们的全部事业都建立在这个基础之上，都根植于这个最本质特征和最大优势。", "blanks": [["党的全面领导"]], "answer_display": ["[1] 党的全面领导"], "interchangeable": true, "orig_analysis": "", "chapter": "第三章 坚持党的全面领导"}, {"id": "p1_f471", "source": "模拟题一", "qnum": 471, "qtype": "填空题", "score": 1, "page": 10, "stem": "全面建设社会主义现代化国家的内在要求和重要目标是发展[1]。", "blanks": [["社会主义民主政治"]], "answer_display": ["[1] 社会主义民主政治"], "interchangeable": false, "orig_analysis": "", "chapter": "第八章 发展全过程人民民主"}, {"id": "p1_f472", "source": "模拟题一", "qnum": 472, "qtype": "填空题", "score": 1, "page": 10, "stem": "党的十九届六中全会审议通过的《中共中央关于党的百年奋斗重大成就和历史经验的决议》，明确将“坚持[1]”作为党的百年奋斗积累的宝贵经验的第一条，这是党的百年奋斗得出的重大历史结论。", "blanks": [["党的领导"]], "answer_display": ["[1] 党的领导"], "interchangeable": false, "orig_analysis": "", "chapter": "第三章 坚持党的全面领导"}, {"id": "p1_f473", "source": "模拟题一", "qnum": 473, "qtype": "填空题", "score": 1, "page": 10, "stem": "全面建设社会主义现代化国家的进程分两个阶段来安排，第二个阶段，从2035年到本世纪中叶，在基本实现现代化的基础上，再奋斗15年，把我国建成富强民主文明和谐美丽的[1]。", "blanks": [["社会主义现代化强国"]], "answer_display": ["[1] 社会主义现代化强国"], "interchangeable": false, "orig_analysis": "", "chapter": "第二章 以中国式现代化全面推进中华民族伟大复兴"}, {"id": "p1_f474", "source": "模拟题一", "qnum": 474, "qtype": "填空题", "score": 1, "page": 9, "stem": "[1]是中国共产党人的初心，是激励中国共产党人不断前进的动力。", "blanks": [["为人民谋幸福", "为中国人民谋幸福"]], "answer_display": ["[1] 为人民谋幸福//为中国人民谋幸福"], "interchangeable": false, "orig_analysis": "", "chapter": "第四章 坚持以人民为中心"}, {"id": "p1_f475", "source": "模拟题一", "qnum": 475, "qtype": "填空题", "score": 1, "page": 9, "stem": "党始终坚持真理、修正错误，自我净化、自我完善、自我革新、自我提高，始终保持强大的创造力、凝聚力、战斗力，这体现出，中国共产党的[1]是中国特色社会主义制度优势的主要来源。", "blanks": [["自身优势"]], "answer_display": ["[1] 自身优势"], "interchangeable": false, "orig_analysis": "", "chapter": "第三章 坚持党的全面领导"}, {"id": "p1_f476", "source": "模拟题一", "qnum": 476, "qtype": "填空题", "score": 1, "page": 9, "stem": "全面深化改革需要有管总的目标，因为各领域改革不能各自为政，必须统筹考虑改革最终要取得的[1]。", "blanks": [["整体结果", "整体成效", "总体成效"]], "answer_display": ["[1] 整体结果//整体成效//总体成效"], "interchangeable": false, "orig_analysis": "这里考查改革的整体结果意识；不要求机械背诵引文中的全部连接词。", "chapter": "第五章 全面深化改革开放"}, {"id": "p1_f477", "source": "模拟题一", "qnum": 477, "qtype": "填空题", "score": 1, "page": 8, "stem": "纵观人类发展史，[1]始终是一个国家、一个民族发展的不竭动力。", "blanks": [["创新"]], "answer_display": ["[1] 创新"], "interchangeable": false, "orig_analysis": "", "chapter": "第六章 推动高质量发展"}, {"id": "p1_f478", "source": "模拟题一", "qnum": 478, "qtype": "填空题", "score": 1, "page": 8, "stem": "新时代抓发展，必须更加突出发展理念，坚定不移贯彻[1]、协调、绿色、开放、共享的新发展理念。", "blanks": [["创新"]], "answer_display": ["[1] 创新"], "interchangeable": false, "orig_analysis": "", "chapter": "第六章 推动高质量发展"}, {"id": "p1_f479", "source": "模拟题一", "qnum": 479, "qtype": "填空题", "score": 1, "page": 8, "stem": "中国共产党作为最高政治领导力量，在党和国家事业发展中居于[1]。", "blanks": [["核心地位"]], "answer_display": ["[1] 核心地位"], "interchangeable": false, "orig_analysis": "", "chapter": "第三章 坚持党的全面领导"}, {"id": "p1_f480", "source": "模拟题一", "qnum": 480, "qtype": "填空题", "score": 1, "page": 7, "stem": "[1]是坚持党的领导、人民当家作主、依法治国有机统一的根本政治制度安排。", "blanks": [["人民代表大会制度"]], "answer_display": ["[1] 人民代表大会制度"], "interchangeable": false, "orig_analysis": "", "chapter": "第八章 发展全过程人民民主"}, {"id": "p1_f481", "source": "模拟题一", "qnum": 481, "qtype": "填空题", "score": 1, "page": 7, "stem": "中国外交是人民的外交，在外交工作中，中国共产党始终坚持[1]的理念。", "blanks": [["外交为民"]], "answer_display": ["[1] 外交为民"], "interchangeable": false, "orig_analysis": "", "chapter": "第十六章 中国特色大国外交和推动构建人类命运共同体"}, {"id": "p1_f482", "source": "模拟题一", "qnum": 482, "qtype": "填空题", "score": 1, "page": 7, "stem": "中国式现代化既要物质财富极大丰富，也要精神财富极大丰富、在思想文化上自信自强。习近平指出：“当高楼大厦在我国大地上遍地林立时，[1]的大厦也应该巍然耸立。”", "blanks": [["中华民族精神"]], "answer_display": ["[1] 中华民族精神"], "interchangeable": false, "orig_analysis": "", "chapter": "第二章 以中国式现代化全面推进中华民族伟大复兴"}, {"id": "p1_f483", "source": "模拟题一", "qnum": 483, "qtype": "填空题", "score": 1, "page": 6, "stem": "[1]是人生的第一所学校，要给孩子讲好“人生第一课”，帮助扣好人生第一粒扣子。", "blanks": [["家庭"]], "answer_display": ["[1] 家庭"], "interchangeable": false, "orig_analysis": "", "chapter": "第七章 社会主义现代化建设的教育、科技、人才战略"}, {"id": "p1_f484", "source": "模拟题一", "qnum": 484, "qtype": "填空题", "score": 1, "page": 6, "stem": "全面建设社会主义现代化国家、全面推进中华民族伟大复兴，动力在于全面深化[1]。", "blanks": [["改革开放"]], "answer_display": ["[1] 改革开放"], "interchangeable": false, "orig_analysis": "", "chapter": "第五章 全面深化改革开放"}, {"id": "p1_f485", "source": "模拟题一", "qnum": 485, "qtype": "填空题", "score": 1, "page": 6, "stem": "[1]是中国共产党执政的最深厚基础和最大底气。", "blanks": [["人民"]], "answer_display": ["[1] 人民"], "interchangeable": false, "orig_analysis": "", "chapter": "第四章 坚持以人民为中心"}, {"id": "p1_f486", "source": "模拟题一", "qnum": 486, "qtype": "填空题", "score": 1, "page": 5, "stem": "中国特色社会主义事业是全面发展、[1]的事业。", "blanks": [["全面进步"]], "answer_display": ["[1] 全面进步"], "interchangeable": true, "orig_analysis": "", "chapter": "第一章 新时代坚持和发展中国特色社会主义"}, {"id": "p1_f487", "source": "模拟题一", "qnum": 487, "qtype": "填空题", "score": 1, "page": 5, "stem": "构建新发展格局必须保证[1]的畅通无阻，实现生产、分配、流通、消费各环节有机衔接。", "blanks": [["经济循环"]], "answer_display": ["[1] 经济循环"], "interchangeable": false, "orig_analysis": "", "chapter": "第六章 推动高质量发展"}, {"id": "p1_f488", "source": "模拟题一", "qnum": 488, "qtype": "填空题", "score": 1, "page": 5, "stem": "根据经济社会发展变化，适时对[1]作出科学判断，并在此基础上提出党的中心任务，是推动党和国家事业不断向前发展的宝贵经验。", "blanks": [["社会主要矛盾"]], "answer_display": ["[1] 社会主要矛盾"], "interchangeable": false, "orig_analysis": "", "chapter": "第一章 新时代坚持和发展中国特色社会主义"}, {"id": "p1_f489", "source": "模拟题一", "qnum": 489, "qtype": "填空题", "score": 1, "page": 4, "stem": "坚持营造[1]的环境是做好人才工作的社会条件。", "blanks": [["识才爱才敬才用才"]], "answer_display": ["[1] 识才爱才敬才用才"], "interchangeable": false, "orig_analysis": "", "chapter": "第七章 社会主义现代化建设的教育、科技、人才战略"}, {"id": "p1_f490", "source": "模拟题一", "qnum": 490, "qtype": "填空题", "score": 1, "page": 4, "stem": "[1]是推进中国式现代化最坚实的根基、最深厚的力量，推进中国式现代化，必须维护人民根本利益，增进民生福祉。", "blanks": [["人民"]], "answer_display": ["[1] 人民"], "interchangeable": false, "orig_analysis": "", "chapter": "第四章 坚持以人民为中心"}, {"id": "p1_f491", "source": "模拟题一", "qnum": 491, "qtype": "填空题", "score": 1, "page": 4, "stem": "习近平新时代中国特色社会主义思想指导我们党团结带领全国各族人民，统揽伟大斗争、伟大工程、伟大事业、伟大梦想，开创了中国特色社会主义新时代，完成了脱贫攻坚、全面建成小康社会的历史任务，续写了[1]和[2]两大奇迹。", "blanks": [["经济快速发展"], ["社会长期稳定"]], "answer_display": ["[1] 经济快速发展", "[2] 社会长期稳定"], "interchangeable": true, "orig_analysis": "", "chapter": "导论"}, {"id": "p1_f492", "source": "模拟题一", "qnum": 492, "qtype": "填空题", "score": 1, "page": 3, "stem": "习近平总书记在党的十九届四中全会第二次全体会议上指出，制度优势是一个政党、一个国家的最大优势，[1]稳则国家稳。", "blanks": [["制度"]], "answer_display": ["[1] 制度"], "interchangeable": false, "orig_analysis": "", "chapter": "第一章 新时代坚持和发展中国特色社会主义"}, {"id": "p1_f493", "source": "模拟题一", "qnum": 493, "qtype": "填空题", "score": 1, "page": 3, "stem": "[1]是保证全党全国各族人民思想统一、步调一致的坚实基础。", "blanks": [["思想引领力"]], "answer_display": ["[1] 思想引领力"], "interchangeable": false, "orig_analysis": "", "chapter": "导论"}, {"id": "p1_f494", "source": "模拟题一", "qnum": 494, "qtype": "填空题", "score": 1, "page": 3, "stem": "坚持和发展中国特色社会主义的总任务，是实现社会主义现代化和[1]。", "blanks": [["中华民族伟大复兴"]], "answer_display": ["[1] 中华民族伟大复兴"], "interchangeable": false, "orig_analysis": "", "chapter": "第一章 新时代坚持和发展中国特色社会主义"}, {"id": "p1_f495", "source": "模拟题一", "qnum": 495, "qtype": "填空题", "score": 1, "page": 2, "stem": "[1]是中国特色解决民族问题的正确道路的重要内容和制度保障。", "blanks": [["民族区域自治制度"]], "answer_display": ["[1] 民族区域自治制度"], "interchangeable": false, "orig_analysis": "", "chapter": "第八章 发展全过程人民民主"}, {"id": "p1_f496", "source": "模拟题一", "qnum": 496, "qtype": "填空题", "score": 1, "page": 2, "stem": "发展是解决我国一切问题的基础和关键，新时代新阶段的发展必须贯彻[1]。", "blanks": [["新发展理念"]], "answer_display": ["[1] 新发展理念"], "interchangeable": false, "orig_analysis": "", "chapter": "第六章 推动高质量发展"}, {"id": "p1_f497", "source": "模拟题一", "qnum": 497, "qtype": "填空题", "score": 1, "page": 2, "stem": "以[1]促改革、促发展是我国发展不断取得新成就的宝贵经验。", "blanks": [["开放"]], "answer_display": ["[1] 开放"], "interchangeable": false, "orig_analysis": "", "chapter": "第五章 全面深化改革开放"}, {"id": "p1_f498", "source": "模拟题一", "qnum": 498, "qtype": "填空题", "score": 1, "page": 1, "stem": "[1]是新时代坚持和发展中国特色社会主义的根本动力，也是稳大局、应变局、开新局的重要抓手。", "blanks": [["全面深化改革开放"]], "answer_display": ["[1] 全面深化改革开放"], "interchangeable": false, "orig_analysis": "", "chapter": "第五章 全面深化改革开放"}, {"id": "p1_f499", "source": "模拟题一", "qnum": 499, "qtype": "填空题", "score": 1, "page": 1, "stem": "新发展阶段是我国社会主义初级阶段历史进程中的一个重要阶段，是中国共产党带领人民迎来从站起来、富起来到强起来历史性跨越的新阶段，是全面建设社会主义现代化国家、向[1]进军的重要阶段。", "blanks": [["第二个百年奋斗目标"]], "answer_display": ["[1] 第二个百年奋斗目标"], "interchangeable": false, "orig_analysis": "", "chapter": "第六章 推动高质量发展"}, {"id": "p1_f500", "source": "模拟题一", "qnum": 500, "qtype": "填空题", "score": 1, "page": 1, "stem": "[1]是中国共产党的根本政治立场，是党区别于其他政党的显著标志。", "blanks": [["人民立场"]], "answer_display": ["[1] 人民立场"], "interchangeable": false, "orig_analysis": "", "chapter": "第四章 坚持以人民为中心"}, {"id": "p2_f456", "source": "模拟题二", "qnum": 456, "qtype": "填空题", "score": 1, "stem": "要持之以恒正风肃纪，坚决纠正[1]问题，力戒形式主义、官僚主义。", "blanks": [["“四风”", "四风"]], "answer_display": ["[1] “四风”//四风"], "interchangeable": false, "orig_analysis": "", "chapter": "第十七章 全面从严治党"}, {"id": "p2_f457", "source": "模拟题二", "qnum": 457, "qtype": "填空题", "score": 1, "stem": "坚持用马克思主义特别是中国化时代化的马克思主义武装全党、教育人民、指导实践，必须坚持[1]的学风，用马克思主义观察时代、把握时代、引领时代，增强对当代中国马克思主义、二十一世纪马克思主义的政治认同、思想认同、理论认同、情感认同。", "blanks": [["理论联系实际"]], "answer_display": ["[1] 理论联系实际"], "interchangeable": false, "orig_analysis": "", "chapter": "第十章 建设社会主义文化强国"}, {"id": "p2_f458", "source": "模拟题二", "qnum": 458, "qtype": "填空题", "score": 1, "stem": "[1]是我们立党立国、兴党兴国的根本指导思想。", "blanks": [["马克思主义"]], "answer_display": ["[1] 马克思主义"], "interchangeable": false, "orig_analysis": "", "chapter": "第十章 建设社会主义文化强国"}, {"id": "p2_f459", "source": "模拟题二", "qnum": 459, "qtype": "填空题", "score": 1, "stem": "强军目标科学内涵指出，[1]是保证，关系军队的性质、宗旨、本色。", "blanks": [["作风优良"]], "answer_display": ["[1] 作风优良"], "interchangeable": false, "orig_analysis": "", "chapter": "第十四章 建设巩固国防和强大人民军队"}, {"id": "p2_f460", "source": "模拟题二", "qnum": 460, "qtype": "填空题", "score": 1, "stem": "[1]是两岸关系和平发展的最大障碍，是台海和平稳定的最大威胁。", "blanks": [["“台独”分裂势力及其活动", "台独分裂势力及其活动", "台独", "“台独”"]], "answer_display": ["[1] 台独分裂势力及其活动//台独"], "interchangeable": false, "orig_analysis": "", "chapter": "第十五章 坚持“一国两制”和推进祖国完全统一"}, {"id": "p2_f461", "source": "模拟题二", "qnum": 461, "qtype": "填空题", "score": 1, "stem": "党的十八大以来，全面建成小康社会取得伟大历史性成就，特别是决战脱贫攻坚取得全面胜利，困扰中华民族几千年的[1]问题得到历史性解决。", "blanks": [["绝对贫困"]], "answer_display": ["[1] 绝对贫困"], "interchangeable": false, "orig_analysis": "", "chapter": "第十一章 以保障和改善民生为重点加强社会建设"}, {"id": "p2_f462", "source": "模拟题二", "qnum": 462, "qtype": "填空题", "score": 1, "stem": "要把[1]作为发展的根本目的，扎实推进各项民生事业，使改革发展成果更多更公平惠及全体人民。", "blanks": [["增进民生福祉"]], "answer_display": ["[1] 增进民生福祉"], "interchangeable": false, "orig_analysis": "", "chapter": "第十一章 以保障和改善民生为重点加强社会建设"}, {"id": "p2_f463", "source": "模拟题二", "qnum": 463, "qtype": "填空题", "score": 1, "stem": "习近平强军思想明确中国共产党建军治军的基本方式是[1]。", "blanks": [["依法治军"]], "answer_display": ["[1] 依法治军"], "interchangeable": false, "orig_analysis": "", "chapter": "第十四章 建设巩固国防和强大人民军队"}, {"id": "p2_f464", "source": "模拟题二", "qnum": 464, "qtype": "填空题", "score": 1, "stem": "我们要建设的现代化是人与自然[1]的现代化。", "blanks": [["和谐共生"]], "answer_display": ["[1] 和谐共生"], "interchangeable": false, "orig_analysis": "", "chapter": "第十二章 建设社会主义生态文明"}, {"id": "p2_f465", "source": "模拟题二", "qnum": 465, "qtype": "填空题", "score": 1, "stem": "党的十九届四中全会提出坚持和完善[1]的社会治理制度，体现了我们党对社会运行和社会治理规律认识的不断深化。", "blanks": [["共建共治共享"]], "answer_display": ["[1] 共建共治共享"], "interchangeable": false, "orig_analysis": "", "chapter": "第十一章 以保障和改善民生为重点加强社会建设"}, {"id": "p2_f466", "source": "模拟题二", "qnum": 466, "qtype": "填空题", "score": 1, "stem": "全面从严治党是一场伟大的[1]。", "blanks": [["自我革命"]], "answer_display": ["[1] 自我革命"], "interchangeable": false, "orig_analysis": "", "chapter": "第十七章 全面从严治党"}, {"id": "p2_f467", "source": "模拟题二", "qnum": 467, "qtype": "填空题", "score": 1, "stem": "法治监督体系以规范和约束[1]的运行为重点。", "blanks": [["公权力"]], "answer_display": ["[1] 公权力"], "interchangeable": false, "orig_analysis": "", "chapter": "第九章 全面依法治国"}, {"id": "p2_f468", "source": "模拟题二", "qnum": 468, "qtype": "填空题", "score": 1, "stem": "总体国家安全观的宗旨是[1]。", "blanks": [["人民安全"]], "answer_display": ["[1] 人民安全"], "interchangeable": false, "orig_analysis": "", "chapter": "第十三章 维护和塑造国家安全"}, {"id": "p2_f469", "source": "模拟题二", "qnum": 469, "qtype": "填空题", "score": 1, "stem": "党的十八大以来，以习近平同志为核心的党中央坚持[1]的发展思想，在发展中保障和改善民生。", "blanks": [["以人民为中心"]], "answer_display": ["[1] 以人民为中心"], "interchangeable": false, "orig_analysis": "", "chapter": "第十一章 以保障和改善民生为重点加强社会建设"}, {"id": "p2_f470", "source": "模拟题二", "qnum": 470, "qtype": "填空题", "score": 1, "stem": "习近平外交思想，坚持以[1]为根本增强战略自信。", "blanks": [["中国特色社会主义"]], "answer_display": ["[1] 中国特色社会主义"], "interchangeable": false, "orig_analysis": "", "chapter": "第十六章 中国特色大国外交和推动构建人类命运共同体"}, {"id": "p2_f471", "source": "模拟题二", "qnum": 471, "qtype": "填空题", "score": 1, "stem": "我们坚定文化自信的深厚基础是[1]。", "blanks": [["中华优秀传统文化"]], "answer_display": ["[1] 中华优秀传统文化"], "interchangeable": false, "orig_analysis": "", "chapter": "第十章 建设社会主义文化强国"}, {"id": "p2_f472", "source": "模拟题二", "qnum": 472, "qtype": "填空题", "score": 1, "stem": "两岸同属一个国家、两岸同胞同属一个[1]，这一历史事实和法理基础从未改变，也不可能改变。", "blanks": [["民族"]], "answer_display": ["[1] 民族"], "interchangeable": false, "orig_analysis": "", "chapter": "第十五章 坚持“一国两制”和推进祖国完全统一"}, {"id": "p2_f473", "source": "模拟题二", "qnum": 473, "qtype": "填空题", "score": 1, "stem": "国无德不兴，人无德不立。实施公民[1]工程，是不断提高全体人民道德素质的灵魂工程。", "blanks": [["道德建设"]], "answer_display": ["[1] 道德建设"], "interchangeable": false, "orig_analysis": "", "chapter": "第十章 建设社会主义文化强国"}, {"id": "p2_f474", "source": "模拟题二", "qnum": 474, "qtype": "填空题", "score": 1, "stem": "[1]为深入推进全面依法治国、加快建设社会主义法治国家，提供了根本遵循和行动指南。", "blanks": [["习近平法治思想"]], "answer_display": ["[1] 习近平法治思想"], "interchangeable": false, "orig_analysis": "", "chapter": "第九章 全面依法治国"}, {"id": "p2_f475", "source": "模拟题二", "qnum": 475, "qtype": "填空题", "score": 1, "stem": "一体推进不敢腐、不能腐、不想腐，有利于实现干部清正、政府清廉、政治清明、社会（）。", "blanks": [["清朗"]], "answer_display": ["[1] 清朗"], "interchangeable": false, "orig_analysis": "", "chapter": "第十七章 全面从严治党"}, {"id": "p2_f476", "source": "模拟题二", "qnum": 476, "qtype": "填空题", "score": 1, "stem": "应对生态环境挑战，必须摒弃“单边主义”“极端利己主义”“甩锅推责”，打造[1]的全球生态治理体系。", "blanks": [["多元共治"]], "answer_display": ["[1] 多元共治"], "interchangeable": false, "orig_analysis": "", "chapter": "第十二章 建设社会主义生态文明"}, {"id": "p2_f477", "source": "模拟题二", "qnum": 477, "qtype": "填空题", "score": 1, "stem": "在一定时期内，二氧化碳排放量与通过植树造林、生态碳汇、碳捕集等方式实现的吸收或移除量相抵，实现二氧化碳净零排放，称为[1]。", "blanks": [["碳中和"]], "answer_display": ["[1] 碳中和"], "interchangeable": false, "orig_analysis": "碳中和强调排放与吸收或移除相平衡，不意味着一切生产生活活动完全不产生二氧化碳。", "chapter": "第十二章 建设社会主义生态文明"}, {"id": "p2_f478", "source": "模拟题二", "qnum": 478, "qtype": "填空题", "score": 1, "stem": "坚持[1]、[2]，是繁荣发展社会主义文化的重要方针。", "blanks": [["百花齐放"], ["百家争鸣"]], "answer_display": ["[1] 百花齐放", "[2] 百家争鸣"], "interchangeable": true, "orig_analysis": "", "chapter": "第十章 建设社会主义文化强国"}, {"id": "p2_f479", "source": "模拟题二", "qnum": 479, "qtype": "填空题", "score": 1, "stem": "坚持总体国家安全观必须坚持[1]至上。", "blanks": [["国家利益"]], "answer_display": ["[1] 国家利益"], "interchangeable": false, "orig_analysis": "", "chapter": "第十三章 维护和塑造国家安全"}, {"id": "p2_f480", "source": "模拟题二", "qnum": 480, "qtype": "填空题", "score": 1, "stem": "处理好绿水青山和金山银山的关系，必须要处理好高质量发展和高水平保护的关系，通过高水平环境保护，不断塑造发展的新动能、新优势，着力构建[1]经济体系。", "blanks": [["绿色低碳循环"]], "answer_display": ["[1] 绿色低碳循环"], "interchangeable": false, "orig_analysis": "", "chapter": "第十二章 建设社会主义生态文明"}, {"id": "p2_f481", "source": "模拟题二", "qnum": 481, "qtype": "填空题", "score": 1, "stem": "“一国两制”在台湾的具体实现形式会充分考虑台湾现实情况，会充分吸收[1]意见和建议，会充分照顾到台湾同胞利益和感情。", "blanks": [["两岸各界"]], "answer_display": ["[1] 两岸各界"], "interchangeable": false, "orig_analysis": "", "chapter": "第十五章 坚持“一国两制”和推进祖国完全统一"}, {"id": "p2_f482", "source": "模拟题二", "qnum": 482, "qtype": "填空题", "score": 1, "stem": "用来比喻大概率、影响巨大、已有预警迹象却容易被忽视的潜在危机的概念是[1]。", "blanks": [["灰犀牛", "“灰犀牛”"]], "answer_display": ["[1] 灰犀牛//“灰犀牛”"], "interchangeable": false, "orig_analysis": "", "chapter": "第十三章 维护和塑造国家安全"}, {"id": "p2_f483", "source": "模拟题二", "qnum": 483, "qtype": "填空题", "score": 1, "stem": "[1]为破解我国国家安全面临的难题、推进新时代国家安全工作提供了基本遵循。", "blanks": [["总体国家安全观"]], "answer_display": ["[1] 总体国家安全观"], "interchangeable": false, "orig_analysis": "", "chapter": "第十三章 维护和塑造国家安全"}, {"id": "p2_f484", "source": "模拟题二", "qnum": 484, "qtype": "填空题", "score": 1, "stem": "要解决好工业文明带来的矛盾，以（）为目标，实现世界的可持续发展和人的全面发展。", "blanks": [["人与自然和谐共生"]], "answer_display": ["[1] 人与自然和谐共生"], "interchangeable": false, "orig_analysis": "", "chapter": "第十二章 建设社会主义生态文明"}, {"id": "p2_f485", "source": "模拟题二", "qnum": 485, "qtype": "填空题", "score": 1, "stem": "把权力关进[1]的笼子里，是深化全面从严治党的重要目标和要求。", "blanks": [["制度"]], "answer_display": ["[1] 制度"], "interchangeable": false, "orig_analysis": "", "chapter": "第十七章 全面从严治党"}, {"id": "p2_f486", "source": "模拟题二", "qnum": 486, "qtype": "填空题", "score": 1, "stem": "生态环境是人类生存最为基础的条件，[1]是关系中华民族永续发展的根本大计。", "blanks": [["生态文明建设"]], "answer_display": ["[1] 生态文明建设"], "interchangeable": false, "orig_analysis": "", "chapter": "第十二章 建设社会主义生态文明"}, {"id": "p2_f487", "source": "模拟题二", "qnum": 487, "qtype": "填空题", "score": 1, "stem": "[1]是完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化的重要方面，是中国特色社会主义的本质要求和重要保障。", "blanks": [["全面依法治国"]], "answer_display": ["[1] 全面依法治国"], "interchangeable": false, "orig_analysis": "", "chapter": "第九章 全面依法治国"}, {"id": "p2_f488", "source": "模拟题二", "qnum": 488, "qtype": "填空题", "score": 1, "stem": "[1]集中体现着全体人民共同的价值追求，是凝聚人心、汇聚民力的强大力量。", "blanks": [["社会主义核心价值观"]], "answer_display": ["[1] 社会主义核心价值观"], "interchangeable": false, "orig_analysis": "", "chapter": "第十章 建设社会主义文化强国"}, {"id": "p2_f489", "source": "模拟题二", "qnum": 489, "qtype": "填空题", "score": 1, "stem": "[1]明确提出形成中国特色社会主义法律体系的重大任务。", "blanks": [["党的十五大", "十五大"]], "answer_display": ["[1] 党的十五大//十五大"], "interchangeable": false, "orig_analysis": "", "chapter": "第九章 全面依法治国"}, {"id": "p2_f490", "source": "模拟题二", "qnum": 490, "qtype": "填空题", "score": 1, "stem": "绿水青山就是金山银山，阐述了[1]和生态环境保护的关系，揭示了保护生态环境就是保护生产力、改善生态环境就是发展生产力的道理，指明了实现发展和保护协同共生的新路径。", "blanks": [["经济发展"]], "answer_display": ["[1] 经济发展"], "interchangeable": false, "orig_analysis": "", "chapter": "第十二章 建设社会主义生态文明"}, {"id": "p2_f491", "source": "模拟题二", "qnum": 491, "qtype": "填空题", "score": 1, "stem": "[1]是将风险隐患解决在基层、化解在萌芽状态的最直接、最有效力的治理层级，处于推进基层治理现代化的前线位置。", "blanks": [["市域"]], "answer_display": ["[1] 市域"], "interchangeable": false, "orig_analysis": "", "chapter": "第十一章 以保障和改善民生为重点加强社会建设"}, {"id": "p2_f492", "source": "模拟题二", "qnum": 492, "qtype": "填空题", "score": 1, "stem": "全面依法治国必须正确处理政治和法治、改革和法治、依法治国和以德治国、依法治国和[1]的关系。", "blanks": [["依规治党"]], "answer_display": ["[1] 依规治党"], "interchangeable": false, "orig_analysis": "", "chapter": "第九章 全面依法治国"}, {"id": "p2_f493", "source": "模拟题二", "qnum": 493, "qtype": "填空题", "score": 1, "stem": "“一国两制”方针是一个完整的体系。维护[1]、安全、发展利益是“一国两制”方针的最高原则，在这个前提下，香港、澳门保持原有的资本主义制度长期不变，享有高度自治权。", "blanks": [["国家主权"]], "answer_display": ["[1] 国家主权"], "interchangeable": false, "orig_analysis": "", "chapter": "第十五章 坚持“一国两制”和推进祖国完全统一"}, {"id": "p2_f494", "source": "模拟题二", "qnum": 494, "qtype": "填空题", "score": 1, "stem": "[1]旗帜鲜明地回答了新时代中国应当推动建设什么样的世界、构建什么样的国际关系，中国需要什么样的外交，怎样办好新时代外交等一系列重大理论和实践问题。", "blanks": [["习近平外交思想"]], "answer_display": ["[1] 习近平外交思想"], "interchangeable": false, "orig_analysis": "", "chapter": "第十六章 中国特色大国外交和推动构建人类命运共同体"}, {"id": "p2_f495", "source": "模拟题二", "qnum": 495, "qtype": "填空题", "score": 1, "stem": "中国式现代化是物质文明和[1]相协调的现代化，全面建成社会主义现代化强国必然要求建设社会主义文化强国。", "blanks": [["精神文明"]], "answer_display": ["[1] 精神文明"], "interchangeable": false, "orig_analysis": "", "chapter": "第十章 建设社会主义文化强国"}, {"id": "p2_f496", "source": "模拟题二", "qnum": 496, "qtype": "填空题", "score": 1, "stem": "[1]是国家法律的先导和指引，是立法的依据和执法司法的重要指导，要通过法律保障党的政策有效实施。", "blanks": [["党的政策"]], "answer_display": ["[1] 党的政策"], "interchangeable": false, "orig_analysis": "", "chapter": "第九章 全面依法治国"}, {"id": "p2_f497", "source": "模拟题二", "qnum": 497, "qtype": "填空题", "score": 1, "stem": "党的十八大以来，以习近平同志为核心的党中央创造性提出并发展[1]，坚持统筹发展和安全，加快构建统筹各领域安全的新安全格局。", "blanks": [["总体国家安全观"]], "answer_display": ["[1] 总体国家安全观"], "interchangeable": false, "orig_analysis": "", "chapter": "第十三章 维护和塑造国家安全"}, {"id": "p2_f498", "source": "模拟题二", "qnum": 498, "qtype": "填空题", "score": 1, "stem": "二氧化碳排放量达到峰值后进入下降阶段，称为[1]。我国提出力争2030年前实现这一目标。", "blanks": [["碳达峰"]], "answer_display": ["[1] 碳达峰"], "interchangeable": false, "orig_analysis": "", "chapter": "第十二章 建设社会主义生态文明"}, {"id": "p2_f499", "source": "模拟题二", "qnum": 499, "qtype": "填空题", "score": 1, "stem": "把[1]纳入中国特色社会主义法治体系，是我国法治区别于其他国家法治的鲜明特征。", "blanks": [["党内法规体系"]], "answer_display": ["[1] 党内法规体系"], "interchangeable": false, "orig_analysis": "", "chapter": "第九章 全面依法治国"}, {"id": "p2_f500", "source": "模拟题二", "qnum": 500, "qtype": "填空题", "score": 1, "stem": "[1]实现了马克思主义军事理论中国化时代化的新飞跃。", "blanks": [["习近平强军思想"]], "answer_display": ["[1] 习近平强军思想"], "interchangeable": false, "orig_analysis": "", "chapter": "第十四章 建设巩固国防和强大人民军队"}]};
+const STORAGE_KEY = "xigai_mobile_quiz_v2";
+
+let DATA = JSON.parse(JSON.stringify(INITIAL_DATA));
+let state = loadState();
+let tab = "wrong"; // 'wrong' | 'fill' | 'ana'
+
+// Default status = "TODO" (unarchived / not yet done right). Doing right archives the question!
+let wFilter = { source: "ALL", chapter: "ALL", status: "TODO", shuffle: false };
+let fFilter = { source: "ALL", chapter: "ALL", status: "TODO", shuffle: false, mode: "tap" };
+
+let list = [];
+let idx = 0;
+let autoTimer = null;
+
+// Ephemeral per-card session state:
+// - Wrong attempt: shown until user taps "看完答案，恢复未选再做" OR navigates away (auto-cleared back to unselected!)
+// - Right attempt: immediately archived (status="ok"), removed from TODO queue on auto-advance or leaving card.
+let wSes = {};
+let fSes = {};
+
+function defaultState() {
+  return {
+    theme: "light",
+    autoNext: true,
+    wProg: {}, // id -> { status: 'ok'|'retry', wrongCount: 0, star: bool }
+    fProg: {}
+  };
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("xigai_mobile_quiz_v1");
+    if (!raw) return defaultState();
+    const s = Object.assign(defaultState(), JSON.parse(raw));
+    // Migrate old 'bad' -> 'retry'
+    for (const m of [s.wProg, s.fProg]) {
+      for (const k of Object.keys(m || {})) {
+        if (m[k].status === "bad") { m[k].status = "retry"; m[k].wrongCount = m[k].wrongCount || 1; }
+      }
+    }
+    return s;
+  } catch (e) { return defaultState(); }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function shuffle(a) {
+  const arr = a.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function clearAutoTimer() {
+  if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
+  const ab = document.getElementById("autoNextBtn");
+  ab.classList.toggle("on", state.autoNext);
+  ab.textContent = state.autoNext ? "⚡自动切" : "⏸手动切";
+}
+function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); }
+function toggleAutoNext() { state.autoNext = !state.autoNext; saveState(); applyTheme(); }
+
+function resetAllProgress() {
+  if (!confirm("确定清空手机端所有已归档与刷题记录吗？")) return;
+  state.wProg = {}; state.fProg = {};
+  wSes = {}; fSes = {};
+  saveState();
+  closeSheet();
+  rebuildList();
+}
+
+// Plausible distractors for instant-tap Fill mode
+const ALL_FILL_SINGLE_POOL = [...new Set(DATA.fill_questions.filter(q => q.blanks.length === 1).map(q => q.blanks[0][0]))];
+const MULTI_DISTRACTORS = [
+  ["物质文明建设", "精神文明建设"],
+  ["全面深化改革", "全面依法治国"],
+  ["高质量发展", "高水平安全"],
+  ["国内大循环", "国际大循环"],
+  ["人民当家作主", "依法治国"],
+  ["国家富强", "民族振兴"]
+];
+
+function getFillTapChoices(q) {
+  if (fSes[q.id]?.choices) return fSes[q.id].choices;
+  let rightLabel = "";
+  let distractors = [];
+  if (q.blanks.length === 1) {
+    rightLabel = q.blanks[0][0];
+    const targetLen = rightLabel.length;
+    const candidates = ALL_FILL_SINGLE_POOL.filter(t => t !== rightLabel && !q.blanks[0].includes(t));
+    const scored = candidates.map(t => ({
+      t,
+      score: Math.abs(t.length - targetLen) + Math.random() * 2.2
+    })).sort((a, b) => a.score - b.score);
+    distractors = scored.slice(0, 3).map(x => x.t);
+  } else {
+    rightLabel = q.blanks.map(b => b[0]).join(" ／ ");
+    distractors = shuffle(MULTI_DISTRACTORS)
+      .map(pair => pair.join(" ／ "))
+      .filter(s => s !== rightLabel)
+      .slice(0, 3);
+  }
+  const choices = shuffle([
+    { label: rightLabel, isRight: true },
+    ...distractors.map(d => ({ label: d, isRight: false }))
+  ]);
+  fSes[q.id] = Object.assign(fSes[q.id] || {}, { choices });
+  return choices;
+}
+
+// Cleanup current card before leaving it:
+// 1. If user got it WRONG, reset it back to completely UNSELECTED so next visit is fresh!
+// 2. If user got it RIGHT and we are in TODO mode, remove it from active list (archived!).
+function settleCurrentCardBeforeLeave() {
+  if (!list.length || idx < 0 || idx >= list.length) return { removed: false };
+  const q = list[idx];
+  const isW = tab === "wrong";
+  const sesMap = isW ? wSes : fSes;
+  const filter = isW ? wFilter : fFilter;
+  const progMap = isW ? state.wProg : state.fProg;
+  const ses = sesMap[q.id];
+
+  // If wrong attempt was shown, wipe selection so it restores to "未选择"
+  if (ses && ((isW && ses.pickedOrigKey && !ses.ok) || (!isW && ((ses.pickedIdx !== undefined && ses.pickedIdx !== null && !ses.ok) || ses.revealed)))) {
+    delete sesMap[q.id];
+  }
+
+  // If answered RIGHT (archived) while browsing TODO queue, remove from TODO list
+  if (filter.status === "TODO" && progMap[q.id]?.status === "ok") {
+    list.splice(idx, 1);
+    delete sesMap[q.id];
+    if (idx >= list.length) idx = Math.max(0, list.length - 1);
+    return { removed: true };
+  }
+  return { removed: false };
+}
+
+// === LIST BUILDING ===
+function getScopedCounts(isW) {
+  const all = isW ? DATA.wrong_questions : DATA.fill_questions;
+  const flt = isW ? wFilter : fFilter;
+  const prog = isW ? state.wProg : state.fProg;
+  const scoped = all.filter(q =>
+    (flt.source === "ALL" || q.source === flt.source) &&
+    (flt.chapter === "ALL" || q.chapter === flt.chapter)
+  );
+  const doneCnt = scoped.filter(q => prog[q.id]?.status === "ok").length;
+  const todoCnt = scoped.length - doneCnt;
+  return { total: scoped.length, doneCnt, todoCnt };
+}
+
+function rebuildList() {
+  clearAutoTimer();
+  const wTodo = DATA.wrong_questions.filter(q => state.wProg[q.id]?.status !== "ok").length;
+  const fTodo = DATA.fill_questions.filter(q => state.fProg[q.id]?.status !== "ok").length;
+  document.getElementById("cntW").textContent = wTodo;
+  document.getElementById("cntF").textContent = fTodo;
+
+  if (tab === "wrong") {
+    let arr = DATA.wrong_questions.filter(q => {
+      if (wFilter.source !== "ALL" && q.source !== wFilter.source) return false;
+      if (wFilter.chapter !== "ALL" && q.chapter !== wFilter.chapter) return false;
+      const p = state.wProg[q.id] || {};
+      if (wFilter.status === "TODO" && p.status === "ok") return false;
+      if (wFilter.status === "DONE" && p.status !== "ok") return false;
+      if (wFilter.status === "STAR" && !p.star) return false;
+      return true;
+    });
+    if (wFilter.shuffle) arr = shuffle(arr);
+    list = arr;
+    idx = 0;
+  } else if (tab === "fill") {
+    let arr = DATA.fill_questions.filter(q => {
+      if (fFilter.source !== "ALL" && q.source !== fFilter.source) return false;
+      if (fFilter.chapter !== "ALL" && q.chapter !== fFilter.chapter) return false;
+      const p = state.fProg[q.id] || {};
+      if (fFilter.status === "TODO" && p.status === "ok") return false;
+      if (fFilter.status === "DONE" && p.status !== "ok") return false;
+      if (fFilter.status === "STAR" && !p.star) return false;
+      return true;
+    });
+    if (fFilter.shuffle) arr = shuffle(arr);
+    list = arr;
+    idx = 0;
+  }
+  renderAll();
+}
+
+function switchTab(t) {
+  clearAutoTimer();
+  settleCurrentCardBeforeLeave();
+  tab = t;
+  document.querySelectorAll(".m-seg-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+  document.getElementById("bottomBar").classList.toggle("hidden", t === "ana");
+  if (t === "ana") {
+    renderSubBar();
+    renderAnalysis();
+  } else {
+    rebuildList();
+  }
+}
+
+function renderSubBar() {
+  const sb = document.getElementById("subBar");
+  const wTodo = DATA.wrong_questions.filter(q => state.wProg[q.id]?.status !== "ok").length;
+  const fTodo = DATA.fill_questions.filter(q => state.fProg[q.id]?.status !== "ok").length;
+  document.getElementById("cntW").textContent = wTodo;
+  document.getElementById("cntF").textContent = fTodo;
+
+  if (tab === "wrong") {
+    const c = getScopedCounts(true);
+    sb.innerHTML = `
+      <div class="m-pills">
+        <button class="m-pill ${wFilter.status === "TODO" ? "active" : ""}" onclick="setQuickStatus('TODO')">待刷 ${c.todoCnt}</button>
+        <button class="m-pill ${wFilter.status === "DONE" ? "ok-on" : ""}" onclick="setQuickStatus('DONE')">✔做对归档 ${c.doneCnt}</button>
+        <button class="m-pill ${wFilter.status === "ALL" ? "blue-on" : ""}" onclick="setQuickStatus('ALL')">全部</button>
+        <button class="m-pill ${wFilter.source === "模拟题一" ? "blue-on" : ""}" onclick="setQuickSource(wFilter.source==='模拟题一'?'ALL':'模拟题一')">卷一</button>
+        <button class="m-pill ${wFilter.source === "模拟题二" ? "blue-on" : ""}" onclick="setQuickSource(wFilter.source==='模拟题二'?'ALL':'模拟题二')">卷二</button>
+        <button class="m-pill ${wFilter.status === "STAR" ? "active" : ""}" onclick="setQuickStatus(wFilter.status==='STAR'?'TODO':'STAR')">★</button>
+        <button class="m-pill ${wFilter.shuffle ? "ok-on" : ""}" onclick="toggleQuickShuffle()">🔀</button>
+      </div>
+    `;
+  } else if (tab === "fill") {
+    const c = getScopedCounts(false);
+    sb.innerHTML = `
+      <div class="m-pills">
+        <button class="m-pill ${fFilter.status === "TODO" ? "active" : ""}" onclick="setQuickStatus('TODO')">待刷 ${c.todoCnt}</button>
+        <button class="m-pill ${fFilter.status === "DONE" ? "ok-on" : ""}" onclick="setQuickStatus('DONE')">✔做对归档 ${c.doneCnt}</button>
+        <button class="m-pill ${fFilter.mode === "tap" ? "blue-on" : ""}" onclick="setFillMode('tap')">🎯点选</button>
+        <button class="m-pill ${fFilter.mode === "flash" ? "blue-on" : ""}" onclick="setFillMode('flash')">⚡闪卡</button>
+        <button class="m-pill ${fFilter.source === "模拟题一" ? "blue-on" : ""}" onclick="setQuickSource(fFilter.source==='模拟题一'?'ALL':'模拟题一')">卷一</button>
+        <button class="m-pill ${fFilter.source === "模拟题二" ? "blue-on" : ""}" onclick="setQuickSource(fFilter.source==='模拟题二'?'ALL':'模拟题二')">卷二</button>
+        <button class="m-pill ${fFilter.shuffle ? "ok-on" : ""}" onclick="toggleQuickShuffle()">🔀</button>
+      </div>
+    `;
+  } else {
+    sb.innerHTML = `<span style="color:var(--text-muted)">点击下方任意章节，立即进入该章待刷错题专攻（共17章）</span>`;
+  }
+}
+
+function setQuickSource(src) {
+  settleCurrentCardBeforeLeave();
+  if (tab === "wrong") { wFilter.source = src; wFilter.chapter = "ALL"; }
+  else { fFilter.source = src; fFilter.chapter = "ALL"; }
+  rebuildList();
+}
+function setQuickStatus(st) {
+  settleCurrentCardBeforeLeave();
+  if (tab === "wrong") wFilter.status = st;
+  else fFilter.status = st;
+  rebuildList();
+}
+function toggleQuickShuffle() {
+  settleCurrentCardBeforeLeave();
+  if (tab === "wrong") wFilter.shuffle = !wFilter.shuffle;
+  else fFilter.shuffle = !fFilter.shuffle;
+  rebuildList();
+}
+function setFillMode(m) {
+  settleCurrentCardBeforeLeave();
+  fFilter.mode = m;
+  renderAll();
+}
+
+function renderAll() {
+  renderSubBar();
+  const host = document.getElementById("mainHost");
+  const progEl = document.getElementById("topProg");
+  const isW = tab === "wrong";
+  const c = getScopedCounts(isW);
+  progEl.style.width = (c.total ? Math.round((c.doneCnt / c.total) * 100) : 0) + "%";
+
+  if (!list.length) {
+    const flt = isW ? wFilter : fFilter;
+    const isCleared = flt.status === "TODO" && c.total > 0;
+    host.innerHTML = `
+      <div class="empty-box">
+        <div style="font-size:36px;margin-bottom:8px">${isCleared ? "🏆" : "📭"}</div>
+        <div style="font-weight:800;font-size:16px;color:var(--text);margin-bottom:6px">
+          ${isCleared ? "太棒了！当前待刷题目已全部做对并归档！" : "当前分组暂无题目"}
+        </div>
+        <div style="font-size:13px;margin-bottom:16px">
+          ${isCleared ? `已归档做对 ${c.doneCnt} / ${c.total} 题，随时可去“✔做对归档”复查或重置再刷。` : "请切换顶部分组查看其他题目。"}
+        </div>
+        <button class="b-btn primary" style="margin:0 auto;padding:0 22px" onclick="setQuickStatus('${isCleared ? "DONE" : "TODO"}')">
+          ${isCleared ? "查看已归档（做对）题目" : "返回待刷队列"}
+        </button>
+      </div>
+    `;
+    updateBottomBar();
+    return;
+  }
+
+  if (idx >= list.length) idx = list.length - 1;
+  if (tab === "wrong") renderWrongCard(host, list[idx]);
+  else if (tab === "fill") renderFillCard(host, list[idx]);
+  updateBottomBar();
+}
+
+function updateBottomBar() {
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const starBtn = document.getElementById("starBtn");
+  prevBtn.disabled = !list.length || idx <= 0;
+  // Allow tapping "下一题" even on the last TODO item if just answered right (so it archives!)
+  const curId = list[idx]?.id;
+  const justRight = curId && ((tab === "wrong" && wSes[curId]?.ok) || (tab === "fill" && fSes[curId]?.ok));
+  nextBtn.disabled = !list.length || (idx >= list.length - 1 && !justRight);
+  if (list.length) {
+    const q = list[idx];
+    const p = (tab === "wrong" ? state.wProg[q.id] : state.fProg[q.id]) || {};
+    starBtn.classList.toggle("starred", Boolean(p.star));
+    starBtn.textContent = p.star ? "★" : "☆";
+  } else {
+    starBtn.classList.remove("starred");
+    starBtn.textContent = "☆";
+  }
+}
+
+// === RENDER WRONG CHOICE CARD ===
+function renderWrongCard(host, q) {
+  const prog = state.wProg[q.id] || {};
+  let ses = wSes[q.id];
+  if (!ses) {
+    ses = { pickedOrigKey: null, ok: false, order: shuffle(Object.keys(q.options)) };
+    wSes[q.id] = ses;
+  }
+  const answered = Boolean(ses.pickedOrigKey);
+  const labels = ["A", "B", "C", "D"];
+
+  const optsHtml = ses.order.map((origKey, i) => {
+    let cls = "opt";
+    let mark = "";
+    if (answered) {
+      if (origKey === q.correct_answer) { cls += " is-right"; mark = "✔"; }
+      else if (origKey === ses.pickedOrigKey) { cls += " is-wrong"; mark = "✘"; }
+    }
+    return `
+      <button class="${cls}" ${answered ? "disabled" : ""} onclick="tapWrongOption('${origKey}')">
+        <span class="opt-badge">${labels[i]}</span>
+        <span style="flex:1">${esc(q.options[origKey])}</span>
+        ${mark ? `<span class="opt-mark">${mark}</span>` : ""}
+      </button>
+    `;
+  }).join("");
+
+  let verdictHtml = "";
+  if (answered) {
+    const rightText = q.options[q.correct_answer];
+    const origWrongText = (q.user_answer && q.user_answer !== "未记录") ? q.options[q.user_answer] : "";
+    if (ses.ok) {
+      verdictHtml = `
+        <div class="verdict ok">
+          <div class="v-head">
+            <span class="ok-t">✔ 做对！已直接归档</span>
+            ${wFilter.status === "DONE" ? `<button class="m-pill" onclick="unarchiveCurrent()">移回待刷</button>` : ""}
+          </div>
+          ${q.tip ? `<div class="v-tip">💡 ${esc(q.tip)}</div>` : ""}
+        </div>
+      `;
+    } else {
+      verdictHtml = `
+        <div class="verdict bad">
+          <div class="v-head">
+            <span class="bad-t">✘ 做错了 · 看完答案可立即重选</span>
+          </div>
+          <div class="v-sub">正确答案：<b>${esc(rightText)}</b>${origWrongText ? `<br>原卷曾误选：${esc(origWrongText)}` : ""}</div>
+          ${q.orig_analysis ? `<div class="v-tip" style="margin-bottom:6px"><b>原解析：</b>${esc(q.orig_analysis)}</div>` : ""}
+          ${q.tip ? `<div class="v-tip">💡 ${esc(q.tip)}</div>` : ""}
+          <button class="v-reset-btn" onclick="resetWrongToUnselected()">🔄 看完答案，恢复未选再做一遍</button>
+        </div>
+      `;
+    }
+  } else if (prog.status === "ok" && wFilter.status === "DONE") {
+    verdictHtml = `<button class="v-unarchive-btn" onclick="unarchiveCurrent()">↩ 移出“做对归档”，重新加入待刷</button>`;
+  }
+
+  const shortChap = q.chapter.split(" ")[0];
+  host.innerHTML = `
+    <div class="q-card">
+      <div class="q-top-row">
+        <div class="q-tags">
+          <span class="tag ch">${esc(shortChap)}</span>
+          <span class="tag">${esc(q.source)}</span>
+          ${prog.status === "ok" ? `<span class="tag ok">✔ 做对·已归档</span>` : (prog.wrongCount ? `<span class="tag bad">曾错${prog.wrongCount}次</span>` : "")}
+        </div>
+        <span class="q-counter">${idx + 1} / ${list.length}</span>
+      </div>
+      <div class="q-stem">${esc(q.stem)}</div>
+      <div class="opts">${optsHtml}</div>
+      ${verdictHtml}
+    </div>
+  `;
+}
+
+function tapWrongOption(origKey) {
+  clearAutoTimer();
+  const q = list[idx];
+  const ses = wSes[q.id];
+  const ok = origKey === q.correct_answer;
+  ses.pickedOrigKey = origKey;
+  ses.ok = ok;
+
+  const p = state.wProg[q.id] || { status: "", wrongCount: 0, star: false };
+  if (ok) {
+    p.status = "ok"; // Archive directly as "做对"
+  } else {
+    p.status = "retry";
+    p.wrongCount = (p.wrongCount || 0) + 1;
+  }
+  state.wProg[q.id] = p;
+  saveState();
+  renderAll();
+
+  if (ok && state.autoNext) {
+    autoTimer = setTimeout(() => {
+      if (wFilter.status === "TODO") {
+        // Archive & drop from TODO pool, staying at same index -> shows next TODO item seamlessly
+        list.splice(idx, 1);
+        delete wSes[q.id];
+        if (idx >= list.length) idx = Math.max(0, list.length - 1);
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (idx < list.length - 1) {
+        step(1);
+      }
+    }, 750);
+  }
+}
+
+// Explicitly restore wrong question to completely UNSELECTED state with reshuffled options
+function resetWrongToUnselected() {
+  clearAutoTimer();
+  const q = list[idx];
+  delete wSes[q.id];
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function unarchiveCurrent() {
+  clearAutoTimer();
+  const q = list[idx];
+  const isW = tab === "wrong";
+  const progMap = isW ? state.wProg : state.fProg;
+  const sesMap = isW ? wSes : fSes;
+  if (progMap[q.id]) progMap[q.id].status = "";
+  delete sesMap[q.id];
+  saveState();
+  if ((isW ? wFilter.status : fFilter.status) === "DONE") {
+    list.splice(idx, 1);
+    if (idx >= list.length) idx = Math.max(0, list.length - 1);
+  }
+  renderAll();
+}
+
+// === RENDER FILL CARD ===
+function formatFillStem(q, filledText, clickable = false) {
+  let html = esc(q.stem);
+  const blanksCount = q.blanks.length;
+  for (let i = 0; i < blanksCount; i++) {
+    const mk = `[${i + 1}]`;
+    const showTxt = filledText ? esc(q.blanks[i][0]) : (clickable ? "点击揭晓" : "　　　");
+    const cls = `blank-slot ${filledText ? "ok" : ""} ${clickable ? "clickable" : ""}`;
+    const span = `<span class="${cls}" ${clickable ? 'onclick="tapFlashReveal()"' : ""}>${showTxt}</span>`;
+    if (html.includes(mk)) html = html.replace(mk, span);
+    else if (i === 0 && html.includes("（）")) html = html.replace("（）", span);
+    else if (i === 0 && html.includes("()")) html = html.replace("()", span);
+    else html += " " + span;
+  }
+  return html;
+}
+
+function renderFillCard(host, q) {
+  const prog = state.fProg[q.id] || {};
+  const shortChap = q.chapter.split(" ")[0];
+
+  if (fFilter.mode === "tap") {
+    const choices = getFillTapChoices(q);
+    const ses = fSes[q.id];
+    const answered = ses.pickedIdx !== undefined && ses.pickedIdx !== null;
+    const labels = ["A", "B", "C", "D"];
+
+    const optsHtml = choices.map((c, i) => {
+      let cls = "opt";
+      let mark = "";
+      if (answered) {
+        if (c.isRight) { cls += " is-right"; mark = "✔"; }
+        else if (i === ses.pickedIdx) { cls += " is-wrong"; mark = "✘"; }
+      }
+      return `
+        <button class="${cls}" ${answered ? "disabled" : ""} onclick="tapFillOption(${i})">
+          <span class="opt-badge">${labels[i]}</span>
+          <span style="flex:1">${esc(c.label)}</span>
+          ${mark ? `<span class="opt-mark">${mark}</span>` : ""}
+        </button>
+      `;
+    }).join("");
+
+    let verdictHtml = "";
+    if (answered) {
+      if (ses.ok) {
+        verdictHtml = `
+          <div class="verdict ok">
+            <div class="v-head"><span class="ok-t">✔ 做对！已直接归档</span></div>
+            <div class="v-sub">标准答案：<b>${q.answer_display.map(esc).join(" ； ")}</b></div>
+            ${q.orig_analysis ? `<div class="v-tip">💡 ${esc(q.orig_analysis)}</div>` : ""}
+          </div>
+        `;
+      } else {
+        verdictHtml = `
+          <div class="verdict bad">
+            <div class="v-head"><span class="bad-t">✘ 做错了 · 看完答案可立即重选</span></div>
+            <div class="v-sub">标准答案：<b>${q.answer_display.map(esc).join(" ； ")}</b></div>
+            ${q.orig_analysis ? `<div class="v-tip">💡 ${esc(q.orig_analysis)}</div>` : ""}
+            <button class="v-reset-btn" onclick="resetFillToUnselected()">🔄 看完答案，恢复未选再做一遍</button>
+          </div>
+        `;
+      }
+    } else if (prog.status === "ok" && fFilter.status === "DONE") {
+      verdictHtml = `<button class="v-unarchive-btn" onclick="unarchiveCurrent()">↩ 移出“做对归档”，重新加入待刷</button>`;
+    }
+
+    host.innerHTML = `
+      <div class="q-card">
+        <div class="q-top-row">
+          <div class="q-tags">
+            <span class="tag ch">${esc(shortChap)}</span>
+            <span class="tag">${esc(q.source)} · 填空</span>
+            ${prog.status === "ok" ? `<span class="tag ok">✔ 做对·已归档</span>` : (prog.wrongCount ? `<span class="tag bad">曾错${prog.wrongCount}次</span>` : "")}
+          </div>
+          <span class="q-counter">${idx + 1} / ${list.length}</span>
+        </div>
+        <div class="q-stem">${formatFillStem(q, answered, false)}</div>
+        <div class="opts">${optsHtml}</div>
+        ${verdictHtml}
+      </div>
+    `;
+  } else {
+    const ses = fSes[q.id] || {};
+    fSes[q.id] = ses;
+    const rev = Boolean(ses.revealed);
+    host.innerHTML = `
+      <div class="q-card">
+        <div class="q-top-row">
+          <div class="q-tags">
+            <span class="tag ch">${esc(shortChap)}</span>
+            <span class="tag">${esc(q.source)} · 闪卡</span>
+            ${prog.status === "ok" ? `<span class="tag ok">✔ 做对·已归档</span>` : (prog.wrongCount ? `<span class="tag bad">曾错${prog.wrongCount}次</span>` : "")}
+          </div>
+          <span class="q-counter">${idx + 1} / ${list.length}</span>
+        </div>
+        <div class="q-stem">${formatFillStem(q, rev, true)}</div>
+        ${rev ? `
+          <div class="verdict info">
+            <div class="v-sub" style="margin-bottom:2px"><b>标准答案：</b>${q.answer_display.map(esc).join(" ； ")}</div>
+            ${q.interchangeable ? `<div style="font-size:12px;color:var(--text-muted)">*各空顺序可互换</div>` : ""}
+            ${q.orig_analysis ? `<div class="v-tip" style="margin-top:6px">${esc(q.orig_analysis)}</div>` : ""}
+          </div>
+          <div class="flash-btns">
+            <button class="f-big-btn bad" onclick="tapFlashJudge(false)">🔄 还不熟·恢复重背</button>
+            <button class="f-big-btn ok" onclick="tapFlashJudge(true)">✔ 会了·归档做对</button>
+          </div>
+        ` : `
+          <div class="flash-btns">
+            <button class="f-big-btn reveal" onclick="tapFlashReveal()">👁 点一下显示答案</button>
+          </div>
+          ${prog.status === "ok" && fFilter.status === "DONE" ? `<button class="v-unarchive-btn" onclick="unarchiveCurrent()">↩ 移出“做对归档”，重新加入待刷</button>` : ""}
+        `}
+      </div>
+    `;
+  }
+}
+
+function tapFillOption(choiceIdx) {
+  clearAutoTimer();
+  const q = list[idx];
+  const ses = fSes[q.id];
+  const ok = Boolean(ses.choices[choiceIdx]?.isRight);
+  ses.pickedIdx = choiceIdx;
+  ses.ok = ok;
+
+  const p = state.fProg[q.id] || { status: "", wrongCount: 0, star: false };
+  if (ok) {
+    p.status = "ok";
+  } else {
+    p.status = "retry";
+    p.wrongCount = (p.wrongCount || 0) + 1;
+  }
+  state.fProg[q.id] = p;
+  saveState();
+  renderAll();
+
+  if (ok && state.autoNext) {
+    autoTimer = setTimeout(() => {
+      if (fFilter.status === "TODO") {
+        list.splice(idx, 1);
+        delete fSes[q.id];
+        if (idx >= list.length) idx = Math.max(0, list.length - 1);
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (idx < list.length - 1) {
+        step(1);
+      }
+    }, 750);
+  }
+}
+
+function resetFillToUnselected() {
+  clearAutoTimer();
+  const q = list[idx];
+  delete fSes[q.id];
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function tapFlashReveal() {
+  const q = list[idx];
+  fSes[q.id] = Object.assign(fSes[q.id] || {}, { revealed: true });
+  renderAll();
+}
+
+function tapFlashJudge(ok) {
+  clearAutoTimer();
+  const q = list[idx];
+  const p = state.fProg[q.id] || { status: "", wrongCount: 0, star: false };
+  if (ok) {
+    p.status = "ok";
+    state.fProg[q.id] = p;
+    saveState();
+    delete fSes[q.id];
+    if (fFilter.status === "TODO") {
+      list.splice(idx, 1);
+      if (idx >= list.length) idx = Math.max(0, list.length - 1);
+    } else if (idx < list.length - 1) {
+      idx++;
+    }
+    renderAll();
+  } else {
+    p.status = "retry";
+    p.wrongCount = (p.wrongCount || 0) + 1;
+    state.fProg[q.id] = p;
+    saveState();
+    delete fSes[q.id]; // Immediately restore to unrevealed state!
+    renderAll();
+  }
+}
+
+// === NAVIGATION & STAR ===
+function step(d) {
+  clearAutoTimer();
+  const { removed } = settleCurrentCardBeforeLeave();
+  if (removed) {
+    // Item at idx was just archived & removed; moving forward stays at idx (which is now the next item!), moving backward goes idx-1
+    if (d < 0 && idx > 0) idx -= 1;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  const n = idx + d;
+  if (n >= 0 && n < list.length) {
+    idx = n;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+function toggleStar() {
+  if (!list.length) return;
+  const q = list[idx];
+  const map = tab === "wrong" ? state.wProg : state.fProg;
+  const p = map[q.id] || { status: "", wrongCount: 0, star: false };
+  p.star = !p.star;
+  map[q.id] = p;
+  saveState();
+  updateBottomBar();
+}
+
+// === BOTTOM SHEET DRAWER ===
+function openSheet() {
+  settleCurrentCardBeforeLeave();
+  const mask = document.getElementById("sheetMask");
+  const filtersEl = document.getElementById("sheetFilters");
+  const gridEl = document.getElementById("sheetGrid");
+  const statEl = document.getElementById("sheetStat");
+  const isW = tab === "wrong";
+  const allSrc = isW ? DATA.wrong_questions : DATA.fill_questions;
+  const chapters = [...new Set(allSrc.map(q => q.chapter))];
+  const curCh = isW ? wFilter.chapter : fFilter.chapter;
+
+  document.getElementById("sheetTitle").textContent = isW ? "单选错题卡 & 章节筛选" : "填空题卡 & 章节筛选";
+  filtersEl.innerHTML = `
+    <select onchange="onSheetChapter(this.value)">
+      <option value="ALL">全部教材章节（共 ${allSrc.length} 题）</option>
+      ${chapters.map(c => `<option value="${esc(c)}" ${curCh === c ? "selected" : ""}>${esc(c)}</option>`).join("")}
+    </select>
+  `;
+  statEl.textContent = `当前列表 ${list.length} 题`;
+  const progMap = isW ? state.wProg : state.fProg;
+  gridEl.innerHTML = list.map((q, i) => {
+    const p = progMap[q.id] || {};
+    const cls = ["s-cell", i === idx ? "cur" : "", p.status === "ok" ? "ok" : (p.wrongCount ? "bad" : ""), p.star ? "star" : ""].join(" ");
+    return `<button class="${cls}" onclick="jumpFromSheet(${i})">${i + 1}</button>`;
+  }).join("");
+
+  mask.classList.remove("hidden");
+}
+function closeSheet() {
+  document.getElementById("sheetMask").classList.add("hidden");
+}
+function onSheetChapter(ch) {
+  if (tab === "wrong") wFilter.chapter = ch;
+  else fFilter.chapter = ch;
+  rebuildList();
+  openSheet();
+}
+function jumpFromSheet(i) {
+  clearAutoTimer();
+  idx = i;
+  closeSheet();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// === ANALYSIS VIEW ===
+function jumpChapWrong(ch) {
+  wFilter.source = "ALL";
+  wFilter.chapter = ch;
+  wFilter.status = "TODO";
+  tab = "wrong";
+  document.querySelectorAll(".m-seg-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "wrong"));
+  document.getElementById("bottomBar").classList.remove("hidden");
+  rebuildList();
+}
+
+function renderAnalysis() {
+  const qs = DATA.wrong_questions;
+  const total = qs.length || 1;
+  const countBy = (k) => {
+    const m = {};
+    qs.forEach(q => { const v = q[k] || "其他"; m[v] = (m[v] || 0) + 1; });
+    return Object.entries(m).sort((a, b) => b[1] - a[1]);
+  };
+  const byChap = countBy("chapter");
+  const byErr = countBy("error_type");
+  const maxC = byChap[0]?.[1] || 1;
+  const maxE = byErr[0]?.[1] || 1;
+
+  document.getElementById("topProg").style.width = "100%";
+  document.getElementById("mainHost").innerHTML = `
+    <div class="ana-card">
+      <h3>📚 薄弱章节排行（点章节直接专刷该章待刷题）</h3>
+      ${byChap.map(([ch, cnt]) => `
+        <div class="bar-item" onclick="jumpChapWrong('${esc(ch).replace(/'/g,"\\'")}')">
+          <div class="bar-top"><span>${esc(ch)}</span><b>${cnt} 题 (${Math.round(cnt/total*100)}%)</b></div>
+          <div class="bar-bg"><div class="bar-fg" style="width:${Math.round(cnt/maxC*100)}%"></div></div>
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="ana-card">
+      <h3>🧠 高频错因规律</h3>
+      ${byErr.map(([et, cnt]) => `
+        <div class="bar-item">
+          <div class="bar-top"><span>${esc(et)}</span><b>${cnt} 题</b></div>
+          <div class="bar-bg"><div class="bar-fg blue" style="width:${Math.round(cnt/maxE*100)}%"></div></div>
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="ana-card">
+      <h3>⚡ 全书 17 章考前保命口诀（两份卷高频错题浓缩）</h3>
+      <div class="cheat-item"><b>【1-8章】乡村振兴四总：</b>总目标=农业农村现代化；总方针=农业农村优先发展；总要求=二十字（产业兴旺…生活富裕）。</div>
+      <div class="cheat-item"><b>【1-8章】新发展理念 & 改革：</b>公平正义找<b>共享</b>；改<b>动力</b>、发<b>关键</b>、稳<b>前提</b>；改革内在要求/基本目的=<b>解放和增强社会活力</b>。</div>
+      <div class="cheat-item"><b>【1-8章】统战与民主：</b>统战领导=<b>政治领导</b>，关键=<b>求同存异</b>，历史责任=<b>促进中华儿女大团结</b>；企事业单位民主管理=<b>职工代表大会</b>。</div>
+      <div class="cheat-item"><b>【9章 法治】时间线与铁律：</b>1997十五大确立依法治国基本方略；十八大<b>提出</b>全面依法治国；十八届四中确立<b>总目标与总抓手</b>；根本问题=<b>党和法的关系</b>；平等=<b>基本属性</b>；十二个坚持首位=<b>党的领导</b>。</div>
+      <div class="cheat-item"><b>【10章 文化】意识形态三绝杀：</b>立心立魂=<b>意识形态工作</b>；安全摆在<b>极端重要位置</b>；十九届四中全会首次确立马克思主义指导地位根本制度；兴国强国之魂=<b>中国精神</b>；文化软实力根本取决于<b>核心价值观</b>。</div>
+      <div class="cheat-item"><b>【11章 民生】社会治理与分配：</b>民生温度计=<b>就业</b>；促进<b>机会公平</b>、处理<b>效率和公平</b>关系；三感=<b>获得感、幸福感、安全感</b>；共建基础、<b>共治关键</b>、共享目标；医疗重点在<b>农村和社区</b>。</div>
+      <div class="cheat-item"><b>【12章 生态】绿水青山全套：</b>三大攻坚战=<b>污染防治</b>；两山关系关键在人、关键在<b>思路</b>；双碳贯彻<b>系统观念</b>；自然保护地=<b>国家公园主体、自然保护区基础、各类自然公园补充</b>；2035基本实现<b>美丽中国</b>。</div>
+      <div class="cheat-item"><b>【13-16章】安全·一国两制·外交：</b>国家安全宗旨=人民安全、根本=政治安全、<b>基础=经济安全</b>；防范<b>全局性风险</b>；中央拥有<b>全面管治权</b>；十九届五中统筹发展与安全；对外开放奉行<b>互利共赢</b>战略；发展中国家=<b>真实亲诚+正确义利观</b>；新安全观=<b>共同、综合、合作、可持续</b>。</div>
+      <div class="cheat-item"><b>【17章 党建】全面从严治党：</b><b>核心</b>=加强党的领导，基础在全面，关键在严，要害在治；必须从<b>党内政治生活</b>做起；治本之策=<b>纪律建设</b>；最根本纪律=<b>政治纪律</b>；监督主导=<b>党内监督</b>；党的生命=<b>团结统一</b>。</div>
+    </div>
+  `;
+}
+
+// === SWIPE GESTURE FOR MOBILE ===
+let touchStartX = 0, touchStartY = 0;
+document.addEventListener("touchstart", e => {
+  if (e.touches.length !== 1) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+document.addEventListener("touchend", e => {
+  if (tab === "ana" || !document.getElementById("sheetMask").classList.contains("hidden")) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+    if (dx < 0) step(1);
+    else step(-1);
+  }
+}, { passive: true });
+
+// Boot
+applyTheme();
+rebuildList();
+</script>
+</body>
+</html>

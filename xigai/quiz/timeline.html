@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>习概重要会议与时间线 · 手机滑动速记版</title>
+<style>
+:root {
+  --bg: #f5f4ef;
+  --surface: #ffffff;
+  --surface-alt: #f0eee8;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #e4e2da;
+  --accent: #c83e37;
+  --accent-soft: #fef2f2;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --e1: #b45309; --e1-bg: #fffbeb;
+  --e2: #059669; --e2-bg: #ecfdf5;
+  --e3: #2563eb; --e3-bg: #eff6ff;
+  --e4: #c83e37; --e4-bg: #fef2f2;
+  --e5: #7c3aed; --e5-bg: #f5f3ff;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #162033;
+  --surface-alt: #1f2d45;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #2c3b55;
+  --accent: #f87171;
+  --accent-soft: rgba(248, 113, 113, 0.16);
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.16);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.16);
+  --blue: #60a5fa;
+  --blue-soft: rgba(96, 165, 250, 0.16);
+  --e1: #fbbf24; --e1-bg: rgba(251, 191, 36, 0.14);
+  --e2: #34d399; --e2-bg: rgba(52, 211, 153, 0.14);
+  --e3: #60a5fa; --e3-bg: rgba(96, 165, 250, 0.14);
+  --e4: #f87171; --e4-bg: rgba(248, 113, 113, 0.14);
+  --e5: #a78bfa; --e5-bg: rgba(167, 139, 250, 0.14);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  min-height: 100%; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.62; font-size: 15px; touch-action: manipulation;
+}
+button { font-family: inherit; color: inherit; border: none; background: none; cursor: pointer; }
+
+/* Fixed Header */
+.top {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  padding-top: var(--safe-t);
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+}
+.top-row {
+  height: 48px; padding: 0 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.seg {
+  display: flex; background: var(--surface-alt); padding: 3px; border-radius: 10px; gap: 2px;
+}
+.seg-btn {
+  padding: 5px 11px; border-radius: 8px; font-size: 13px; font-weight: 700;
+  color: var(--text-muted); white-space: nowrap; transition: all 0.14s;
+}
+.seg-btn.active { background: var(--accent); color: #fff; box-shadow: 0 2px 6px rgba(200,62,55,0.28); }
+.top-btns { display: flex; gap: 6px; }
+.t-btn {
+  height: 34px; padding: 0 10px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
+  background: var(--surface-alt); border: 1px solid var(--border);
+  display: inline-flex; align-items: center; gap: 3px;
+}
+.t-btn.hl { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+
+/* Era Filter Strip */
+.era-strip {
+  display: flex; gap: 6px; padding: 6px 12px; overflow-x: auto; scrollbar-width: none;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+}
+.era-strip::-webkit-scrollbar { display: none; }
+.era-chip {
+  padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text-muted);
+  white-space: nowrap; flex-shrink: 0;
+}
+.era-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+/* Main Content */
+.main {
+  max-width: 640px; margin: 0 auto;
+  padding: calc(92px + var(--safe-t)) 0 calc(84px + var(--safe-b));
+}
+
+/* === VIEW 1: HORIZONTAL SLIDING TIMELINE PICKER === */
+.rail-wrap {
+  position: relative; background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0 10px; margin-bottom: 12px;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+}
+/* Horizontal axis line behind cards */
+.rail-axis {
+  position: absolute; left: 0; right: 0; top: 52px; height: 3px;
+  background: linear-gradient(90deg, var(--border), var(--accent-soft), var(--border));
+  pointer-events: none;
+}
+.rail-scroller {
+  display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 4px calc(50% - 62px) 8px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  position: relative; z-index: 2;
+}
+.rail-scroller::-webkit-scrollbar { display: none; }
+
+.rail-node {
+  flex: 0 0 124px; scroll-snap-align: center;
+  background: var(--surface-alt); border: 1.5px solid var(--border);
+  border-radius: 13px; padding: 9px 8px 8px; text-align: center;
+  transition: transform 0.16s, border-color 0.16s, background 0.16s, box-shadow 0.16s;
+  position: relative;
+}
+.rail-node.active {
+  transform: scale(1.06);
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 6px 16px rgba(200, 62, 55, 0.2);
+}
+.rail-dot {
+  width: 10px; height: 10px; border-radius: 50%; margin: 0 auto 5px;
+  background: var(--border); border: 2px solid var(--surface);
+}
+.rail-node.active .rail-dot { width: 12px; height: 12px; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.rail-year { font-size: 15px; font-weight: 900; letter-spacing: 0.3px; }
+.rail-node.active .rail-year { color: var(--accent); }
+.rail-short {
+  font-size: 12px; font-weight: 600; color: var(--text-muted); margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rail-node.active .rail-short { color: var(--text); }
+.rail-hot {
+  position: absolute; top: -6px; right: 6px; font-size: 11px;
+  background: var(--accent); color: #fff; padding: 0 5px; border-radius: 99px; font-weight: 700;
+}
+
+/* Scrub Slider Bar */
+.scrub-box {
+  padding: 6px 18px 2px; display: flex; align-items: center; gap: 10px;
+}
+.scrub-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+.scrub-range {
+  flex: 1; -webkit-appearance: none; appearance: none;
+  height: 6px; border-radius: 99px; background: var(--surface-alt); outline: none;
+}
+.scrub-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); border: 3px solid var(--surface);
+  box-shadow: 0 2px 8px rgba(200, 62, 55, 0.4); cursor: pointer;
+}
+
+/* Detail Card */
+.detail-wrap { padding: 0 12px; }
+.detail-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+  padding: 18px 16px; box-shadow: var(--shadow);
+  animation: fadeIn 0.18s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.d-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+.era-badge {
+  font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 7px;
+}
+.era-e1 { background: var(--e1-bg); color: var(--e1); }
+.era-e2 { background: var(--e2-bg); color: var(--e2); }
+.era-e3 { background: var(--e3-bg); color: var(--e3); }
+.era-e4 { background: var(--e4-bg); color: var(--e4); }
+.era-e5 { background: var(--e5-bg); color: var(--e5); }
+.d-year-big { font-size: 13px; font-weight: 800; color: var(--text-muted); }
+
+.d-title { font-size: 20px; font-weight: 900; line-height: 1.35; margin-bottom: 4px; }
+.d-sub { font-size: 13.5px; color: var(--accent); font-weight: 700; margin-bottom: 14px; }
+
+.sec-box {
+  background: var(--surface-alt); border-radius: 12px; padding: 12px 13px;
+  margin-bottom: 11px; border: 1px solid var(--border);
+}
+.sec-box.sig { border-left: 4px solid var(--blue); }
+.sec-box.trap { background: var(--warn-soft); border-color: rgba(180,83,9,0.25); border-left: 4px solid var(--warn); }
+.sec-h {
+  font-size: 13px; font-weight: 800; margin-bottom: 6px;
+  display: flex; align-items: center; gap: 5px;
+}
+.sec-ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.sec-ul li { font-size: 14.5px; line-height: 1.62; padding-left: 14px; position: relative; }
+.sec-ul li::before {
+  content: ""; position: absolute; left: 0; top: 9px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+}
+.hl-word {
+  background: var(--accent-soft); color: var(--accent);
+  padding: 0 4px; border-radius: 4px; font-weight: 800;
+}
+
+/* Inline Mini Quiz inside node */
+.mini-quiz {
+  margin-top: 14px; padding: 13px; border-radius: 13px;
+  border: 1.5px dashed var(--accent); background: var(--surface);
+}
+.mq-title { font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 7px; }
+.mq-stem { font-size: 14.5px; font-weight: 700; line-height: 1.58; margin-bottom: 10px; }
+.mq-opts { display: flex; flex-direction: column; gap: 7px; }
+.mq-opt {
+  width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px;
+  background: var(--surface-alt); border: 1.5px solid var(--border);
+  font-size: 14px; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+}
+.mq-opt.right { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.mq-opt.wrong { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+/* === VIEW 2: VERTICAL ACCORDION TIMELINE === */
+.v-list { padding: 8px 14px 16px; position: relative; }
+.v-list::before {
+  content: ""; position: absolute; left: 26px; top: 20px; bottom: 20px; width: 3px;
+  background: var(--border); border-radius: 99px;
+}
+.v-item { position: relative; padding-left: 34px; margin-bottom: 12px; }
+.v-dot {
+  position: absolute; left: 5px; top: 16px; width: 15px; height: 15px; border-radius: 50%;
+  background: var(--surface); border: 3.5px solid var(--accent); z-index: 2;
+}
+.v-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.v-head {
+  width: 100%; text-align: left; padding: 13px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.v-year { font-size: 13px; font-weight: 900; color: var(--accent); }
+.v-name { font-size: 15.5px; font-weight: 800; margin-top: 1px; }
+.v-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+.v-arrow { font-size: 14px; color: var(--text-muted); transition: transform 0.18s; flex-shrink: 0; }
+.v-card.open .v-arrow { transform: rotate(180deg); color: var(--accent); }
+.v-body { display: none; padding: 0 14px 14px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.v-card.open .v-body { display: block; }
+
+/* === VIEW 3: RAPID BLIND QUIZ === */
+.q-wrap { padding: 12px; }
+.q-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 18px 16px; box-shadow: var(--shadow);
+}
+.q-opt-big {
+  width: 100%; min-height: 52px; padding: 12px 14px; border-radius: 12px;
+  background: var(--surface-alt); border: 1.5px solid var(--border);
+  font-size: 15px; font-weight: 700; text-align: left;
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px;
+}
+.q-opt-big.right { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.q-opt-big.wrong { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+/* Bottom Nav Bar */
+.bottom {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+  padding: 8px 12px calc(8px + var(--safe-b));
+  background: var(--surface); border-top: 1px solid var(--border);
+}
+.bottom-inner {
+  max-width: 640px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center;
+}
+.b-btn {
+  height: 44px; border-radius: 12px; font-size: 14.5px; font-weight: 700;
+  background: var(--surface-alt); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 12px;
+}
+.b-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.b-btn:disabled { opacity: 0.4; }
+
+/* Modal for 4 Golden Rules */
+.mask {
+  position: fixed; inset: 0; z-index: 90; background: rgba(15,23,42,0.52);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.modal {
+  width: 100%; max-width: 640px; max-height: 84vh; overflow-y: auto;
+  background: var(--surface); border-radius: 20px 20px 0 0;
+  padding: 16px 16px calc(20px + var(--safe-b));
+}
+.rule-card {
+  background: var(--surface-alt); border-radius: 12px; padding: 12px 13px;
+  margin-bottom: 10px; border-left: 4px solid var(--accent); font-size: 13.8px; line-height: 1.65;
+}
+.rule-card b { color: var(--accent); }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <div class="seg">
+      <button class="seg-btn active" data-v="slide" onclick="setView('slide')">滑动时间轴</button>
+      <button class="seg-btn" data-v="list" onclick="setView('list')">全览展开</button>
+      <button class="seg-btn" data-v="quiz" onclick="setView('quiz')">会议盲测</button>
+    </div>
+    <div class="top-btns">
+      <button class="t-btn hl" onclick="openRules()">🧠 4大铁律</button>
+      <button class="t-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+    </div>
+  </div>
+  <div class="era-strip" id="eraStrip"></div>
+</header>
+
+<main class="main" id="mainHost"></main>
+
+<footer class="bottom" id="bottomBar">
+  <div class="bottom-inner">
+    <button class="b-btn" id="prevBtn" onclick="stepNode(-1)">‹ 上一节点</button>
+    <span id="idxBadge" style="font-size:13px;font-weight:800;color:var(--text-muted);padding:0 8px">1 / 24</span>
+    <button class="b-btn primary" id="nextBtn" onclick="stepNode(1)">下一节点 ›</button>
+  </div>
+</footer>
+
+<div class="mask hidden" id="rulesMask" onclick="closeRules()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <b style="font-size:16.5px">🧠 专治连错：党代会与全会 4 大秒杀铁律</b>
+      <button class="t-btn" onclick="closeRules()">关闭</button>
+    </div>
+    <div class="rule-card">
+      <b>铁律一：谁能修改党章？（秒杀你连错4次的题！）</b><br>
+      只有<b>全国代表大会</b>（十五大/十八大/十九大/二十大）才能修改党章！<b>中央全会（×届×中全会）绝不改党章</b>。<br>
+      👉 <b>2017年党的十九大</b>一口气把三件大事写入党章：①习近平新时代中国特色社会主义思想；②坚持总体国家安全观；③增强绿水青山就是金山银山的意识！（紧接着2018.3写进宪法）
+    </div>
+    <div class="rule-card">
+      <b>铁律二：逢“几中全会”必干啥？（一秒排除干扰项）</b><br>
+      • <b>三中全会 = 抓改革</b>：十一届三中（开启改革开放）→ 十八届三中（全面深化改革总目标）→ 二十届三中（进一步全面深化改革）<br>
+      • <b>四中全会 = 抓法治与制度</b>：十八届四中（全面依法治国总目标、总抓手）→ 十九届四中（国家制度与治理体系、首次确立马克思主义指导地位根本制度）<br>
+      • <b>五中全会 = 定五年规划</b>：十八届五中（十三五+新发展理念）→ 十九届五中（十四五+统筹发展与安全）<br>
+      • <b>六中全会 = 抓党建与总结</b>：十八届六中（全面从严治党）→ 十九届六中（百年历史决议、“十个坚持”）
+    </div>
+    <div class="rule-card">
+      <b>铁律三：法治时间线三连跳（专治你连错3次的两题！）</b><br>
+      ① <b>1997 十五大</b>：确立依法治国基本方略 + 提出形成中国特色社会主义法律体系；<br>
+      ② <b>2012 十八大</b>：<b>首次提出</b>全面推进依法治国重大战略任务；<br>
+      ③ <b>2014 十八届四中全会</b>：确立<b>总目标、总抓手</b>，作出顶层设计与战略部署！
+    </div>
+    <div class="rule-card">
+      <b>铁律四：党代会 5 年一届速算表</b><br>
+      1987十三大 → 1992十四大 → 1997十五大 → 2002十六大 → 2007十七大 → <b>2012十八大</b> → <b>2017十九大</b> → <b>2022二十大</b>！<br>
+      （附：<b>1949.10.1 建国分水岭</b>——1949.3 七届二中属于新民主主义革命时期；建国后到1978才是社会主义革命和建设时期！）
+    </div>
+  </div>
+</div>
+
+<script>
+const NODES = [{"id": "t1949_03", "year": "1949.03", "short": "七届二中全会", "era": "革命与建设", "eraKey": "e1", "hot": true, "title": "党的七届二中全会（西柏坡）", "subtitle": "建国前夕的历史转折会议", "events": ["毛泽东在报告中已经提出解决建立独立的完整的工业体系问题。", "决定党的工作重心由乡村转向城市，提出“两个务必”（务必继续保持谦虚、谨慎、不骄、不躁的作风，务必继续保持艰苦奋斗的作风）。"], "significance": "描绘了新中国的宏伟蓝图，确定了新中国成立后的大政方针，为夺取全国胜利和建设新中国作了政治和思想准备。", "trap": "高危时间陷阱！1949年3月新中国尚未成立（1949年10月1日才成立），因此该报告发表于【新民主主义革命时期】，绝不是社会主义革命和建设时期！", "quiz": {"stem": "毛泽东在1949年党的七届二中全会报告中，已经提出解决建立独立的完整的工业体系问题，该报告发表于下列哪个历史时期？", "options": ["新民主主义革命时期", "社会主义革命和建设时期", "改革开放和社会主义现代化建设新时期", "中国特色社会主义新时代"], "ans": 0}}, {"id": "t1949_10", "year": "1949–1978", "short": "建国与制度确立", "era": "革命与建设", "eraKey": "e1", "hot": true, "title": "社会主义革命和建设时期（1949.10–1978）", "subtitle": "人民民主大厦巍然耸立 · 社会主义基本制度确立", "events": ["1949年10月1日中华人民共和国成立，开启社会主义革命和建设时期。", "1954年第一届全国人大通过宪法，确立人民代表大会制度；人民当家作主的政治架构、经济基础、法律原则、制度框架基本确立并不断发展。", "1956年社会主义改造基本完成，确立社会主义基本制度。"], "significance": "实现了中华民族有史以来最为广泛而深刻的社会变革，我国人民民主大厦巍然耸立，为当代中国一切发展进步奠定了根本政治前提和制度基础。", "trap": "对比记忆：新民主主义革命时期（1949前）是“争取民主、从梦想变为现实”；建国后的【社会主义革命和建设时期】才是“制度框架基本确立、人民民主大厦巍然耸立”！", "quiz": {"stem": "（）时期，人民当家作主的政治架构、经济基础、法律原则、制度框架基本确立并不断发展，我国人民民主大厦巍然耸立。", "options": ["新民主主义革命", "社会主义革命和建设", "改革开放", "社会主义改革"], "ans": 1}}, {"id": "t1978_12", "year": "1978.12", "short": "十一届三中全会", "era": "改革开放", "eraKey": "e2", "hot": true, "title": "党的十一届三中全会", "subtitle": "开启改革开放与社会主义现代化建设新时期", "events": ["重新确立解放思想、实事求是的思想路线，把党和国家工作中心转移到经济建设上来。", "作出实行【改革开放】的历史性决策。", "同年（1978年）全国科学大会重申“科学技术是生产力”（注意：1988年邓小平才提出“科学技术是第一生产力”）。"], "significance": "实现了新中国成立以来党的历史上具有深远意义的伟大转折，推动我国社会主义事业进入改革开放新时期。", "trap": "逢“三中全会”必抓改革第一枪！1978十一届三中=开启改革开放；2013十八届三中=开启全面深化改革；2024二十届三中=进一步全面深化改革。", "quiz": {"stem": "党的（）作出实行改革开放的历史性决策，推动我国社会主义事业进入新时期。", "options": ["十一届三中全会", "十二大", "十三大", "十四大"], "ans": 0}}, {"id": "t1987_10", "year": "1987.10", "short": "党的十三大", "era": "改革开放", "eraKey": "e2", "hot": true, "title": "党的十三大（及1988年科教论断）", "subtitle": "“三步走”发展战略 · 社会主义初级阶段基本路线", "events": ["系统阐述社会主义初级阶段理论，正式概括党在社会主义初级阶段“一个中心、两个基本点”的基本路线。", "确立从解决温饱、实现小康进而基本实现现代化的【“三步走”】发展战略。", "1988年，邓小平提出“科学技术是第一生产力”重要论断。"], "significance": "为改革开放之初的我国社会主义现代化建设绘制了分阶段推进的清晰时间表。", "trap": "区分“三步走”与“两步走”：改革开放之初（温饱→小康→基本实现现代化）=【“三步走”】；新时代十九大/二十大（2020→2035→本世纪中叶）=【“两步走”】。", "quiz": {"stem": "改革开放之初，我们党提出从解决温饱、实现小康进而基本实现现代化的（）发展战略。", "options": ["全面建设小康社会", "社会主义工业化", "“两步走”", "“三步走”"], "ans": 3}}, {"id": "t1992_10", "year": "1992.10", "short": "党的十四大", "era": "改革开放", "eraKey": "e2", "hot": false, "title": "党的十四大", "subtitle": "首次确立社会主义市场经济体制改革目标", "events": ["首次明确提出我国经济体制改革的目标是建立【社会主义市场经济体制】。", "确立邓小平建设有中国特色社会主义理论在全党的指导地位。"], "significance": "破除了把计划经济和市场经济看作社会基本制度属性的观念束缚，为经济腾飞奠定体制框架。", "trap": "记年份公式（5年一届）：1992十四大=市场经济目标；1997十五大=依法治国基本方略。"}, {"id": "t1997_09", "year": "1997.09", "short": "党的十五大", "era": "改革开放", "eraKey": "e2", "hot": true, "title": "党的十五大", "subtitle": "法治启航：确立依法治国基本方略与法律体系任务", "events": ["正式确立【依法治国】为党领导人民治理国家的【基本方略】，把建设社会主义法治国家确定为社会主义现代化建设的重要目标。", "明确提出到2010年形成【中国特色社会主义法律体系】的重大任务。", "把邓小平理论写入党章确立为党的指导思想。"], "significance": "标志着我们党治国理政方式的重大历史性飞跃，是社会主义法治时间线的第一座里程碑。", "trap": "法治三步走①：看到【1997年】【确立依法治国基本方略】【形成中国特色社会主义法律体系】→ 锁死【党的十五大】！", "quiz": {"stem": "1997年，（）确立依法治国为治理国家的基本方略，并明确提出形成中国特色社会主义法律体系的重大任务。", "options": ["党的十四大", "党的十五大", "党的十三届四中全会", "党的十六大"], "ans": 1}}, {"id": "t2012_11", "year": "2012.11", "short": "党的十八大", "era": "十八大周期", "eraKey": "e3", "hot": true, "title": "党的十八大", "subtitle": "中国特色社会主义进入新时代 · 提出全面推进依法治国", "events": ["标志中国特色社会主义进入新时代。", "【首次提出“全面推进依法治国”的重大战略任务】。", "提出经济、政治、文化、社会、生态文明建设“五位一体”总体布局；提出全面建成小康社会目标；提出倡导24字社会主义核心价值观；将科学发展观写入党章。"], "significance": "开启了中国特色社会主义新时代的伟大征程，为全面依法治国、生态文明建设等一系列重大战略按下启动键。", "trap": "🔥你刚连错3次的痛点！盯准动词：【提出】全面推进依法治国重大战略任务 = 【十八大】（2012）！而确定“总目标、总抓手、顶层设计” = 两年后的【十八届四中全会】（2014）！", "quiz": {"stem": "党的（）提出全面推进依法治国的重大战略任务。", "options": ["十八大", "十八届四中全会", "十九届四中全会", "二十届三中全会"], "ans": 0}}, {"id": "t2013_03", "year": "2013.03", "short": "莫斯科首提命运共同体", "era": "十八大周期", "eraKey": "e3", "hot": true, "title": "习近平莫斯科国际关系学院演讲", "subtitle": "首次向世界提出人类命运共同体理念", "events": ["2013年3月，习近平在担任国家主席后首次出访期间，在【莫斯科国际关系学院】发表演讲，首次向世界提出“命运共同体”重要理念。", "后续推进：2015年纽约联合国总部系统阐述“五位一体”总体布局；2017年日内瓦联合国总部全面阐述建设“五个世界”。"], "significance": "为破解世界之问、时代之问贡献了中国智慧和中国方案，成为习近平外交思想的核心理念。", "trap": "2013年3月首次出访俄罗斯 = 【莫斯科国际关系学院】（不要跟后来的纽约、日内瓦联合国演讲混淆）。", "quiz": {"stem": "2013年3月，习近平在首次出访期间向世界提出人类命运共同体理念的演讲场合是（）。", "options": ["莫斯科国际关系学院发表演讲", "纽约联合国总部演讲", "联合国日内瓦总部演讲", "第70届联合国大会讲话"], "ans": 0}}, {"id": "t2013_11", "year": "2013.11", "short": "十八届三中全会", "era": "十八大周期", "eraKey": "e3", "hot": true, "title": "党的十八届三中全会", "subtitle": "全面深化改革总目标 · 开启系统整体改革新时代", "events": ["审议通过《中共中央关于全面深化改革若干重大问题的决定》，对全面深化改革进行总体擘画。", "首次提出【全面深化改革总目标】：完善和发展中国特色社会主义制度，推进国家治理体系和治理能力现代化。", "实现改革理论和政策的一系列新的重大突破（首次提出使市场在资源配置中起决定性作用和更好发挥政府作用）。"], "significance": "划时代的改革里程碑，标志着党对社会主义建设规律和改革开放规律认识的深化。", "trap": "牢记“三中=改革”！2013年11月十八届三中全会考两点：①通过《全面深化改革决定》；②提出【全面深化改革总目标】（别错选全面建成小康社会目标！）。", "quiz": {"stem": "2013年党的十八届三中全会提出（），标志着党对社会主义建设规律和改革开放规律认识的深化。", "options": ["改革开放理念", "全面深化改革总目标", "建设社会主义现代化国家目标", "全面建成小康社会目标"], "ans": 1}}, {"id": "t2014_04", "year": "2014.04", "short": "首提总体国家安全观", "era": "十八大周期", "eraKey": "e3", "hot": false, "title": "中央国家安全委员会第一次会议", "subtitle": "创造性提出总体国家安全观", "events": ["习近平总书记首次明确提出【总体国家安全观】。", "核心五要素：以人民安全为宗旨、以政治安全为根本、以【经济安全为基础】、以军事科技文化社会安全为保障、以促进国际安全为依托。"], "significance": "为破解我国国家安全面临的难题、推进新时代国家安全工作提供了基本遵循。", "trap": "区分两个时间：2014年4月国安委会议【首次提出】总体国家安全观；2017年10月【党的十九大】将其纳入基本方略并【写入党章】！"}, {"id": "t2014_10", "year": "2014.10", "short": "十八届四中全会", "era": "十八大周期", "eraKey": "e3", "hot": true, "title": "党的十八届四中全会", "subtitle": "史上首个依法治国专题全会 · 确立总目标与总抓手", "events": ["党的历史上第一次以“依法治国”为主题的中央全会，通过《关于全面推进依法治国若干重大问题的决定》。", "将建设中国特色社会主义法治体系、建设社会主义法治国家确定为全面推进依法治国的【总目标】。", "将建设中国特色社会主义法治体系确定为全面推进依法治国的【总抓手】，作出顶层设计和战略部署。"], "significance": "开启了中国特色社会主义法治建设的新纪元，完成了全面依法治国的顶层设计。", "trap": "🔥你刚连错3次的痛点！记口诀：“四中管法与制”——【十八届四中全会】= 依法治国【总目标 + 总抓手 + 顶层设计】；【十九届四中全会】= 国家制度与治理体系！", "quiz": {"stem": "党的（）将建设中国特色社会主义法治体系、建设社会主义法治国家确定为全面推进依法治国的总目标，将建设中国特色社会主义法治体系确定为总抓手，并作出顶层设计和战略部署。", "options": ["二十大", "十八届四中全会", "十九大", "十九届三中全会"], "ans": 1}}, {"id": "t2015_10", "year": "2015.10", "short": "十八届五中全会", "era": "十八大周期", "eraKey": "e3", "hot": false, "title": "党的十八届五中全会", "subtitle": "“十三五”规划 · 提出新发展理念", "events": ["审议通过“十三五”规划建议。", "首次提出【创新、协调、绿色、开放、共享】的新发展理念。"], "significance": "深刻揭示了实现更高质量、更有效率、更加公平、更可持续发展的必由之路。", "trap": "逢“五中全会”必审五年规划：十八届五中=“十三五”+新发展理念；十九届五中=“十四五”+统筹发展和安全。"}, {"id": "t2016_10", "year": "2016.10", "short": "十八届六中全会", "era": "十八大周期", "eraKey": "e3", "hot": false, "title": "党的十八届六中全会", "subtitle": "专题研究全面从严治党 · 正式确立核心地位", "events": ["聚焦全面从严治党重大问题，审议通过《关于新形势下党内政治生活的若干准则》和《中国共产党党内监督条例》。", "正式提出“以习近平同志为核心的党中央”。"], "significance": "把全面从严治党制度化规范化推向新高度，标志着“四个全面”战略布局专题部署全部完成。", "trap": "记住十八届四次专题全会节奏：三中改(改革) → 四中法(依法治国) → 五中规(十三五/新发展理念) → 六中党(从严治党)！"}, {"id": "t2017_10", "year": "2017.10", "short": "党的十九大 🔥", "era": "十九大周期", "eraKey": "e4", "hot": true, "title": "党的十九大（全书头号高频会议！）", "subtitle": "三大核心写入党章 · 社会主要矛盾转化 · 两步走", "events": ["【入党章①】把习近平新时代中国特色社会主义思想确立为【党必须长期坚持的指导思想】并写入党章！", "【入党章②】提出“十四个坚持”基本方略，把【坚持总体国家安全观】纳入基本方略并写入党章！", "【入党章③】把【增强绿水青山就是金山银山的意识】等写入党章！", "【战略部署】作出我国社会主要矛盾转化判断；安排2020–2035–本世纪中叶“两步走”；提出乡村振兴战略；提出使绝大多数城乡新增劳动力接受【高中阶段】教育。"], "significance": "在党和国家发展史上具有划时代里程碑意义，完成了新时代指导思想与基本方略的党章定型。", "trap": "🔥你刚连错4次的痛点！牢记铁律：【只有党代会（十九大/二十大）才能修改党章，×届×中全会绝不改党章！】看到“写入党章”直接秒杀一切三中/四中/六中全会！新思想、总体国家安全观、绿水青山这三项入党章全在【2017年党的十九大】！", "quiz": {"stem": "（）把“增强绿水青山就是金山银山的意识”等写入党章，2018年3月十三届全国人大一次会议通过的宪法修正案把生态文明写入宪法。", "options": ["党的二十大", "党的二十届三中全会", "党的十九届三中全会", "党的十九大"], "ans": 3}}, {"id": "t2017_12", "year": "2017.12", "short": "中央经济工作会议", "era": "十九大周期", "eraKey": "e4", "hot": true, "title": "2017年12月中央经济工作会议", "subtitle": "首次概括习近平新时代中国特色社会主义经济思想", "events": ["紧跟党的十九大（2017.10），在两个月后的【2017年12月】中央经济工作会议上，首次对【习近平经济思想】作出系统概括（以新发展理念为主要内容，“七个坚持”）。"], "significance": "标志着新时代党领导经济工作的理论体系正式成形。", "trap": "两个排错法：①中央经济工作会议固定在每年【12月】召开，选项里带“5月”的直接秒排！②“首次概括”就在十九大当年的【2017年12月】！", "quiz": {"stem": "（）召开的中央经济工作会议对习近平经济思想首次作出概括。", "options": ["2017年12月", "2021年12月", "2022年5月", "2024年5月"], "ans": 0}}, {"id": "t2018_03", "year": "2018.03", "short": "十三届全国人大一次", "era": "十九大周期", "eraKey": "e4", "hot": false, "title": "十三届全国人大一次会议（2018宪法修正案）", "subtitle": "新思想与生态文明正式载入国家宪法", "events": ["通过《中华人民共和国宪法修正案》，将【习近平新时代中国特色社会主义思想】载入国家根本法。", "将【生态文明】写入宪法；将“中国共产党领导是中国特色社会主义最本质的特征”写入宪法总纲第一条。"], "significance": "实现了党的主张通过法定程序转化为国家意志，与2017年10月十九大入党章首尾呼应。", "trap": "连贯记忆：“2017.10 十九大入党章 → 2018.03 全国人大入宪法”，只隔 5 个月！"}, {"id": "t2018_12", "year": "2018.12", "short": "改革开放40周年大会", "era": "十九大周期", "eraKey": "e4", "hot": true, "title": "庆祝改革开放40周年大会", "subtitle": "改革开放是当代中国最显著的特征、最壮丽的气象", "events": ["习近平总书记深情回顾40年非凡历程，明确指出：【改革开放】是当代中国最显著的特征、最壮丽的气象。", "总结改革开放40年积累的“九个必须坚持”宝贵经验。"], "significance": "宣示将改革开放进行到底的坚定决心。", "trap": "审题抓场合！题干写明“庆祝改革开放40周年大会”（2018年），空格主语必是【改革开放】，别被“中国式现代化”带偏！"}, {"id": "t2019_10", "year": "2019.10", "short": "十九届四中全会 🔥", "era": "十九大周期", "eraKey": "e4", "hot": true, "title": "党的十九届四中全会", "subtitle": "国家制度与治理体系专题 · 首次确立马克思主义指导地位根本制度", "events": ["专题研究坚持和完善中国特色社会主义制度、推进国家治理体系和治理能力现代化。", "【第一次明确提出】坚持【马克思主义在意识形态领域指导地位的根本制度】！", "将公有制为主体多种所有制经济共同发展、按劳分配为主体多种分配方式并存、社会主义市场经济体制三项并列上升为【社会主义基本经济制度】。", "提出坚持和完善【共建共治共享】的社会治理制度；强调“制度优势是一个政党、一个国家的最大优势，制度稳则国家稳”。"], "significance": "系统绘就了中国特色社会主义制度图谱，构建起根本制度、基本制度、重要制度的严密大厦。", "trap": "四中全会终极区分：十八届四中（2014）= 【依法治国】总目标总抓手；十九届四中（2019）= 【根本制度 / 国家治理 / 共建共治共享 / 意识形态根本制度】！", "quiz": {"stem": "（）第一次明确提出了坚持马克思主义在意识形态领域指导地位的根本制度。", "options": ["党的十九大", "党的十九届三中全会", "党的十九届四中全会", "党的十九届六中全会"], "ans": 2}}, {"id": "t2020_10", "year": "2020.10", "short": "十九届五中全会 🔥", "era": "十九大周期", "eraKey": "e4", "hot": true, "title": "党的十九届五中全会", "subtitle": "“十四五”规划 · 首次纳入“统筹发展和安全”", "events": ["审议通过“十四五”规划和2035年远景目标建议。", "【首次把统筹发展和安全纳入“十四五”时期我国经济社会发展的指导思想】。", "明确提出加快构建以国内大循环为主体、国内国际双循环相互促进的【新发展格局】。"], "significance": "开启向第二个百年奋斗目标进军的新发展阶段，把国家安全摆在与经济发展同等统筹的高度。", "trap": "零秒锁题密码：逢“五中”定五年规划！题干只要出现【“十四五”】，闭眼秒选【党的十九届五中全会】！", "quiz": {"stem": "党的（）会议首次把统筹发展和安全纳入“十四五”时期我国经济社会发展的指导思想。", "options": ["二十大", "十八届三中全会", "十九届五中全会", "十九大"], "ans": 2}}, {"id": "t2021_07", "year": "2021.07", "short": "建党100周年大会", "era": "十九大周期", "eraKey": "e4", "hot": false, "title": "庆祝中国共产党成立100周年大会", "subtitle": "宣告全面建成小康社会 · 创造中国式现代化新道路", "events": ["庄严宣告实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会，历史性地解决了绝对贫困问题。", "首次精辟概括【伟大建党精神】（32字）。", "明确指出我们创造了【中国式现代化新道路】，创造了人类文明新形态。"], "significance": "百年大党风华正茂的历史节点，吹响向第二个百年奋斗目标进军的号角。", "trap": "记住两个具体内容：建党百年讲话提到创造了“中国式现代化新道路”和“人类文明新形态”。"}, {"id": "t2021_11", "year": "2021.11", "short": "十九届六中全会", "era": "十九大周期", "eraKey": "e4", "hot": true, "title": "党的十九届六中全会", "subtitle": "第三个历史决议 · “两个确立” · “十个坚持”", "events": ["审议通过《中共中央关于党的百年奋斗重大成就和历史经验的决议》（党史第三个历史决议）。", "作出【“两个确立”】的重大政治论断，以“十个明确”对习近平新时代中国特色社会主义思想核心内容作进一步概括。", "总结党百年奋斗“十个坚持”宝贵历史经验，其中【第一条】是【坚持党的领导】。"], "significance": "全面总结党的百年奋斗重大成就和历史经验，统一全党思想意志行动。", "trap": "逢“六中”重党建与百年总结！看到《百年奋斗决议》、“十个坚持”第一条“坚持党的领导”→【党的十九届六中全会】。"}, {"id": "t2022_10", "year": "2022.10", "short": "党的二十大 🔥", "era": "二十大以来", "eraKey": "e5", "hot": true, "title": "党的二十大", "subtitle": "以中国式现代化全面推进中华民族伟大复兴", "events": ["明确新时代新征程党的中心任务：团结带领全国各族人民全面建成社会主义现代化强国、实现第二个百年奋斗目标，以【中国式现代化】全面推进中华民族伟大复兴。", "明确【高质量发展】是全面建设社会主义现代化国家的首要任务；提出【“六个必须坚持”】世界观和方法论。", "部署教育科技人才一体支撑；提出到2035年生态环境根本好转、【美丽中国】目标基本实现；把医疗卫生重点放在【农村和社区】；促进【机会公平】；健全【就业公共服务体系】；优化【人口发展战略】；奉行【互利共赢】开放战略；以【党内监督】为主导；营造【见义勇为】社会氛围。"], "significance": "在迈上全面建设社会主义现代化国家新征程、向第二个百年奋斗目标进军的关键时刻召开的大会。", "trap": "重要区分：把新思想、总体国家安全观、绿水青山【写入党章】的是【十九大】（2017），不是二十大！二十大主考【中国式现代化、高质量发展首要任务、六个必须坚持、2035美丽中国】！", "quiz": {"stem": "党的二十大报告提出，到2035年生态环境根本好转，（）目标基本实现。", "options": ["健康中国", "美丽中国", "平安中国", "数字中国"], "ans": 1}}, {"id": "t2023_07", "year": "2023.07", "short": "民营经济意见", "era": "二十大以来", "eraKey": "e5", "hot": false, "title": "2023年《促进民营经济发展壮大的意见》", "subtitle": "民营经济是推进中国式现代化的生力军", "events": ["2023年7月，《中共中央 国务院关于促进民营经济发展壮大的意见》正式发布。", "明确指出：【民营经济】是推进中国式现代化的生力军，是高质量发展的重要基础。"], "significance": "进一步坚定“两个毫不动摇”，为民营经济高质量发展提供重磅政策保障。", "trap": "题干文件名已写“民营经济”，切忌审题扫太快误选国营企业！"}, {"id": "t2024_07", "year": "2024.07", "short": "二十届三中全会 🔥", "era": "二十大以来", "eraKey": "e5", "hot": true, "title": "党的二十届三中全会", "subtitle": "进一步全面深化改革、推进中国式现代化", "events": ["审议通过《中共中央关于进一步全面深化改革、推进中国式现代化的决定》。", "提出到2029年中华人民共和国成立80周年时，完成本决定提出的改革任务。", "明确提出健全基层党组织领导的【基层群众自治】机制，完善基层民主制度体系和工作体系。"], "significance": "紧扣推进中国式现代化主题擘画进一步全面深化改革战略举措，与1978十一届三中、2013十八届三中一脉相承。", "trap": "两场新时代三中全会对比：2013【十八届三中】= 提出全面深化改革总目标；2024【二十届三中】= 【进一步】全面深化改革、健全基层群众自治机制！", "quiz": {"stem": "党的二十届三中全会《决定》提出，健全基层党组织领导的（）机制，完善基层民主制度体系和工作体系。", "options": ["基层群众自治", "协商民主", "人民代表大会", "“一国两制”体制"], "ans": 0}}];
+const ERAS = [
+  { key: "ALL", label: "全时间线 (24)" },
+  { key: "HOT", label: "🔥 高频必考" },
+  { key: "e1", label: "1949–1978" },
+  { key: "e2", label: "改革开放" },
+  { key: "e3", label: "十八大周期" },
+  { key: "e4", label: "十九大周期" },
+  { key: "e5", label: "二十大以来" }
+];
+
+let view = "slide"; // 'slide' | 'list' | 'quiz'
+let eraFilter = "ALL";
+let list = [];
+let curIdx = 0;
+let openIds = new Set(["t2012_11", "t2014_10", "t2017_10"]);
+let miniQuizPicked = {}; // nodeId -> pickedIdx
+let theme = localStorage.getItem("xigai_tl_theme") || "light";
+
+// Blind Quiz State (do right -> archive; do wrong -> view answer & reset unselected)
+let quizPool = [];
+let quizIdx = 0;
+let quizDone = new Set();
+let quizPicked = null;
+let quizOrder = [];
+
+function esc(s) {
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function fmtHl(s) {
+  return esc(s).replace(/【([^】]+)】/g, '<span class="hl-word">$1</span>');
+}
+function shuffle(a) {
+  const arr = a.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+}
+function toggleTheme() {
+  theme = theme === "dark" ? "light" : "dark";
+  localStorage.setItem("xigai_tl_theme", theme);
+  applyTheme();
+}
+function openRules() { document.getElementById("rulesMask").classList.remove("hidden"); }
+function closeRules() { document.getElementById("rulesMask").classList.add("hidden"); }
+
+function renderEraStrip() {
+  const el = document.getElementById("eraStrip");
+  if (view === "quiz") {
+    el.innerHTML = `<span style="font-size:12.5px;color:var(--text-muted)">🔥 专刷所有会议与年份必考真题：做对归档，做错看完恢复重选！</span>`;
+    return;
+  }
+  el.innerHTML = ERAS.map(e => `
+    <button class="era-chip ${eraFilter === e.key ? "active" : ""}" onclick="setEra('${e.key}')">${e.label}</button>
+  `).join("");
+}
+
+function rebuildList(targetId = null) {
+  list = NODES.filter(n => {
+    if (eraFilter === "ALL") return true;
+    if (eraFilter === "HOT") return n.hot;
+    return n.eraKey === eraFilter;
+  });
+  if (targetId) {
+    const fi = list.findIndex(x => x.id === targetId);
+    curIdx = fi >= 0 ? fi : 0;
+  } else {
+    curIdx = Math.min(curIdx, Math.max(0, list.length - 1));
+  }
+  renderView();
+}
+
+function setEra(k) {
+  eraFilter = k;
+  curIdx = 0;
+  rebuildList();
+}
+
+function setView(v) {
+  view = v;
+  document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.v === v));
+  document.getElementById("bottomBar").classList.toggle("hidden", v !== "slide");
+  if (v === "quiz") initBlindQuiz();
+  renderView();
+}
+
+function renderView() {
+  renderEraStrip();
+  const host = document.getElementById("mainHost");
+  if (view === "slide") renderSlideView(host);
+  else if (view === "list") renderVerticalView(host);
+  else renderBlindQuiz(host);
+}
+
+// === VIEW 1: SLIDING TIMELINE ===
+let scrollDebounce = null;
+function renderSlideView(host) {
+  if (!list.length) { host.innerHTML = ""; return; }
+  const node = list[curIdx];
+  document.getElementById("idxBadge").textContent = `${curIdx + 1} / ${list.length}`;
+  document.getElementById("prevBtn").disabled = curIdx <= 0;
+  document.getElementById("nextBtn").disabled = curIdx >= list.length - 1;
+
+  const railHtml = list.map((n, i) => `
+    <button class="rail-node ${i === curIdx ? "active" : ""}" id="rnode_${i}" onclick="selectNode(${i})">
+      ${n.hot ? `<span class="rail-hot">考</span>` : ""}
+      <div class="rail-dot"></div>
+      <div class="rail-year">${esc(n.year)}</div>
+      <div class="rail-short">${esc(n.short)}</div>
+    </button>
+  `).join("");
+
+  const qHtml = renderInlineQuiz(node);
+
+  host.innerHTML = `
+    <div class="rail-wrap">
+      <div class="rail-axis"></div>
+      <div class="rail-scroller" id="railScroller">${railHtml}</div>
+      <div class="scrub-box">
+        <span class="scrub-label">${esc(list[0].year)}</span>
+        <input type="range" class="scrub-range" min="0" max="${list.length - 1}" value="${curIdx}" oninput="onScrub(this.value)">
+        <span class="scrub-label">${esc(list[list.length - 1].year)}</span>
+      </div>
+    </div>
+
+    <div class="detail-wrap">
+      <div class="detail-card">
+        <div class="d-head">
+          <span class="era-badge era-${node.eraKey}">${esc(node.era)}</span>
+          <span class="d-year-big">${esc(node.year)}</span>
+        </div>
+        <div class="d-title">${esc(node.title)}</div>
+        <div class="d-sub">${esc(node.subtitle)}</div>
+
+        <div class="sec-box">
+          <div class="sec-h">📌 核心事件（干了什么）</div>
+          <ul class="sec-ul">${node.events.map(ev => `<li>${fmtHl(ev)}</li>`).join("")}</ul>
+        </div>
+
+        <div class="sec-box sig">
+          <div class="sec-h" style="color:var(--blue)">🌟 历史与考试意义</div>
+          <div style="font-size:14.2px;line-height:1.65">${fmtHl(node.significance)}</div>
+        </div>
+
+        <div class="sec-box trap">
+          <div class="sec-h" style="color:var(--warn)">⚠️ 防坑辨析与秒杀口诀</div>
+          <div style="font-size:14px;line-height:1.65">${fmtHl(node.trap)}</div>
+        </div>
+
+        ${qHtml}
+      </div>
+    </div>
+  `;
+
+  // Center active node cleanly
+  requestAnimationFrame(() => {
+    const el = document.getElementById("rnode_" + curIdx);
+    if (el) el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    const scroller = document.getElementById("railScroller");
+    if (scroller) {
+      scroller.onscroll = () => {
+        clearTimeout(scrollDebounce);
+        scrollDebounce = setTimeout(() => syncScrollToNearest(scroller), 140);
+      };
+    }
+  });
+}
+
+function syncScrollToNearest(scroller) {
+  const center = scroller.scrollLeft + scroller.clientWidth / 2;
+  let best = curIdx, bestDist = 1e9;
+  for (let i = 0; i < list.length; i++) {
+    const el = document.getElementById("rnode_" + i);
+    if (!el) continue;
+    const mid = el.offsetLeft + el.offsetWidth / 2;
+    const d = Math.abs(mid - center);
+    if (d < bestDist) { bestDist = d; best = i; }
+  }
+  if (best !== curIdx) {
+    curIdx = best;
+    updateDetailOnly();
+  }
+}
+
+function updateDetailOnly() {
+  const node = list[curIdx];
+  document.getElementById("idxBadge").textContent = `${curIdx + 1} / ${list.length}`;
+  document.getElementById("prevBtn").disabled = curIdx <= 0;
+  document.getElementById("nextBtn").disabled = curIdx >= list.length - 1;
+  document.querySelectorAll(".rail-node").forEach((el, i) => el.classList.toggle("active", i === curIdx));
+  const rng = document.querySelector(".scrub-range");
+  if (rng) rng.value = curIdx;
+  const wrap = document.querySelector(".detail-wrap");
+  if (wrap) {
+    wrap.innerHTML = `
+      <div class="detail-card">
+        <div class="d-head">
+          <span class="era-badge era-${node.eraKey}">${esc(node.era)}</span>
+          <span class="d-year-big">${esc(node.year)}</span>
+        </div>
+        <div class="d-title">${esc(node.title)}</div>
+        <div class="d-sub">${esc(node.subtitle)}</div>
+        <div class="sec-box">
+          <div class="sec-h">📌 核心事件（干了什么）</div>
+          <ul class="sec-ul">${node.events.map(ev => `<li>${fmtHl(ev)}</li>`).join("")}</ul>
+        </div>
+        <div class="sec-box sig">
+          <div class="sec-h" style="color:var(--blue)">🌟 历史与考试意义</div>
+          <div style="font-size:14.2px;line-height:1.65">${fmtHl(node.significance)}</div>
+        </div>
+        <div class="sec-box trap">
+          <div class="sec-h" style="color:var(--warn)">⚠️ 防坑辨析与秒杀口诀</div>
+          <div style="font-size:14px;line-height:1.65">${fmtHl(node.trap)}</div>
+        </div>
+        ${renderInlineQuiz(node)}
+      </div>
+    `;
+  }
+}
+
+function selectNode(i) {
+  curIdx = i;
+  updateDetailOnly();
+  const el = document.getElementById("rnode_" + curIdx);
+  if (el) el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+}
+function onScrub(v) {
+  selectNode(Number(v));
+}
+function stepNode(d) {
+  const n = curIdx + d;
+  if (n >= 0 && n < list.length) {
+    selectNode(n);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function renderInlineQuiz(node) {
+  if (!node.quiz) return "";
+  const q = node.quiz;
+  const picked = miniQuizPicked[node.id];
+  const answered = picked !== undefined;
+  return `
+    <div class="mini-quiz">
+      <div class="mq-title">🎯 对应真题随手一测（点一下秒出对错）</div>
+      <div class="mq-stem">${esc(q.stem)}</div>
+      <div class="mq-opts">
+        ${q.options.map((o, i) => {
+          let cls = "mq-opt";
+          let mk = "";
+          if (answered) {
+            if (i === q.ans) { cls += " right"; mk = "✔"; }
+            else if (i === picked) { cls += " wrong"; mk = "✘"; }
+          }
+          return `<button class="${cls}" ${answered ? "disabled" : ""} onclick="tapInlineQuiz('${node.id}', ${i})">
+            <span>${esc(o)}</span><span>${mk}</span>
+          </button>`;
+        }).join("")}
+      </div>
+      ${answered && picked !== q.ans ? `<button class="t-btn" style="margin-top:8px;width:100%;justify-content:center" onclick="resetInlineQuiz('${node.id}')">🔄 看完答案，恢复未选再测一次</button>` : ""}
+    </div>
+  `;
+}
+function tapInlineQuiz(id, i) { miniQuizPicked[id] = i; updateDetailOnly(); }
+function resetInlineQuiz(id) { delete miniQuizPicked[id]; updateDetailOnly(); }
+
+// === VIEW 2: VERTICAL ACCORDION ===
+function renderVerticalView(host) {
+  host.innerHTML = `
+    <div style="padding:8px 14px 2px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:12.5px;color:var(--text-muted)">点击任意时间节点展开事件与意义</span>
+      <button class="t-btn" onclick="toggleExpandAll()">${openIds.size >= list.length ? "全部折叠" : "全部展开"}</button>
+    </div>
+    <div class="v-list">
+      ${list.map((n, i) => {
+        const isOpen = openIds.has(n.id);
+        return `
+          <div class="v-item">
+            <div class="v-dot" style="border-color:var(--${n.eraKey})"></div>
+            <div class="v-card ${isOpen ? "open" : ""}">
+              <button class="v-head" onclick="toggleAccordion('${n.id}')">
+                <div>
+                  <div class="v-year">${esc(n.year)} ${n.hot ? "🔥" : ""}</div>
+                  <div class="v-name">${esc(n.title)}</div>
+                  <div class="v-sub">${esc(n.subtitle)}</div>
+                </div>
+                <span class="v-arrow">▼</span>
+              </button>
+              <div class="v-body">
+                <div class="sec-box" style="margin-bottom:8px">
+                  <div class="sec-h">📌 核心事件</div>
+                  <ul class="sec-ul">${n.events.map(ev => `<li>${fmtHl(ev)}</li>`).join("")}</ul>
+                </div>
+                <div class="sec-box sig" style="margin-bottom:8px">
+                  <div class="sec-h" style="color:var(--blue)">🌟 历史与考试意义</div>
+                  <div style="font-size:13.8px">${fmtHl(n.significance)}</div>
+                </div>
+                <div class="sec-box trap" style="margin-bottom:0">
+                  <div class="sec-h" style="color:var(--warn)">⚠️ 防坑辨析</div>
+                  <div style="font-size:13.6px">${fmtHl(n.trap)}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+function toggleAccordion(id) {
+  if (openIds.has(id)) openIds.delete(id);
+  else openIds.add(id);
+  renderVerticalView(document.getElementById("mainHost"));
+}
+function toggleExpandAll() {
+  if (openIds.size >= list.length) openIds.clear();
+  else list.forEach(n => openIds.add(n.id));
+  renderVerticalView(document.getElementById("mainHost"));
+}
+
+// === VIEW 3: BLIND QUIZ FOR ALL MEETING QUESTIONS ===
+function initBlindQuiz() {
+  quizPool = shuffle(NODES.filter(n => n.quiz && !quizDone.has(n.id)));
+  quizIdx = 0;
+  quizPicked = null;
+  if (quizPool.length) quizOrder = shuffle([0, 1, 2, 3]);
+}
+function renderBlindQuiz(host) {
+  const totalQ = NODES.filter(n => n.quiz).length;
+  if (!quizPool.length) {
+    host.innerHTML = `
+      <div class="q-wrap">
+        <div class="q-card" style="text-align:center;padding:36px 18px">
+          <div style="font-size:38px;margin-bottom:8px">🏆</div>
+          <div style="font-size:17px;font-weight:800;margin-bottom:6px">全部 ${totalQ} 道时间线真题已做对归档！</div>
+          <div style="font-size:13.5px;color:var(--text-muted);margin-bottom:18px">会议与年份这一块已经彻底拿下了！</div>
+          <button class="b-btn primary" style="margin:0 auto;padding:0 24px" onclick="restartBlindQuiz()">再来一轮随机盲测</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+  const node = quizPool[quizIdx];
+  const q = node.quiz;
+  const answered = quizPicked !== null;
+  const isRight = answered && quizPicked === q.ans;
+
+  host.innerHTML = `
+    <div class="q-wrap">
+      <div class="q-card">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-muted);margin-bottom:10px">
+          <span>待攻克 ${quizPool.length} 题 · 已归档 ${quizDone.size}/${totalQ}</span>
+          <span>点选秒判</span>
+        </div>
+        <div style="font-size:17px;font-weight:800;line-height:1.68;margin-bottom:16px">${esc(q.stem)}</div>
+        ${quizOrder.map(oi => {
+          let cls = "q-opt-big";
+          let mk = "";
+          if (answered) {
+            if (oi === q.ans) { cls += " right"; mk = "✔"; }
+            else if (oi === quizPicked) { cls += " wrong"; mk = "✘"; }
+          }
+          return `<button class="${cls}" ${answered ? "disabled" : ""} onclick="tapBlind(${oi})">
+            <span>${esc(q.options[oi])}</span><span>${mk}</span>
+          </button>`;
+        }).join("")}
+        ${answered ? `
+          <div class="sec-box ${isRight ? "sig" : "trap"}" style="margin-top:10px">
+            <div class="sec-h" style="color:${isRight ? "var(--ok)" : "var(--accent)"}">
+              ${isRight ? "✔ 做对！自动归档" : "✘ 做错了 · 看清时间节点再重选"}
+            </div>
+            <div style="font-size:13.5px;margin-bottom:6px"><b>${esc(node.year)} · ${esc(node.title)}</b></div>
+            <div style="font-size:13.5px">${fmtHl(node.trap)}</div>
+          </div>
+          ${!isRight ? `<button class="b-btn primary" style="width:100%;margin-top:10px" onclick="resetBlindCurrent()">🔄 看完答案，恢复未选再做一遍</button>` : ""}
+        ` : ""}
+      </div>
+    </div>
+  `;
+}
+function tapBlind(oi) {
+  const node = quizPool[quizIdx];
+  quizPicked = oi;
+  const ok = oi === node.quiz.ans;
+  renderBlindQuiz(document.getElementById("mainHost"));
+  if (ok) {
+    quizDone.add(node.id);
+    setTimeout(() => {
+      quizPool.splice(quizIdx, 1);
+      quizPicked = null;
+      if (quizPool.length) {
+        if (quizIdx >= quizPool.length) quizIdx = 0;
+        quizOrder = shuffle([0, 1, 2, 3]);
+      }
+      renderBlindQuiz(document.getElementById("mainHost"));
+    }, 800);
+  }
+}
+function resetBlindCurrent() {
+  quizPicked = null;
+  quizOrder = shuffle([0, 1, 2, 3]);
+  renderBlindQuiz(document.getElementById("mainHost"));
+}
+function restartBlindQuiz() {
+  quizDone.clear();
+  initBlindQuiz();
+  renderBlindQuiz(document.getElementById("mainHost"));
+}
+
+// Touch swipe on detail card to switch nodes
+let tx = 0, ty = 0;
+document.addEventListener("touchstart", e => {
+  if (e.target.closest(".rail-scroller") || e.target.closest(".era-strip") || e.target.closest("input")) return;
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+}, { passive: true });
+document.addEventListener("touchend", e => {
+  if (view !== "slide" || !document.getElementById("rulesMask").classList.contains("hidden")) return;
+  if (e.target.closest(".rail-scroller") || e.target.closest(".era-strip") || e.target.closest("input")) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  const dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+    if (dx < 0) stepNode(1);
+    else stepNode(-1);
+  }
+}, { passive: true });
+
+applyTheme();
+// Start on 2012十八大? No, start cleanly on 1949.03 so full timeline flows chronologically
+rebuildList();
+</script>
+</body>
+</html>

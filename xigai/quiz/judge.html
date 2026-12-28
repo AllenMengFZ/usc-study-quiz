@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>习概判断题 · 手机左右滑动刷题端</title>
+<style>
+:root {
+  --bg: #f5f4ef;
+  --surface: #ffffff;
+  --surface-alt: #f0eee8;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #e4e2da;
+  --accent: #c83e37;
+  --accent-soft: #fef2f2;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.09);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #162033;
+  --surface-alt: #1f2d45;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #2c3b55;
+  --accent: #f87171;
+  --accent-soft: rgba(248, 113, 113, 0.16);
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.16);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.16);
+  --blue: #60a5fa;
+  --blue-soft: rgba(96, 165, 250, 0.16);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  height: 100%; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.6; font-size: 15px; overflow: hidden;
+  touch-action: manipulation;
+}
+button, select { font-family: inherit; color: inherit; font-size: inherit; }
+button { border: none; background: none; cursor: pointer; }
+
+/* Header */
+.top {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  padding-top: var(--safe-t);
+  background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.top-row {
+  height: 48px; padding: 0 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.seg { display: flex; background: var(--surface-alt); padding: 3px; border-radius: 10px; gap: 2px; }
+.seg-btn {
+  padding: 5px 12px; border-radius: 8px; font-size: 13px; font-weight: 700;
+  color: var(--text-muted); white-space: nowrap; transition: all 0.14s;
+}
+.seg-btn.active { background: var(--accent); color: #fff; }
+.top-right { display: flex; gap: 6px; }
+.t-btn {
+  height: 34px; padding: 0 10px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
+  background: var(--surface-alt); border: 1px solid var(--border);
+  display: inline-flex; align-items: center; gap: 3px;
+}
+.t-btn.on { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.prog-track { height: 3px; background: var(--surface-alt); }
+.prog-fill { height: 100%; background: var(--ok); transition: width 0.25s; }
+
+/* Main Swipe Arena */
+.arena {
+  position: fixed; inset: 0;
+  padding: calc(58px + var(--safe-t)) 14px calc(18px + var(--safe-b));
+  max-width: 560px; margin: 0 auto;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+
+.hint-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12.5px; color: var(--text-muted); padding: 6px 4px 4px;
+}
+.dir-left { color: var(--accent); font-weight: 800; }
+.dir-right { color: var(--ok); font-weight: 800; }
+
+/* Card Deck Stage */
+.stage {
+  position: relative; flex: 1; display: flex; align-items: center; justify-content: center;
+  min-height: 280px; margin: 6px 0 12px;
+}
+.deck-ghost {
+  position: absolute; width: 92%; height: 84%; max-height: 410px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+  transform: translateY(12px) scale(0.95); opacity: 0.55; pointer-events: none;
+}
+.swipe-card {
+  position: relative; width: 100%; min-height: 300px; max-height: 430px;
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 22px;
+  padding: 22px 20px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; justify-content: space-between;
+  user-select: none; touch-action: none; will-change: transform;
+  cursor: grab;
+}
+.swipe-card.dragging { cursor: grabbing; transition: none !important; }
+.swipe-card.animating { transition: transform 0.26s cubic-bezier(.22,.9,.32,1), opacity 0.26s ease; }
+
+/* Stamp Overlays during drag */
+.stamp {
+  position: absolute; top: 20px; padding: 6px 16px; border-radius: 12px;
+  font-size: 22px; font-weight: 900; letter-spacing: 2px;
+  border: 3.5px solid; opacity: 0; pointer-events: none; z-index: 5;
+}
+.stamp.right-yes {
+  left: 18px; color: var(--ok); border-color: var(--ok); background: var(--ok-soft);
+  transform: rotate(-14deg);
+}
+.stamp.left-no {
+  right: 18px; color: var(--accent); border-color: var(--accent); background: var(--accent-soft);
+  transform: rotate(14deg);
+}
+
+.card-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.tag {
+  font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 7px;
+  background: var(--blue-soft); color: var(--blue);
+}
+.tag.retry { background: var(--accent-soft); color: var(--accent); }
+.card-cnt { font-size: 13px; font-weight: 800; color: var(--text-muted); }
+
+.card-stem {
+  font-size: 19.5px; font-weight: 800; line-height: 1.65;
+  margin: 18px 0; text-align: left; overflow-y: auto; max-height: 250px;
+}
+.card-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: var(--text-muted); padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+/* Action Buttons Under Deck */
+.pad-btns {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;
+}
+.pad-btn {
+  height: 56px; border-radius: 16px; font-size: 16.5px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  transition: transform 0.1s;
+}
+.pad-btn:active { transform: scale(0.96); }
+.pad-btn.no { background: var(--accent-soft); border: 2px solid var(--accent); color: var(--accent); }
+.pad-btn.yes { background: var(--ok-soft); border: 2px solid var(--ok); color: var(--ok); }
+.pad-mid {
+  width: 48px; height: 48px; border-radius: 50%; font-size: 18px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* === POPUP RESULT & ARCHIVE OVERLAY VIEW === */
+.overlay {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+  animation: fadeIn 0.16s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.popup-card {
+  width: 100%; max-width: 460px; background: var(--surface);
+  border-radius: 22px; padding: 22px 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  border: 1px solid var(--border);
+  animation: popIn 0.2s cubic-bezier(.22,1,.36,1);
+}
+@keyframes popIn { from { transform: scale(0.92) translateY(14px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+.pop-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 14px; border-radius: 99px; font-size: 15px; font-weight: 900; margin-bottom: 12px;
+}
+.pop-badge.ok { background: var(--ok-soft); color: var(--ok); }
+.pop-badge.bad { background: var(--accent-soft); color: var(--accent); }
+.pop-stem {
+  font-size: 15.5px; font-weight: 700; line-height: 1.6;
+  padding: 12px; border-radius: 12px; background: var(--surface-alt); margin-bottom: 12px;
+}
+.pop-ans-row {
+  display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 10px;
+  padding: 0 4px;
+}
+.pop-tip {
+  font-size: 14px; line-height: 1.65; padding: 11px 13px; border-radius: 12px;
+  background: var(--warn-soft); border-left: 4px solid var(--warn); margin-bottom: 16px;
+}
+.pop-tip.ok-tip { background: var(--ok-soft); border-left-color: var(--ok); }
+.pop-actions { display: flex; flex-direction: column; gap: 8px; }
+.pop-btn {
+  height: 48px; border-radius: 13px; font-size: 15.5px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.pop-btn.primary { background: var(--accent); color: #fff; }
+.pop-btn.ok { background: var(--ok); color: #fff; }
+.pop-btn.ghost { background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); }
+
+/* === ARCHIVE LIST VIEW (SEPARATE SCREEN) === */
+.archive-screen {
+  position: fixed; inset: 0; overflow-y: auto;
+  padding: calc(60px + var(--safe-t)) 12px calc(24px + var(--safe-b));
+  max-width: 640px; margin: 0 auto;
+}
+.arch-summary {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 14px 16px; margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.arch-item {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--ok);
+  border-radius: 14px; padding: 13px 14px; margin-bottom: 10px;
+}
+.arch-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.ans-pill {
+  padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 800;
+}
+.ans-pill.t { background: var(--ok-soft); color: var(--ok); }
+.ans-pill.f { background: var(--accent-soft); color: var(--accent); }
+.arch-stem { font-size: 15px; font-weight: 700; line-height: 1.55; margin-bottom: 6px; }
+.arch-tip { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+.toast {
+  position: fixed; top: calc(60px + var(--safe-t)); left: 50%; transform: translateX(-50%);
+  z-index: 85; padding: 8px 18px; border-radius: 99px;
+  background: var(--ok); color: #fff; font-size: 13.5px; font-weight: 800;
+  box-shadow: 0 6px 20px rgba(21,128,61,0.35);
+  animation: fadeIn 0.14s ease; pointer-events: none;
+}
+
+.empty-stage {
+  text-align: center; padding: 36px 20px; width: 100%;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <div class="seg">
+      <button class="seg-btn active" id="tabSwipe" onclick="switchView('swipe')">👆 滑卡刷题 <span id="cntTodo">0</span></button>
+      <button class="seg-btn" id="tabArchive" onclick="switchView('archive')">📦 已归档 <span id="cntDone">0</span></button>
+    </div>
+    <div class="top-right">
+      <button class="t-btn" id="popModeBtn" onclick="togglePopOnRight()" title="做对时是否也弹出归档新界面">💬全弹窗</button>
+      <button class="t-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+    </div>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+</header>
+
+<!-- VIEW 1: SWIPE ARENA -->
+<section class="arena" id="viewSwipe">
+  <div class="hint-bar">
+    <span class="dir-left">← 左滑：错 (×)</span>
+    <span id="statLabel">已归档 0 / 115</span>
+    <span class="dir-right">右滑：对 (√) →</span>
+  </div>
+
+  <div class="stage" id="cardStage"></div>
+
+  <div class="pad-btns" id="padBtns">
+    <button class="pad-btn no" onclick="triggerChoice(false)">← ✘ 错</button>
+    <button class="pad-mid" onclick="shuffleDeck()" title="随机洗牌">🔀</button>
+    <button class="pad-btn yes" onclick="triggerChoice(true)">✔ 对 →</button>
+  </div>
+</section>
+
+<!-- VIEW 2: ARCHIVE SCREEN -->
+<section class="archive-screen hidden" id="viewArchive"></section>
+
+<!-- RESULT / ARCHIVE POPUP OVERLAY -->
+<div class="overlay hidden" id="resultOverlay"></div>
+
+<div class="toast hidden" id="toastEl"></div>
+
+<script>
+const QUESTIONS = [{"id": "tf_338", "qnum": 338, "chapter": "第十章 文化强国", "ans": true, "stem": "中华优秀传统文化彰显了中国特色社会主义的深厚文化底蕴。", "tip": "正确。中华优秀传统文化是我们坚定文化自信的深厚基础，彰显深厚文化底蕴。"}, {"id": "tf_339", "qnum": 339, "chapter": "第十二章 生态文明", "ans": true, "stem": "应对气候变化应坚持共同但有区别的责任原则，发达国家应率先减排，并为发展中国家提供资金、技术等支持。", "tip": "正确。全球气候治理坚持共同但有区别的责任原则、公平原则和各自能力原则。"}, {"id": "tf_340", "qnum": 340, "chapter": "第十章 文化强国", "ans": true, "stem": "创新创造是文化的生命所在，是文化的本质特征。", "tip": "正确。教材第十章原话：创新创造是文化的生命所在，是文化的本质特征。"}, {"id": "tf_341", "qnum": 341, "chapter": "第十一章 民生与社会建设", "ans": true, "stem": "实施就业优先战略，是保障和改善民生的重要举措。", "tip": "正确。就业是最基本的民生，必须深入实施就业优先战略。"}, {"id": "tf_342", "qnum": 342, "chapter": "第十章 文化强国", "ans": true, "stem": "历史和实践充分证明，中国特色社会主义文化发展道路，是推动社会主义文化繁荣兴盛的唯一正确道路。", "tip": "正确。教材第十章原话，坚持中国特色社会主义文化发展道路。"}, {"id": "tf_343", "qnum": 343, "chapter": "第十二章 生态文明", "ans": true, "stem": "绿色是永续发展的必要条件和人民对美好生活追求的重要体现。", "tip": "正确。新发展理念中关于“绿色”的经典定性。"}, {"id": "tf_345", "qnum": 345, "chapter": "第九章 全面依法治国", "ans": true, "stem": "建设社会主义法治国家，必须高度重视宪法在治国理政中的重要地位和作用，坚持依宪治国、依宪执政，把全面贯彻实施宪法作为首要任务。", "tip": "正确。全面贯彻实施宪法是建设社会主义法治国家的首要任务和基础性工作。"}, {"id": "tf_346", "qnum": 346, "chapter": "第十二章 生态文明", "ans": false, "stem": "我国“双碳”目标的实现路径、方式、节奏和力度，应由其他国家决定。", "tip": "错误。“双碳”目标确定不移，但路径、方式、节奏和力度应由我们自己作主，决不受他人左右。"}, {"id": "tf_347", "qnum": 347, "chapter": "第十一章 民生与社会建设", "ans": true, "stem": "人民健康是社会文明进步的基础，是民族昌盛和国家富强的重要标志，是促进人的全面发展的必然要求。", "tip": "正确。教材第十一章推进健康中国建设原话。"}, {"id": "tf_348", "qnum": 348, "chapter": "第十二章 生态文明", "ans": false, "stem": "“三大攻坚战”指的是精准脱贫、污染防治、反腐败斗争。", "tip": "错误。三大攻坚战是防范化解重大风险、精准脱贫、污染防治（不含反腐败斗争）。"}, {"id": "tf_349", "qnum": 349, "chapter": "第十二章 生态文明", "ans": true, "stem": "中国积极参与全球环境治理，是全球生态文明建设的重要参与者、贡献者、引领者。", "tip": "正确。参与者、贡献者、引领者“三者”定位准确。"}, {"id": "tf_350", "qnum": 350, "chapter": "第十二章 生态文明", "ans": true, "stem": "生态环境没有替代品，用之不觉，失之难存。", "tip": "正确。习近平生态文明思想经典论述。"}, {"id": "tf_351", "qnum": 351, "chapter": "第十二章 生态文明", "ans": true, "stem": "良好生态环境是最普惠的民生福祉。", "tip": "正确。良好生态环境是最公平的公共产品，是最普惠的民生福祉。"}, {"id": "tf_352", "qnum": 352, "chapter": "第九章 全面依法治国", "ans": false, "stem": "依法治国深入党心，依规治党才能深入民心。", "tip": "错误。写反了！应是“依规治党深入党心，依法治国才能深入民心”。"}, {"id": "tf_353", "qnum": 353, "chapter": "第十一章 民生与社会建设", "ans": false, "stem": "完善社会保障体系只属于经济建设，与社会建设无关。", "tip": "错误。完善社会保障体系是保障和改善民生、加强社会建设的重要内容，并非只属经济建设。"}, {"id": "tf_354", "qnum": 354, "chapter": "第十章 文化强国", "ans": true, "stem": "每个国家、每个民族的思想文化都应该得到承认和尊重。", "tip": "正确。文明因交流而多彩，尊重世界文明多样性。"}, {"id": "tf_355", "qnum": 355, "chapter": "第九章 全面依法治国", "ans": true, "stem": "全面依法治国最广泛、最深厚的基础是人民，必须坚持法治为了人民、依靠人民、造福人民、保护人民。", "tip": "正确。推进全面依法治国的根本目的是依法保障人民权益。"}, {"id": "tf_356", "qnum": 356, "chapter": "第十一章 民生与社会建设", "ans": true, "stem": "人民健康是社会主义现代化的重要标志。", "tip": "正确。教材第十一章原话。"}, {"id": "tf_357", "qnum": 357, "chapter": "第十章 文化强国", "ans": true, "stem": "文化自信不仅来自于文化的积淀、传承与创新、发展，更来自于中国特色社会主义的伟大实践，来自于中华民族伟大复兴的光明前景。", "tip": "正确。文化自信根植于中华优秀传统文化、革命文化、社会主义先进文化及新时代伟大实践。"}, {"id": "tf_358", "qnum": 358, "chapter": "第十二章 生态文明", "ans": true, "stem": "绿色发展是新发展理念的重要内容，是发展观的一场深刻革命。", "tip": "正确。教材第十二章原话。"}, {"id": "tf_359", "qnum": 359, "chapter": "第十二章 生态文明", "ans": false, "stem": "绿水青山可带来金山银山，金山银山也可买到绿水青山。", "tip": "错误。原话是“绿水青山可带来金山银山，但金山银山却买不到绿水青山”！生态环境破坏了花钱也买不回来。"}, {"id": "tf_360", "qnum": 360, "chapter": "第十二章 生态文明", "ans": true, "stem": "绿色发展，就其要义来讲，是要解决好人与自然和谐共生问题。", "tip": "正确。绿色发展要义即人与自然和谐共生。"}, {"id": "tf_361", "qnum": 361, "chapter": "第十章 文化强国", "ans": false, "stem": "社会主义先进文化是马克思主义中国化时代化最新成果，是当今时代最现实、最鲜活的马克思主义。", "tip": "错误。偷换主语！“马克思主义中国化时代化最新成果，当今时代最现实、最鲜活的马克思主义”指的是习近平新时代中国特色社会主义思想，不是“社会主义先进文化”。"}, {"id": "tf_362", "qnum": 362, "chapter": "第十章 文化强国", "ans": true, "stem": "马克思主义是社会主义意识形态的旗帜和灵魂，如果背离或放弃马克思主义就会迷失方向、失去灵魂。", "tip": "正确。必须坚持马克思主义在意识形态领域指导地位的根本制度。"}, {"id": "tf_363", "qnum": 363, "chapter": "第十二章 生态文明", "ans": true, "stem": "生态文明建设是重大经济问题，也是关系党的使命宗旨的重大政治问题、关系民生福祉的重大社会问题。", "tip": "正确。经济、政治、社会三重属性并存。"}, {"id": "tf_364", "qnum": 364, "chapter": "第十二章 生态文明", "ans": true, "stem": "生态环境问题，归根到底是资源过度开发、粗放利用、奢侈消费造成的。", "tip": "正确。归根到底是发展方式和生活方式问题。"}, {"id": "tf_365", "qnum": 365, "chapter": "第十一章 民生与社会建设", "ans": false, "stem": "教材将社会治理理念的规范概括表述为“共商共建共治共享”四个方面。", "tip": "错误。社会治理理念规范表述是“共建共治共享”（三共）；“共商共建共享”是全球治理观/“一带一路”原则！"}, {"id": "tf_366", "qnum": 366, "chapter": "第十一章 民生与社会建设", "ans": true, "stem": "解决人民群众最关心最直接最现实的利益问题，是保障和改善民生的重中之重。", "tip": "正确。聚焦急难愁盼问题，抓住重中之重。"}, {"id": "tf_367", "qnum": 367, "chapter": "第十一章 民生与社会建设", "ans": true, "stem": "社会治理是社会建设的重大任务，是国家治理的重要内容。", "tip": "正确。教材第十一章原话。"}, {"id": "tf_368", "qnum": 368, "chapter": "第十章 文化强国", "ans": true, "stem": "坚持马克思主义在意识形态领域指导地位的根本制度是历史的结论。", "tip": "正确。教材第十章原话，是历史和人民的选择。"}, {"id": "tf_369", "qnum": 369, "chapter": "第九章 全面依法治国", "ans": true, "stem": "我们讲依宪治国、依宪执政，同西方所谓“宪政”有着本质区别，不能把二者混为一谈。", "tip": "正确。中国特色社会主义法治道路与西方宪政有本质区别。"}, {"id": "tf_370", "qnum": 370, "chapter": "第十二章 生态文明", "ans": true, "stem": "健全绿色发展的保障体系必须推进绿色低碳科技自立自强，把应对气候变化、新污染物治理等作为国家基础研究和科技创新重点领域。", "tip": "正确。科技支撑绿色低碳转型。"}, {"id": "tf_371", "qnum": 371, "chapter": "第十二章 生态文明", "ans": false, "stem": "党的十八大以来，我国污染防治和生态保护更加有力，水源地保护得到有效加强，污染严重水体和不达标水体显著减少，土壤污染风险得到有效控制，我国成为全球大气环境质量最好的国家。", "tip": "错误。原话是“全球大气环境质量改善速度最快的国家”，不是“质量最好的国家”！"}, {"id": "tf_372", "qnum": 372, "chapter": "第九章 全面依法治国", "ans": false, "stem": "严格执法是维护社会公平正义的最后一道防线。", "tip": "错误。“公正司法”才是维护社会公平正义的最后一道防线！"}, {"id": "tf_373", "qnum": 373, "chapter": "第十一章 民生与社会建设", "ans": true, "stem": "坚持共建共治共享，保障全体人民参与社会建设、社会治理的权利，维护全体人民享有社会治理成果的权益，是完善社会治理必须始终遵循的重要理念。", "tip": "正确。共建共治共享的社会治理理念。"}, {"id": "tf_374", "qnum": 374, "chapter": "第十二章 生态文明", "ans": false, "stem": "到2035年，我国将建成富强民主文明和谐美丽的社会主义现代化强国。", "tip": "错误。2035年是“基本实现社会主义现代化”；到“本世纪中叶”才是建成富强民主文明和谐美丽的社会主义现代化强国！"}, {"id": "tf_375", "qnum": 375, "chapter": "第十二章 生态文明", "ans": true, "stem": "实践证明，经济发展不能以破坏生态为代价，不能把生态环境保护和经济发展割裂开来，更不能对立起来。", "tip": "正确。绿水青山就是金山银山，发展与保护辩证统一。"}, {"id": "tf_376", "qnum": 376, "chapter": "第十二章 生态文明", "ans": true, "stem": "气候变化问题是全球生态环境治理领域的突出问题，是全人类共同面临的重大挑战。", "tip": "正确。教材第十二章原话。"}, {"id": "tf_377", "qnum": 377, "chapter": "第十一章 民生与社会建设", "ans": true, "stem": "社区是党和政府联系、服务居民群众的“最后一公里”，社区服务和管理能力越强，社会治理的基础就越实。", "tip": "正确。推动社会治理和服务重心向基层下移。"}, {"id": "tf_378", "qnum": 378, "chapter": "第十章 文化强国", "ans": true, "stem": "社会主义核心价值观是社会主义核心价值体系的高度凝练和集中表达。", "tip": "正确。24字核心价值观是核心价值体系的内核与集中表达。"}, {"id": "tf_379", "qnum": 379, "chapter": "第十一章 民生与社会建设", "ans": true, "stem": "民生是人民幸福之基、社会和谐之本。", "tip": "正确。教材第十一章开篇核心金句。"}, {"id": "tf_380", "qnum": 380, "chapter": "第十章 文化强国", "ans": true, "stem": "国家强大、民族兴盛、社会发展，不仅需要高度发达的物质文明，也需要高度繁荣的精神文明。", "tip": "正确。中国式现代化是物质文明和精神文明相协调的现代化。"}, {"id": "tf_381", "qnum": 381, "chapter": "第九章 全面依法治国", "ans": true, "stem": "我国法治建设的成就，归结起来是开辟了中国特色社会主义法治道路。", "tip": "正确。教材第九章原话。"}, {"id": "tf_382", "qnum": 382, "chapter": "第九章 全面依法治国", "ans": true, "stem": "只要公权力存在，就必须有制约和监督。不关进笼子，公权力就会被滥用。", "tip": "正确。法治监督体系以规范和约束公权力运行为重点。"}, {"id": "tf_383", "qnum": 383, "chapter": "第十二章 生态文明", "ans": false, "stem": "我们要优化国土空间开发保护格局，但是可以在自然保护地开发房地产。", "tip": "错误。严守生态保护红线，绝不允许在自然保护地违规开发房地产。"}, {"id": "tf_384", "qnum": 384, "chapter": "第十二章 生态文明", "ans": true, "stem": "新时代生态文明建设的成就举世瞩目，成为新时代党和国家事业取得历史性成就、发生历史性变革的显著标志。", "tip": "正确。教材第十二章原话。"}, {"id": "tf_385", "qnum": 385, "chapter": "第十一章 民生与社会建设", "ans": true, "stem": "保障和改善民生，既要积极回应人民的期待，又要从实际出发，确保民生建设的可持续性。", "tip": "正确。坚持尽力而为、量力而行。"}, {"id": "tf_386", "qnum": 386, "chapter": "第九章 全面依法治国", "ans": true, "stem": "坚持依法治国首先要坚持依宪治国，坚持依法执政首先要坚持依宪执政。", "tip": "正确。宪法是国家根本法，居于核心地位。"}, {"id": "tf_387", "qnum": 387, "chapter": "第十二章 生态文明", "ans": false, "stem": "生态环境保护和经济发展是矛盾对立的关系，是鱼和熊掌不可兼得的。", "tip": "错误。生态环境保护和经济发展不是矛盾对立的，而是辩证统一、相辅相成的。"}, {"id": "tf_388", "qnum": 388, "chapter": "第十一章 民生与社会建设", "ans": true, "stem": "推进社会治理现代化要努力建设人人有责、人人尽责、人人享有的社会治理共同体。", "tip": "正确。三个“人人”的社会治理共同体。"}, {"id": "tf_389", "qnum": 389, "chapter": "第十二章 生态文明", "ans": false, "stem": "实现可持续发展只需扩大传统化石能源开发，不必发展非化石能源或推动绿色低碳转型。", "tip": "错误。应统筹能源安全和绿色低碳转型，推动传统能源清洁高效利用，大力发展非化石能源。"}, {"id": "tf_390", "qnum": 390, "chapter": "第九章 全面依法治国", "ans": true, "stem": "依法治国是党领导人民治理国家的基本方式。", "tip": "正确。党的领导是根本保证，人民当家作主是本质特征，依法治国是基本方式。"}, {"id": "tf_391", "qnum": 391, "chapter": "第十一章 民生与社会建设", "ans": true, "stem": "消除贫困、改善民生、逐步实现共同富裕，是社会主义的本质要求。", "tip": "正确。是中国共产党的重要使命与社会主义本质要求。"}, {"id": "tf_392", "qnum": 392, "chapter": "第十四章 强军兴军", "ans": true, "stem": "维护国家海洋权益是新时代我国国防的重要任务之一。", "tip": "正确。建设海洋强国，坚决维护国家海洋权益。"}, {"id": "tf_393", "qnum": 393, "chapter": "第十三章 国家安全", "ans": true, "stem": "数据对经济发展、社会治理、国家管理、人民生活有重要影响，因此要加强关键信息基础设施安全保护，强化国家关键数据资源保护能力，增强数据安全预警和溯源能力。", "tip": "正确。维护网络和数据安全是总体国家安全观的重要内容。"}, {"id": "tf_394", "qnum": 394, "chapter": "第十七章 全面从严治党", "ans": true, "stem": "坚持以党的旗帜为旗帜、以党的方向为方向、以党的意志为意志，实现全党思想上统一、政治上团结、行动上一致，切实把党中央重大决策部署落实到改革发展稳定、内政外交国防、治党治国治军等各个方面。", "tip": "正确。坚决维护党中央权威和集中统一领导的具体要求。"}, {"id": "tf_395", "qnum": 395, "chapter": "第十三章 国家安全", "ans": true, "stem": "要坚持发展和安全并重，把国家安全同经济社会发展一起谋划、一起部署，以发展促安全、以安全保发展。", "tip": "正确。统筹发展和安全的辩证统一要求。"}, {"id": "tf_396", "qnum": 396, "chapter": "第十七章 全面从严治党", "ans": true, "stem": "在新时代的历史背景下，完成光荣艰巨的历史使命，战胜前进道路上的风险挑战，必须坚持和加强党对一切工作的领导。", "tip": "正确。党的全面领导是根本保证。"}, {"id": "tf_397", "qnum": 397, "chapter": "第十七章 全面从严治党", "ans": false, "stem": "作风建设是党的基础性建设。", "tip": "错误。“思想建设”才是党的基础性建设！（政治建设是根本性建设/统领，思想建设是基础性建设）。"}, {"id": "tf_398", "qnum": 398, "chapter": "第十六章 大国外交", "ans": false, "stem": "新型国际关系要求国家间既要开展对话合作，又要进行对抗竞争。", "tip": "错误。新型国际关系秉持相互尊重、公平正义、合作共赢，走的是“对话而不对抗、结伴而不结盟”新路！"}, {"id": "tf_399", "qnum": 399, "chapter": "第十四章 强军兴军", "ans": true, "stem": "军事战略科学准确，就是最大的胜算。要增强军事战略指导的进取性和主动性，把备战与止战、威慑与实战、战争行动与和平时期军事力量运用作为一个整体加以运筹。", "tip": "正确。新时代军事战略方针核心论述。"}, {"id": "tf_400", "qnum": 400, "chapter": "第十六章 大国外交", "ans": true, "stem": "共建“一带一路”是对中国与世界实现开放共赢路径的顶层设计，是推动构建人类命运共同体的实践平台。", "tip": "正确。共建“一带一路”是构建人类命运共同体的重要实践平台。"}, {"id": "tf_401", "qnum": 401, "chapter": "第十三章 国家安全", "ans": true, "stem": "着力防范化解重大风险，要坚持立足于防，又要有效处置风险。", "tip": "正确。下好先手棋，打好主动仗，防与处相结合。"}, {"id": "tf_402", "qnum": 402, "chapter": "第十四章 强军兴军", "ans": true, "stem": "习近平强军思想强调作风优良是我军鲜明特色和政治优势。", "tip": "正确。听党指挥是灵魂，能打胜仗是核心，作风优良是保证（鲜明特色和政治优势）。"}, {"id": "tf_403", "qnum": 403, "chapter": "第十六章 大国外交", "ans": true, "stem": "发展是人类社会的永恒主题，各国人民热切期盼通过发展实现对美好生活的向往。", "tip": "正确。全球发展倡议重要出发点。"}, {"id": "tf_404", "qnum": 404, "chapter": "第十五章 一国两制与祖国统一", "ans": true, "stem": "“一国两制”是一项前无古人的开创性事业，是中国为国际社会解决类似问题提供的一个新思路新方案，是中华民族为世界和平与发展作出的新贡献。", "tip": "正确。教材第十五章原话。"}, {"id": "tf_405", "qnum": 405, "chapter": "第十六章 大国外交", "ans": false, "stem": "中国推动构建新型国际关系就是要主导世界事务。", "tip": "错误。中国永远不称霸、不扩张、不谋求势力范围，主张世界上的事情由各国政府和人民平等协商，绝不“主导世界事务”。"}, {"id": "tf_406", "qnum": 406, "chapter": "第十五章 一国两制与祖国统一", "ans": false, "stem": "台湾问题可以无限期拖延下去。", "tip": "错误。台湾问题因民族弱乱而产生，必将随着民族复兴而解决，决不能一代一代传下去/无限期拖延。"}, {"id": "tf_407", "qnum": 407, "chapter": "第十五章 一国两制与祖国统一", "ans": false, "stem": "“一国两制”中，“两制”是实行“一国”的前提和基础，“一国”从属和派生于“两制”，并统一于“两制”之内。", "tip": "错误。彻底说反了！“一国”是实行“两制”的前提和基础，“两制”从属和派生于“一国”，并统一于“一国”之内！"}, {"id": "tf_408", "qnum": 408, "chapter": "第十四章 强军兴军", "ans": false, "stem": "军队全面从严治党的重点是提高官兵福利待遇。", "tip": "错误。军队全面从严治党重点是坚持政治建军、正风肃纪反腐、加强党对军队绝对领导，不是福利待遇。"}, {"id": "tf_409", "qnum": 409, "chapter": "第十七章 全面从严治党", "ans": true, "stem": "从严治党是我们党的一贯方针，在从严治党前加上“全面”二字，体现了对新时代党的建设实践经验的总结和深化。", "tip": "正确。教材第十七章原话。"}, {"id": "tf_410", "qnum": 410, "chapter": "第十七章 全面从严治党", "ans": false, "stem": "思想建党和制度治党可以相互替代。", "tip": "错误。必须坚持思想建党和制度治党同向发力、相辅相成，不可相互替代。"}, {"id": "tf_411", "qnum": 411, "chapter": "第十五章 一国两制与祖国统一", "ans": false, "stem": "“一国两制”可以不考虑各方历史和现实条件，无条件套用于所有国际争端。", "tip": "错误。“一国两制”提供新思路新方案，但不等于可以脱离具体历史和现实条件机械套用于一切争端。"}, {"id": "tf_412", "qnum": 412, "chapter": "第十五章 一国两制与祖国统一", "ans": false, "stem": "澳门回归后，其社会制度发生了根本性改变。", "tip": "错误。“一国两制”下，香港、澳门保持原有的资本主义制度和生活方式长期不变。"}, {"id": "tf_413", "qnum": 413, "chapter": "第十七章 全面从严治党", "ans": true, "stem": "习近平新时代中国特色社会主义思想为全面从严治党、把党建设成为中国特色社会主义事业坚强领导核心提供了强大思想武器。", "tip": "正确。教材原话。"}, {"id": "tf_414", "qnum": 414, "chapter": "第十五章 一国两制与祖国统一", "ans": true, "stem": "我们坚持以最大诚意、尽最大努力争取和平统一的前景，但决不承诺放弃使用武力。", "tip": "正确。保留采取一切必要措施的选项，针对的是外部势力干涉和极少数“台独”分裂分子及其分裂活动。"}, {"id": "tf_415", "qnum": 415, "chapter": "第十三章 国家安全", "ans": false, "stem": "政治安全是国家安全的基础。", "tip": "错误。政治安全是国家安全的【根本】，【经济安全】才是国家安全的基础！"}, {"id": "tf_416", "qnum": 416, "chapter": "第十五章 一国两制与祖国统一", "ans": true, "stem": "任何危害国家主权安全、挑战中央权力和特别行政区基本法权威、利用香港、澳门对内地进行渗透破坏的活动，都是对底线的触碰，都是绝不能允许的。", "tip": "正确。三条底线不可触碰。"}, {"id": "tf_417", "qnum": 417, "chapter": "第十六章 大国外交", "ans": true, "stem": "中国独立自主的和平外交政策，就是坚持各国的事务应由本国政府和人民决定，世界上的事情应由各国政府和人民平等协商，反对一切形式的霸权主义和强权政治。", "tip": "正确。教材第十六章原话。"}, {"id": "tf_418", "qnum": 418, "chapter": "第十七章 全面从严治党", "ans": false, "stem": "全面从严治党只需要加强对领导干部的管理和监督。", "tip": "错误。“全面”意味着管全党、治全党，面向全体党员和各级党组织，不只是领导干部。"}, {"id": "tf_419", "qnum": 419, "chapter": "第十七章 全面从严治党", "ans": false, "stem": "加强党的组织建设，只要抓好基层党组织建设就可以了。", "tip": "错误。党的组织建设要坚持党的组织体系建设、高素质专业化干部队伍建设、人才队伍建设统筹推进，绝不只是基层。"}, {"id": "tf_420", "qnum": 420, "chapter": "第十四章 强军兴军", "ans": true, "stem": "2015年中央军委改革工作会议提出，对领导管理体制和联合作战指挥体制进行一体设计。", "tip": "正确。构建军委管总、战区主战、军种主建新格局。"}, {"id": "tf_421", "qnum": 421, "chapter": "第十七章 全面从严治党", "ans": false, "stem": "新时代党的建设总要求强调，把党的作风建设摆在首位。", "tip": "错误。应把党的【政治建设】摆在首位，以党的政治建设为统领！"}, {"id": "tf_422", "qnum": 422, "chapter": "第十五章 一国两制与祖国统一", "ans": true, "stem": "“一国两制”是中国的一项基本国策，必须长期坚持。", "tip": "正确。好制度没有任何理由改变，必须长期坚持。"}, {"id": "tf_423", "qnum": 423, "chapter": "第十五章 一国两制与祖国统一", "ans": false, "stem": "香港特别行政区享有完全的外交权。", "tip": "错误。中央人民政府负责管理与香港特别行政区有关的外交事务，授权特区依法自行处理有关对外事务，不是完全外交权。"}, {"id": "tf_424", "qnum": 424, "chapter": "第十七章 全面从严治党", "ans": false, "stem": "只要制定了完善的党内法规制度，全面从严治党就能取得成功。", "tip": "错误。制度的生命力在于执行，且必须坚持思想建党与制度治党相结合，“只要……就能”过于绝对。"}, {"id": "tf_425", "qnum": 425, "chapter": "第十六章 大国外交", "ans": true, "stem": "中国特色大国外交以实现中华民族伟大复兴为使命，以维护世界和平、促进共同发展为宗旨。", "tip": "正确。使命=民族复兴；宗旨=维护世界和平、促进共同发展。"}, {"id": "tf_426", "qnum": 426, "chapter": "第十六章 大国外交", "ans": false, "stem": "全球发展倡议和全球安全倡议与构建人类命运共同体理念无关。", "tip": "错误。三大全球倡议（发展、安全、文明）正是推动构建人类命运共同体的重要依托与支撑。"}, {"id": "tf_427", "qnum": 427, "chapter": "第十五章 一国两制与祖国统一", "ans": true, "stem": "“九二共识”表明大陆与台湾同属一个中国，两岸关系不是国与国关系。", "tip": "正确。清晰界定了两岸关系的根本性质。"}, {"id": "tf_428", "qnum": 428, "chapter": "第十三章 国家安全", "ans": false, "stem": "人民安全是人民群众安全感的晴雨表，是社会安定的风向标。", "tip": "错误。教材第269页指出，【社会安全】与人民群众切身利益关系最密切，是人民群众安全感的晴雨表、社会安定的风向标！"}, {"id": "tf_429", "qnum": 429, "chapter": "第十七章 全面从严治党", "ans": false, "stem": "全面从严治党必然削弱党的生机活力和创造力，因此应放松管党治党。", "tip": "错误。全面从严治党通过解决自身问题、完善制度、激励担当作为，有利于增强党的生机活力。"}, {"id": "tf_430", "qnum": 430, "chapter": "第十四章 强军兴军", "ans": true, "stem": "习近平强军思想是习近平新时代中国特色社会主义思想的重要组成部分，实现了党的军事指导理论的又一次与时俱进。", "tip": "正确。实现了马克思主义军事理论中国化时代化的新飞跃。"}, {"id": "tf_431", "qnum": 431, "chapter": "第十三章 国家安全", "ans": true, "stem": "发展和安全是一体之两翼、驱动之双轮。发展是安全的基础和目的，安全是发展的条件和保障，发展和安全要同步推进。", "tip": "正确。教材第十三章统筹发展和安全核心原话。"}, {"id": "tf_432", "qnum": 432, "chapter": "第十五章 一国两制与祖国统一", "ans": true, "stem": "实现祖国完全统一是中华民族伟大复兴的必然要求。", "tip": "正确。是全体中华儿女的共同愿望。"}, {"id": "tf_433", "qnum": 433, "chapter": "第十三章 国家安全", "ans": false, "stem": "“以新安全格局保障新发展格局”与“以新发展格局保障新安全格局”表达的是完全相同的逻辑关系，可以互相替换。", "tip": "错误。教材强调“以新安全格局保障新发展格局”，把国家发展建立在更加安全、更为可靠的基础之上，不能随意互换。"}, {"id": "tf_434", "qnum": 434, "chapter": "第十四章 强军兴军", "ans": true, "stem": "习近平强军思想强调科技是核心战斗力。", "tip": "正确。坚持科技强军，科技是核心战斗力。"}, {"id": "tf_435", "qnum": 435, "chapter": "第十四章 强军兴军", "ans": true, "stem": "坚持党对人民军队的绝对领导，是马克思主义建党建军的一条基本原则。", "tip": "正确。党对人民军队的绝对领导是人民军队建军之本、强军之魂。"}, {"id": "tf_436", "qnum": 436, "chapter": "第十五章 一国两制与祖国统一", "ans": false, "stem": "坚持一个中国原则和“九二共识”，这是统一的根本动力。", "tip": "错误。坚持一个中国原则和“九二共识”是统一的【政治基础】；团结台湾同胞、争取台湾民心才是统一的【根本动力】！"}, {"id": "tf_437", "qnum": 437, "chapter": "第十四章 强军兴军", "ans": true, "stem": "如期实现建军一百年奋斗目标，加快把人民军队建成世界一流军队，是全面建设社会主义现代化国家的战略要求。", "tip": "正确。党的二十大报告原话。"}, {"id": "tf_438", "qnum": 438, "chapter": "第十七章 全面从严治党", "ans": true, "stem": "党是最高政治领导力量，这是马克思主义政党学说的基本原则，是对历史经验的深刻总结，是推进伟大事业的根本保证。", "tip": "正确。教材核心原话。"}, {"id": "tf_439", "qnum": 439, "chapter": "第十三章 国家安全", "ans": true, "stem": "坚持党对国家安全工作的绝对领导，是做好国家安全工作的根本原则。", "tip": "正确。根本原则=坚持党对国家安全工作的绝对领导。"}, {"id": "tf_440", "qnum": 440, "chapter": "第十四章 强军兴军", "ans": false, "stem": "构建中国特色现代军事力量体系应以传统陆军为核心。", "tip": "错误。现代军事力量体系强调诸军兵种联合、打造联合作战与新域新质作战力量，并非以传统陆军为核心。"}, {"id": "tf_441", "qnum": 441, "chapter": "第十六章 大国外交", "ans": false, "stem": "中国不参与全球治理体系改革和建设。", "tip": "错误。中国积极参与全球治理体系改革和建设，践行共商共建共享的全球治理观。"}, {"id": "tf_444", "qnum": 444, "chapter": "第十六章 大国外交", "ans": true, "stem": "构建人类命运共同体思想，在政治方面要走对话而不对抗、结伴而不结盟的国与国交往新路。", "tip": "正确。政治上坚持对话协商，建设持久和平的世界。"}, {"id": "tf_445", "qnum": 445, "chapter": "第十六章 大国外交", "ans": false, "stem": "推动建设新型国际关系，要坚持把发达国家作为对外政策的基础。", "tip": "错误。我国把【发展中国家】作为对外政策的基础！（大国是关键、周边是首要、发展中国家是基础、多边是舞台）。"}, {"id": "tf_446", "qnum": 446, "chapter": "第十七章 全面从严治党", "ans": true, "stem": "民主集中制是党的根本组织原则，是党内政治生活正常开展的重要制度保障。", "tip": "正确。教材第十七章原话。"}, {"id": "tf_447", "qnum": 447, "chapter": "第十四章 强军兴军", "ans": true, "stem": "军事训练是提高实战能力的重要途径和抓手，是最直接的军事斗争准备，要把军事训练摆在战略位置。", "tip": "正确。全面加强练兵备战，把军事训练摆在战略位置。"}, {"id": "tf_448", "qnum": 448, "chapter": "第十七章 全面从严治党", "ans": false, "stem": "让人民来监督政府是跳出历史周期率的第二个答案。", "tip": "错误。颠倒了！让人民监督政府是【第一个答案】（毛泽东窑洞对）；【自我革命】才是跳出历史周期率的【第二个答案】！"}, {"id": "tf_449", "qnum": 449, "chapter": "第十三章 国家安全", "ans": false, "stem": "要把经济安全、人民安全、国家利益至上三者统一起来，确保实现党的长期执政、人民安居乐业、国家长治久安。", "tip": "错误。三者应为【政治安全】、人民安全、国家利益至上（经济安全是国家安全的基础）。"}, {"id": "tf_450", "qnum": 450, "chapter": "第十七章 全面从严治党", "ans": true, "stem": "在坚持党的领导这个重大原则问题上，要始终把握正确政治方向，坚定政治立场和政治原则，绝不能犯错误。", "tip": "正确。绝不能出现任何含糊和动摇。"}, {"id": "tf_451", "qnum": 451, "chapter": "第十三章 国家安全", "ans": true, "stem": "国家安全是人民幸福安康的基本要求，是安邦定国的重要基石。", "tip": "正确。教材第十三章核心金句。"}, {"id": "tf_452", "qnum": 452, "chapter": "第十六章 大国外交", "ans": false, "stem": "中国在国际事务中只维护自身利益。", "tip": "错误。中国在坚定维护自身利益的同时，兼顾他国合理关切，在谋求本国发展中促进各国共同发展（正确义利观）。"}, {"id": "tf_453", "qnum": 453, "chapter": "第十六章 大国外交", "ans": false, "stem": "构建人类命运共同体理念已经在全球得到完全实现。", "tip": "错误。构建人类命运共同体是一个长期的历史过程，正在持续推进中，远未“完全实现”。"}, {"id": "tf_454", "qnum": 454, "chapter": "第十三章 国家安全", "ans": true, "stem": "没有网络安全就没有国家安全，就没有经济社会稳定运行，广大人民群众利益也难以得到保障。", "tip": "正确。习近平总书记关于网络安全的重要论述。"}, {"id": "tf_455", "qnum": 455, "chapter": "第十七章 全面从严治党", "ans": true, "stem": "距离实现中华民族伟大复兴的目标越近，我们越不能懈怠，越要准备经受风高浪急甚至惊涛骇浪的重大考验，为党和国家兴旺发达、长治久安提供有力保证。", "tip": "正确。二十大报告与教材原话。"}];
+const STORAGE_KEY = "xigai_tf_swipe_v1";
+
+let state = loadState();
+let view = "swipe"; // 'swipe' | 'archive'
+let deck = []; // array of question objects not yet archived
+let animating = false;
+let toastTimer = null;
+
+function defaultState() {
+  return {
+    theme: "light",
+    popOnRight: true, // Show confirmation/archive popup screen after swipe (can toggle to fast toast)
+    archived: {},     // id -> { ts, wrongBefore }
+    wrongCount: {},   // id -> number
+    deckOrder: null   // persisted queue ids
+  };
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+  } catch (e) { return defaultState(); }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function shuffle(a) {
+  const arr = a.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
+  const pb = document.getElementById("popModeBtn");
+  pb.classList.toggle("on", !state.popOnRight);
+  pb.textContent = state.popOnRight ? "💬每题弹窗" : "⚡对直接飞";
+}
+function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); }
+function togglePopOnRight() { state.popOnRight = !state.popOnRight; saveState(); applyTheme(); }
+
+function initDeck() {
+  const byId = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+  if (Array.isArray(state.deckOrder)) {
+    const valid = state.deckOrder.filter(id => byId[id] && !state.archived[id]);
+    const inValid = new Set(valid);
+    const missing = QUESTIONS.filter(q => !state.archived[q.id] && !inValid.has(q.id)).map(q => q.id);
+    deck = [...valid, ...missing].map(id => byId[id]);
+  } else {
+    deck = QUESTIONS.filter(q => !state.archived[q.id]);
+  }
+  persistDeckOrder();
+}
+function persistDeckOrder() {
+  state.deckOrder = deck.map(q => q.id);
+  saveState();
+}
+
+function shuffleDeck() {
+  if (!deck.length) return;
+  deck = shuffle(deck);
+  persistDeckOrder();
+  renderSwipe();
+  showToast("🔀 已随机打乱待刷卡片");
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toastEl");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 1200);
+}
+
+function updateHeaderStats() {
+  const doneCnt = Object.keys(state.archived).length;
+  const todoCnt = QUESTIONS.length - doneCnt;
+  document.getElementById("cntTodo").textContent = todoCnt;
+  document.getElementById("cntDone").textContent = doneCnt;
+  document.getElementById("statLabel").textContent = `已归档 ${doneCnt} / ${QUESTIONS.length}`;
+  document.getElementById("progFill").style.width = Math.round((doneCnt / QUESTIONS.length) * 100) + "%";
+}
+
+function switchView(v) {
+  view = v;
+  document.getElementById("tabSwipe").classList.toggle("active", v === "swipe");
+  document.getElementById("tabArchive").classList.toggle("active", v === "archive");
+  document.getElementById("viewSwipe").classList.toggle("hidden", v !== "swipe");
+  document.getElementById("viewArchive").classList.toggle("hidden", v !== "archive");
+  if (v === "swipe") renderSwipe();
+  else renderArchive();
+}
+
+// === RENDER SWIPE DECK ===
+function renderSwipe() {
+  updateHeaderStats();
+  const stage = document.getElementById("cardStage");
+  const pad = document.getElementById("padBtns");
+
+  if (!deck.length) {
+    pad.classList.add("hidden");
+    stage.innerHTML = `
+      <div class="empty-stage">
+        <div style="font-size:46px;margin-bottom:8px">🏆</div>
+        <div style="font-size:19px;font-weight:900;margin-bottom:6px">全部 ${QUESTIONS.length} 道判断题已通关归档！</div>
+        <div style="font-size:13.5px;color:var(--text-muted);margin-bottom:18px">所有判断题均已判断正确并收纳至归档库。</div>
+        <div class="pop-actions">
+          <button class="pop-btn ok" onclick="switchView('archive')">📦 打开归档库复查</button>
+          <button class="pop-btn ghost" onclick="resetAll()">↻ 清空归档，重头再刷一轮</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  pad.classList.remove("hidden");
+  const q = deck[0];
+  const wc = state.wrongCount[q.id] || 0;
+
+  stage.innerHTML = `
+    ${deck.length > 1 ? `<div class="deck-ghost"></div>` : ""}
+    <div class="swipe-card" id="activeCard">
+      <div class="stamp right-yes" id="stampYes">✔ 对</div>
+      <div class="stamp left-no" id="stampNo">✘ 错</div>
+      <div class="card-top">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="tag">${esc(q.chapter)}</span>
+          ${wc > 0 ? `<span class="tag retry">曾判错 ${wc} 次</span>` : ""}
+        </div>
+        <span class="card-cnt">剩余 ${deck.length} 题</span>
+      </div>
+      <div class="card-stem">${esc(q.stem)}</div>
+      <div class="card-foot">
+        <span>← 认为错往左滑</span>
+        <span>认为对往右滑 →</span>
+      </div>
+    </div>
+  `;
+
+  bindCardDrag(document.getElementById("activeCard"));
+}
+
+// === POINTER / TOUCH PHYSICS DRAG ===
+function bindCardDrag(card) {
+  if (!card) return;
+  let startX = 0, startY = 0, dx = 0, dy = 0, dragging = false;
+  const stampYes = document.getElementById("stampYes");
+  const stampNo = document.getElementById("stampNo");
+
+  const onStart = (cx, cy) => {
+    if (animating) return;
+    dragging = true;
+    startX = cx; startY = cy; dx = 0; dy = 0;
+    card.classList.add("dragging");
+  };
+  const onMove = (cx, cy) => {
+    if (!dragging) return;
+    dx = cx - startX;
+    dy = (cy - startY) * 0.25;
+    const rot = Math.max(-20, Math.min(20, dx * 0.065));
+    card.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${rot}deg)`;
+    const ratio = Math.min(1, Math.abs(dx) / 95);
+    if (dx > 12) {
+      stampYes.style.opacity = ratio;
+      stampNo.style.opacity = 0;
+      card.style.borderColor = "var(--ok)";
+    } else if (dx < -12) {
+      stampNo.style.opacity = ratio;
+      stampYes.style.opacity = 0;
+      card.style.borderColor = "var(--accent)";
+    } else {
+      stampYes.style.opacity = 0;
+      stampNo.style.opacity = 0;
+      card.style.borderColor = "var(--border)";
+    }
+  };
+  const onEnd = () => {
+    if (!dragging) return;
+    dragging = false;
+    card.classList.remove("dragging");
+    if (dx > 82) {
+      commitSwipe(true);
+    } else if (dx < -82) {
+      commitSwipe(false);
+    } else {
+      card.classList.add("animating");
+      card.style.transform = "";
+      card.style.borderColor = "var(--border)";
+      stampYes.style.opacity = 0;
+      stampNo.style.opacity = 0;
+      setTimeout(() => card.classList.remove("animating"), 260);
+    }
+  };
+
+  card.addEventListener("touchstart", e => {
+    if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  card.addEventListener("touchmove", e => {
+    if (dragging && e.touches.length === 1) {
+      e.preventDefault();
+      onMove(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: false });
+  card.addEventListener("touchend", onEnd);
+  card.addEventListener("touchcancel", onEnd);
+
+  // Desktop mouse support too
+  card.addEventListener("mousedown", e => {
+    onStart(e.clientX, e.clientY);
+    const mm = ev => onMove(ev.clientX, ev.clientY);
+    const mu = () => {
+      window.removeEventListener("mousemove", mm);
+      window.removeEventListener("mouseup", mu);
+      onEnd();
+    };
+    window.addEventListener("mousemove", mm);
+    window.addEventListener("mouseup", mu);
+  });
+}
+
+function triggerChoice(userSaidTrue) {
+  if (animating || !deck.length) return;
+  const card = document.getElementById("activeCard");
+  if (card) {
+    const stamp = document.getElementById(userSaidTrue ? "stampYes" : "stampNo");
+    if (stamp) stamp.style.opacity = 1;
+  }
+  commitSwipe(userSaidTrue);
+}
+
+function commitSwipe(userSaidTrue) {
+  if (animating || !deck.length) return;
+  animating = true;
+  const card = document.getElementById("activeCard");
+  const q = deck[0];
+  const isCorrect = (userSaidTrue === q.ans);
+
+  if (card) {
+    card.classList.add("animating");
+    const flyX = userSaidTrue ? 480 : -480;
+    const flyRot = userSaidTrue ? 24 : -24;
+    card.style.transform = `translate3d(${flyX}px, 20px, 0) rotate(${flyRot}deg)`;
+    card.style.opacity = "0";
+  }
+
+  setTimeout(() => {
+    animating = false;
+    if (isCorrect) {
+      // Archive directly as done!
+      state.archived[q.id] = { ts: Date.now(), wrongBefore: state.wrongCount[q.id] || 0 };
+      deck.shift();
+      persistDeckOrder();
+      updateHeaderStats();
+
+      if (state.popOnRight) {
+        openResultPopup(q, userSaidTrue, true);
+      } else {
+        showToast("✔ 判断正确 · 已归档");
+        renderSwipe();
+      }
+    } else {
+      // Wrong: increment count, ALWAYS pop up new review screen, then re-queue for retry!
+      state.wrongCount[q.id] = (state.wrongCount[q.id] || 0) + 1;
+      saveState();
+      openResultPopup(q, userSaidTrue, false);
+    }
+  }, 240);
+}
+
+// === NEW POPUP SCREEN AFTER SWIPE ===
+function openResultPopup(q, userSaidTrue, isCorrect) {
+  const ov = document.getElementById("resultOverlay");
+  const userStr = userSaidTrue ? "✔ 对" : "✘ 错";
+  const ansStr = q.ans ? "✔ 对（正确）" : "✘ 错（错误）";
+  const doneCnt = Object.keys(state.archived).length;
+
+  if (isCorrect) {
+    ov.innerHTML = `
+      <div class="popup-card">
+        <div class="pop-badge ok">✔ 判断正确 · 已直接归档</div>
+        <div class="pop-stem">${esc(q.stem)}</div>
+        <div class="pop-ans-row">
+          <span>你的滑动：<b>${userStr}</b></span>
+          <span style="color:var(--ok)">标准答案：<b>${ansStr}</b></span>
+        </div>
+        <div class="pop-tip ok-tip">💡 ${esc(q.tip)}</div>
+        <div class="pop-actions">
+          <button class="pop-btn ok" onclick="closePopupAndNext(true)">继续滑下一题（已归档 ${doneCnt}/${QUESTIONS.length}）→</button>
+          <button class="pop-btn ghost" onclick="closePopupToArchive()">📦 去归档库查看</button>
+        </div>
+      </div>
+    `;
+  } else {
+    ov.innerHTML = `
+      <div class="popup-card">
+        <div class="pop-badge bad">✘ 判断错误 · 看完放回重做</div>
+        <div class="pop-stem">${esc(q.stem)}</div>
+        <div class="pop-ans-row">
+          <span style="color:var(--accent)">你的滑动：<b>${userStr}</b></span>
+          <span style="color:var(--ok)">正确答案：<b>${ansStr}</b></span>
+        </div>
+        <div class="pop-tip">💡 <b>错因解析：</b>${esc(q.tip)}</div>
+        <div class="pop-actions">
+          <button class="pop-btn primary" onclick="retryWrongNow()">🔄 恢复未判，立刻再滑一遍本题</button>
+          <button class="pop-btn ghost" onclick="putWrongBackInDeck()">放回后面队列，先滑下一题 →</button>
+        </div>
+      </div>
+    `;
+  }
+  ov.classList.remove("hidden");
+}
+
+function closePopupAndNext() {
+  document.getElementById("resultOverlay").classList.add("hidden");
+  renderSwipe();
+}
+function closePopupToArchive() {
+  document.getElementById("resultOverlay").classList.add("hidden");
+  switchView("archive");
+}
+function retryWrongNow() {
+  // Keep q at deck[0] cleanly reset as unselected!
+  document.getElementById("resultOverlay").classList.add("hidden");
+  renderSwipe();
+}
+function putWrongBackInDeck() {
+  // Move current wrong card back into deck (4-6 cards later so user re-tests after brief spacing!)
+  if (deck.length > 1) {
+    const q = deck.shift();
+    const pos = Math.min(deck.length, 4 + Math.floor(Math.random() * 3));
+    deck.splice(pos, 0, q);
+    persistDeckOrder();
+  }
+  document.getElementById("resultOverlay").classList.add("hidden");
+  renderSwipe();
+}
+
+// === ARCHIVE LIBRARY SCREEN ===
+function renderArchive() {
+  updateHeaderStats();
+  const host = document.getElementById("viewArchive");
+  const archivedItems = QUESTIONS
+    .filter(q => state.archived[q.id])
+    .sort((a, b) => (state.archived[b.id].ts || 0) - (state.archived[a.id].ts || 0));
+
+  if (!archivedItems.length) {
+    host.innerHTML = `
+      <div class="empty-stage" style="margin-top:24px">
+        <div style="font-size:38px;margin-bottom:8px">📦</div>
+        <div style="font-weight:800;margin-bottom:6px">归档库还是空的</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px">右滑判对、左滑判错，做对的判断题会自动归档到这里。</div>
+        <button class="pop-btn primary" style="width:180px;margin:0 auto" onclick="switchView('swipe')">去滑卡刷题 →</button>
+      </div>
+    `;
+    return;
+  }
+
+  host.innerHTML = `
+    <div class="arch-summary">
+      <div>
+        <div style="font-size:15px;font-weight:900">📦 已做对归档库（${archivedItems.length} / ${QUESTIONS.length}）</div>
+        <div style="font-size:12px;color:var(--text-muted)">按最近归档排序 · 可单题移出重刷</div>
+      </div>
+      <button class="t-btn" onclick="resetAll()">全部重置</button>
+    </div>
+    ${archivedItems.map(q => `
+      <div class="arch-item">
+        <div class="arch-head">
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="ans-pill ${q.ans ? "t" : "f"}">${q.ans ? "✔ 正确" : "✘ 错误"}</span>
+            <span style="font-size:12px;color:var(--text-muted)">${esc(q.chapter)}</span>
+          </div>
+          <button class="t-btn" style="height:28px;font-size:11.5px" onclick="unarchiveItem('${q.id}')">↩ 移出重刷</button>
+        </div>
+        <div class="arch-stem">${esc(q.stem)}</div>
+        <div class="arch-tip">💡 ${esc(q.tip)}</div>
+      </div>
+    `).join("")}
+  `;
+}
+
+function unarchiveItem(id) {
+  delete state.archived[id];
+  const q = QUESTIONS.find(x => x.id === id);
+  if (q && !deck.some(x => x.id === id)) deck.unshift(q);
+  persistDeckOrder();
+  renderArchive();
+  showToast("已移回待刷队列");
+}
+
+function resetAll() {
+  if (!confirm("确定清空所有已归档判断题，重新开始滑卡吗？")) return;
+  state.archived = {};
+  state.wrongCount = {};
+  state.deckOrder = null;
+  saveState();
+  initDeck();
+  switchView("swipe");
+}
+
+// Boot
+applyTheme();
+initDeck();
+renderSwipe();
+</script>
+</body>
+</html>

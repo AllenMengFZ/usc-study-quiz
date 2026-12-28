@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>南华大学 · 思政课在线刷题与原题题库站</title>
+<meta name="description" content="南华大学马克思主义基本原理、习近平新时代中国特色社会主义思想概论在线互动刷题端与全章节可打印原题题库（免安装、零外部依赖）。">
+<style>
+:root {
+  --bg: #f6f4ee;
+  --surface: #ffffff;
+  --surface-soft: #f1eee6;
+  --text: #1c2430;
+  --text-muted: #5c6778;
+  --border: #e5e0d4;
+  --accent: #b8322c;
+  --accent-hover: #992520;
+  --accent-soft: #fdf0ef;
+  --blue: #1d5fd6;
+  --blue-soft: #eef4ff;
+  --green: #16794c;
+  --green-soft: #eaf8f0;
+  --amber: #a85c0b;
+  --amber-soft: #fef5e7;
+  --shadow: 0 4px 20px rgba(28, 36, 48, 0.06);
+  --radius: 16px;
+}
+[data-theme="dark"] {
+  --bg: #0f1624;
+  --surface: #172133;
+  --surface-soft: #1e2a40;
+  --text: #f1f5f9;
+  --text-muted: #9aa7bd;
+  --border: #2a3954;
+  --accent: #f06a64;
+  --accent-hover: #ff857f;
+  --accent-soft: rgba(240, 106, 100, 0.14);
+  --blue: #6aa2ff;
+  --blue-soft: rgba(106, 162, 255, 0.14);
+  --green: #4cd495;
+  --green-soft: rgba(76, 212, 149, 0.14);
+  --amber: #f7b857;
+  --amber-soft: rgba(247, 184, 87, 0.14);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  line-height: 1.6;
+  font-size: 15px;
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.pill-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 18px 60px;
+}
+
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 26px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-size: clamp(22px, 4vw, 30px);
+  line-height: 1.3;
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+.hero p {
+  color: var(--text-muted);
+  max-width: 720px;
+  margin-bottom: 18px;
+}
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.stat-chip {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.stat-chip strong { color: var(--accent); font-weight: 700; }
+
+.course-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tab-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+}
+.tab-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.notice {
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--amber-soft);
+  border: 1px solid color-mix(in srgb, var(--amber) 25%, transparent);
+  color: var(--amber);
+  font-size: 13.5px;
+}
+
+.course-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.course-section.hidden { display: none; }
+.course-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.course-head h2 {
+  font-size: 21px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.course-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.block-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+.block-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.badge-quiz { background: var(--accent-soft); color: var(--accent); }
+.badge-doc { background: var(--blue-soft); color: var(--blue); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.grid:last-child { margin-bottom: 0; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+.card.featured {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface-soft) 65%);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.card-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.card-tag {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.card-tag.hot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.card-tag.green {
+  background: var(--green-soft);
+  border-color: transparent;
+  color: var(--green);
+}
+.card-desc {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.card.doc-card .card-foot { color: var(--blue); }
+.card-meta {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  padding-top: 12px;
+}
+footer a {
+  color: var(--accent);
+  font-weight: 500;
+}
+footer a:hover { text-decoration: underline; }
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .wrap { padding: 18px 12px 48px; }
+  .hero { padding: 20px 16px; }
+  .course-section { padding: 18px 14px; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-badge">USC</span>
+      <span>南华思政刷题与题库站</span>
+    </div>
+    <div class="top-actions">
+      <a class="pill-btn" href="https://uscwiki.com" target="_blank" rel="noopener noreferrer">USC Wiki</a>
+      <a class="pill-btn" href="https://github.com/AllenMengFZ/usc-study-quiz" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button class="pill-btn" id="themeBtn" type="button" aria-label="切换深浅色模式">🌙 夜间</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="hero-tag">南华大学课程复习开源共建 · 免安装即开即刷</span>
+    <h1>马原 &amp; 习概 · 在线刷题软件与原题打印库</h1>
+    <p>
+      按课程清晰划分为<strong>「在线刷题软件」</strong>与<strong>「原题打印版（含答案解析）」</strong>两大板块。全部刷题端均为纯前端零外部依赖单文件，手机/电脑打开即用，做题进度保存在本地浏览器中。
+    </p>
+    <div class="hero-stats">
+      <div class="stat-chip">马原全题库 <strong>2,074 题</strong></div>
+      <div class="stat-chip">习概刷题工具 <strong>7 套</strong></div>
+      <div class="stat-chip">可打印原题 Word <strong>7 份</strong></div>
+      <div class="stat-chip">后续扩展 <strong>电子电工等持续更新</strong></div>
+    </div>
+    <div class="course-tabs" role="tablist" aria-label="课程筛选">
+      <button class="tab-btn active" data-filter="all" type="button">全部课程</button>
+      <button class="tab-btn" data-filter="mayuan" type="button">马克思主义基本原理（马原）</button>
+      <button class="tab-btn" data-filter="xigai" type="button">习概 / 新思想</button>
+    </div>
+  </section>
+
+  <div class="notice">
+    💡 <strong>微信打开小提示：</strong>如果在微信内点击 Word 原题下载无反应，请点右上角 <strong>··· → 在浏览器中打开</strong>（Safari / Chrome / Edge），在线刷题与进度保存体验也更稳定。
+  </div>
+
+  <!-- 课程一：马克思主义基本原理 -->
+  <section class="course-section" id="mayuan" data-course="mayuan">
+    <div class="course-head">
+      <h2>📕 马克思主义基本原理（马原）</h2>
+      <span class="course-sub">全七章 · 共 2,074 题（含解析）</span>
+    </div>
+
+    <h3 class="block-title">
+      <span class="block-badge badge-quiz">刷题软件</span>
+      在线互动刷题端
+    </h3>
+    <div class="grid">
+      <a class="card featured" href="./mayuan/quiz/index.html">
+        <div>
+          <div class="card-top">
+            <div class="card-title">马原期末全能刷题端（手机 / 电脑自适应）</div>
+            <span class="card-tag hot">推荐主用</span>
+          </div>
+          <p class="card-desc">
+            覆盖全七章共 2,074 题：单选 903 + 多选 527 + 判断 472 + 填空 158 + 简答论述 14。支持按章筛选、乱序刷题、自动错题集、题目收藏、深色模式，以及 IndexedDB + 超短记忆码跨设备同步进度。
+          </p>
+        </div>
+        <div class="card-foot">
+          <span>立即开始刷题 →</span>
+          <span class="card-meta">单文件 · 零广告</span>
+        </div>
+      </a>
+    </div>
+
+    <h3 class="block-title">
+      <span class="block-badge badge-doc">原题打印版</span>
+      全章节可打印 Word 题库（文末独立分页附答案与解析）
+    </h3>
+    <div class="grid">
+      <a class="card doc-card" href="./mayuan/printable/%E9%A9%AC%E5%8E%9F_%E9%80%89%E6%8B%A9%E9%A2%98%E6%89%93%E5%8D%B0%E7%89%88%EF%BC%88%E5%8D%95%E9%80%89903%2B%E5%A4%9A%E9%80%89527%C2%B7%E5%85%A8%E4%B8%83%E7%AB%A0%EF%BC%89.docx" download>
+        <div>
+          <div class="card-top">
+            <div class="card-title">马原 · 选择题打印版</div>
+            <span class="card-tag">1,430 题</span>
+          </div>
+          <p class="card-desc">单选 903 题 + 多选 527 题（全七章）。题目区带 ☐ 勾选框可直接打印刷题，文末独立分页附标准答案与解析。</p>
+        </div>
+        <div class="card-foot">
+          <span>下载 Word (.docx) ↓</span>
+          <span class="card-meta">499 KB</span>
+        </div>
+      </a>
+
+      <a class="card doc-card" href="./mayuan/printable/%E9%A9%AC%E5%8E%9F_%E5%88%A4%E6%96%AD%E9%A2%98%E6%89%93%E5%8D%B0%E7%89%88%EF%BC%88%E5%85%A8%E4%B8%83%E7%AB%A0%C2%B7472%E9%A2%98%EF%BC%89.docx" download>
+        <div>
+          <div class="card-top">
+            <div class="card-title">马原 · 判断题打印版</div>
+            <span class="card-tag">472 题</span>
+          </div>
+          <p class="card-desc">全七章判断题，左侧预留 ☐对 / ☐错 勾选框，文末独立分页附标准答案与知识点解析。</p>
+        </div>
+        <div class="card-foot">
+          <span>下载 Word (.docx) ↓</span>
+          <span class="card-meta">119 KB</span>
+        </div>
+      </a>
+
+      <a class="card doc-card" href="./mayuan/printable/%E9%A9%AC%E5%8E%9F_%E5%A1%AB%E7%A9%BA%E9%A2%98%E6%89%93%E5%8D%B0%E7%89%88%EF%BC%88%E5%85%A8%E4%B8%83%E7%AB%A0%C2%B7158%E9%A2%98%EF%BC%89.docx" download>
+        <div>
+          <div class="card-top">
+            <div class="card-title">马原 · 填空题默写打印版</div>
+            <span class="card-tag">158 题</span>
+          </div>
+          <p class="card-desc">全七章填空默写横线版，另附第一章“1-2-3-5-4-7”核心框架记忆简答题，文末附完整参考答案。</p>
+        </div>
+        <div class="card-foot">
+          <span>下载 Word (.docx) ↓</span>
+          <span class="card-meta">68 KB</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 课程二：习近平新时代中国特色社会主义思想概论 -->
+  <section class="course-section" id="xigai" data-course="xigai">
+    <div class="course-head">
+      <h2>📘 习近平新时代中国特色社会主义思想概论（习概 / 新思想）</h2>
+      <span class="course-sub">专项刷题 · 滑动判断 · 填空默写 · 考前速记</span>
+    </div>
+
+    <h3 class="block-title">
+      <span class="block-badge badge-quiz">刷题软件</span>
+      在线互动刷题与考前速记端
+    </h3>
+    <div class="grid">
+      <a class="card" href="./xigai/quiz/mobile.html">
+        <div>
+          <div class="card-top">
+            <div class="card-title">习概期末刷题 · 手机极速版</div>
+            <span class="card-tag hot">手机推荐</span>
+          </div>
+          <p class="card-desc">聚焦 92 道高频易错单选 + 99 道核心填空题，专为手机竖屏单手操作优化。</p>
+        </div>
+        <div class="card-foot">
+          <span>开始刷题 →</span>
+          <span class="card-meta">191 题</span>
+        </div>
+      </a>
+
+      <a class="card" href="./xigai/quiz/desktop.html">
+        <div>
+          <div class="card-top">
+            <div class="card-title">习概期末刷题端 · 电脑模拟抽测版</div>
+            <span class="card-tag green">电脑推荐</span>
+          </div>
+          <p class="card-desc">92 道错题攻坚 + 99 道填空特训，支持随机抽题组卷模拟测验与统一批改标红。</p>
+        </div>
+        <div class="card-foot">
+          <span>进入模拟抽测 →</span>
+          <span class="card-meta">含组卷模式</span>
+        </div>
+      </a>
+
+      <a class="card" href="./xigai/quiz/judge.html">
+        <div>
+          <div class="card-top">
+            <div class="card-title">习概判断题 · 左右滑动刷题端</div>
+            <span class="card-tag">115 题</span>
+          </div>
+          <p class="card-desc">卡片式交互，左滑选错、右滑选对，地铁/排队碎片时间极速过一遍判断题。</p>
+        </div>
+        <div class="card-foot">
+          <span>滑动刷题 →</span>
+          <span class="card-meta">移动端极速</span>
+        </div>
+      </a>
+
+      <a class="card" href="./xigai/quiz/fill.html">
+        <div>
+          <div class="card-top">
+            <div class="card-title">习概填空题 · 默写与卡片速背版</div>
+            <span class="card-tag">99 题</span>
+          </div>
+          <p class="card-desc">支持逐空手打默写与翻卡速背双模式，巩固核心高频表述与专有名词。</p>
+        </div>
+        <div class="card-foot">
+          <span>开始默写 →</span>
+          <span class="card-meta">双模式</span>
+        </div>
+      </a>
+
+      <a class="card" href="./xigai/quiz/timeline.html">
+        <div>
+          <div class="card-top">
+            <div class="card-title">重要会议与时间线 · 滑动速记版</div>
+            <span class="card-tag">24 节点</span>
+          </div>
+          <p class="card-desc">梳理 24 个核心重大会议与历史时间节点，按时间轴快速串记关键论断。</p>
+        </div>
+        <div class="card-foot">
+          <span>查看时间线 →</span>
+          <span class="card-meta">专题速记</span>
+        </div>
+      </a>
+
+      <a class="card" href="./xigai/quiz/cram-mobile.html">
+        <div>
+          <div class="card-top">
+            <div class="card-title">新思想 / 习概 · 考前速记手机版</div>
+            <span class="card-tag">204 条考点</span>
+          </div>
+          <p class="card-desc">204 条高频核心考点、通杀铁律与易混对比，支持挖空自测，适合考前突击。</p>
+        </div>
+        <div class="card-foot">
+          <span>手机速记 →</span>
+          <span class="card-meta">挖空自测</span>
+        </div>
+      </a>
+
+      <a class="card" href="./xigai/quiz/cram-desktop.html">
+        <div>
+          <div class="card-top">
+            <div class="card-title">新思想 / 习概 · 考前一夜通关全能包</div>
+            <span class="card-tag green">电脑宽屏</span>
+          </div>
+          <p class="card-desc">2.5 小时四步通关路线 + 5 大跨章通杀铁律 + 10 组高危易混帽子横向 PK。</p>
+        </div>
+        <div class="card-foot">
+          <span>打开全能包 →</span>
+          <span class="card-meta">考前急救</span>
+        </div>
+      </a>
+    </div>
+
+    <h3 class="block-title">
+      <span class="block-badge badge-doc">原题打印版</span>
+      错题与填空默写 Word 题库（文末独立分页附答案）
+    </h3>
+    <div class="grid">
+      <a class="card doc-card" href="./xigai/printable/%E4%B9%A0%E6%A6%82_%E9%94%99%E9%A2%98%E6%89%93%E5%8D%B0%E7%89%88_%E7%AC%AC%E4%B8%80%E4%BB%BD.docx" download>
+        <div>
+          <div class="card-top">
+            <div class="card-title">习概 · 高频错题打印版（第一份）</div>
+            <span class="card-tag">43 题</span>
+          </div>
+          <p class="card-desc">43 道高频易错单选题，已去题号带 ☐ 勾选框，文末附参考答案。</p>
+        </div>
+        <div class="card-foot">
+          <span>下载 Word (.docx) ↓</span>
+          <span class="card-meta">52 KB</span>
+        </div>
+      </a>
+
+      <a class="card doc-card" href="./xigai/printable/%E4%B9%A0%E6%A6%82_%E9%94%99%E9%A2%98%E6%89%93%E5%8D%B0%E7%89%88_%E7%AC%AC%E4%BA%8C%E4%BB%BD.docx" download>
+        <div>
+          <div class="card-top">
+            <div class="card-title">习概 · 高频错题打印版（第二份）</div>
+            <span class="card-tag">49 题</span>
+          </div>
+          <p class="card-desc">49 道高频易错单选题，与第一份互补，合计 92 题，文末附参考答案。</p>
+        </div>
+        <div class="card-foot">
+          <span>下载 Word (.docx) ↓</span>
+          <span class="card-meta">52 KB</span>
+        </div>
+      </a>
+
+      <a class="card doc-card" href="./xigai/printable/%E4%B9%A0%E6%A6%82_%E5%A1%AB%E7%A9%BA%E9%A2%98%E6%89%93%E5%8D%B0%E7%89%88_%E7%AC%AC%E4%B8%80%E4%BB%BD.docx" download>
+        <div>
+          <div class="card-top">
+            <div class="card-title">习概 · 填空默写打印版（第一份）</div>
+            <span class="card-tag">54 题</span>
+          </div>
+          <p class="card-desc">54 道核心填空题横线默写版，方便打印手写巩固，文末独立分页附答案。</p>
+        </div>
+        <div class="card-foot">
+          <span>下载 Word (.docx) ↓</span>
+          <span class="card-meta">44 KB</span>
+        </div>
+      </a>
+
+      <a class="card doc-card" href="./xigai/printable/%E4%B9%A0%E6%A6%82_%E5%A1%AB%E7%A9%BA%E9%A2%98%E6%89%93%E5%8D%B0%E7%89%88_%E7%AC%AC%E4%BA%8C%E4%BB%BD.docx" download>
+        <div>
+          <div class="card-top">
+            <div class="card-title">习概 · 填空默写打印版（第二份）</div>
+            <span class="card-tag">45 题</span>
+          </div>
+          <p class="card-desc">45 道核心填空题横线默写版，与第一份合计 99 题，文末独立分页附答案。</p>
+        </div>
+        <div class="card-foot">
+          <span>下载 Word (.docx) ↓</span>
+          <span class="card-meta">42 KB</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-links">
+      <a href="https://uscwiki.com" target="_blank" rel="noopener noreferrer">返回 USC Wiki 主站</a>
+      <a href="https://github.com/AllenMengFZ/usc-study-quiz" target="_blank" rel="noopener noreferrer">GitHub 源码与反馈</a>
+      <a href="https://github.com/hzxyayaya/USC-wiki" target="_blank" rel="noopener noreferrer">USC Wiki 开源仓库</a>
+    </div>
+    <p>本站点内容由南华大学学生自发整理，仅供校内复习参考，不作任何商业用途。</p>
+    <p>前端代码采用 MIT 协议 · 整理资料遵循 CC BY-NC-SA 4.0 协议共享。</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  const root = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  const saved = localStorage.getItem('usc_quiz_hub_theme');
+  const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  let theme = saved || (preferDark ? 'dark' : 'light');
+
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    btn.textContent = t === 'dark' ? '☀️ 日间' : '🌙 夜间';
+    localStorage.setItem('usc_quiz_hub_theme', t);
+  }
+  applyTheme(theme);
+
+  btn.addEventListener('click', function () {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+  });
+
+  const tabs = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('.course-section');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      const filter = tab.getAttribute('data-filter');
+      tabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+      sections.forEach(function (sec) {
+        const show = filter === 'all' || sec.getAttribute('data-course') === filter;
+        sec.classList.toggle('hidden', !show);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

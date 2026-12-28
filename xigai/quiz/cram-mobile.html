@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>新思想/习概 · 考前速记手机版</title>
+<style>
+:root {
+  --bg: #f5f4ef;
+  --surface: #ffffff;
+  --surface-alt: #f0eee8;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #e4e2da;
+  --accent: #c83e37;
+  --accent-soft: #fef2f2;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --shadow: 0 3px 14px rgba(15, 23, 42, 0.06);
+  --radius: 14px;
+  --w1: #c83e37; --w1-bg: #fef2f2;
+  --w2: #d97706; --w2-bg: #fffbeb;
+  --w3: #2563eb; --w3-bg: #eff6ff;
+  --w4: #059669; --w4-bg: #ecfdf5;
+  --w5: #7c3aed; --w5-bg: #f5f3ff;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #162033;
+  --surface-alt: #1f2d45;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #2c3b55;
+  --accent: #f87171;
+  --accent-soft: rgba(248, 113, 113, 0.16);
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.16);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.16);
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  --w1: #f87171; --w1-bg: rgba(248, 113, 113, 0.16);
+  --w2: #fbbf24; --w2-bg: rgba(251, 191, 36, 0.16);
+  --w3: #60a5fa; --w3-bg: rgba(96, 165, 250, 0.16);
+  --w4: #34d399; --w4-bg: rgba(52, 211, 153, 0.16);
+  --w5: #a78bfa; --w5-bg: rgba(167, 139, 250, 0.16);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  line-height: 1.6;
+  font-size: 15px;
+  touch-action: manipulation;
+}
+button, input, select { font-family: inherit; color: inherit; font-size: inherit; }
+button { border: none; background: none; cursor: pointer; }
+
+/* Mobile Top Header */
+.m-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 40;
+  padding-top: var(--safe-t);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.m-header-bar {
+  height: 52px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.m-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.m-logo {
+  width: 30px; height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #c83e37, #e11d48);
+  color: #fff;
+  font-weight: 900;
+  font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.m-title { font-size: 15px; font-weight: 800; white-space: nowrap; }
+.m-progress-bar {
+  height: 3px;
+  background: var(--surface-alt);
+  width: 100%;
+}
+.m-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--ok));
+  width: 0%;
+  transition: width 0.25s ease;
+}
+.m-head-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.m-stat {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.m-icon-btn {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+}
+.m-icon-btn:active { transform: scale(0.94); }
+
+/* Main Scroll Body */
+.m-main {
+  padding: calc(56px + var(--safe-t)) 12px calc(82px + var(--safe-b));
+  max-width: 680px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+.m-panel { display: none; }
+.m-panel.active { display: block; animation: fadeUp 0.18s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Bottom Native Tab Bar */
+.m-tabbar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding-bottom: var(--safe-b);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+}
+.m-tab {
+  height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  position: relative;
+}
+.m-tab-ico { font-size: 20px; line-height: 1.1; }
+.m-tab.active { color: var(--accent); }
+.m-tab.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 26px; height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--accent);
+}
+.m-tab:active { opacity: 0.7; }
+
+/* Pill Bar / Segmented Controls */
+.seg-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 10px;
+  scrollbar-width: none;
+}
+.seg-bar::-webkit-scrollbar { display: none; }
+.pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Cloze Masking */
+.cloze {
+  color: var(--accent);
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 6px;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.masked .cloze:not(.revealed),
+.cloze.force-mask:not(.revealed) {
+  background: var(--text);
+  color: transparent !important;
+  user-select: none;
+}
+.cloze.revealed {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Floating Action Button (Quick Mask Toggle) */
+.fab-mask {
+  position: fixed;
+  right: 14px;
+  bottom: calc(74px + var(--safe-b));
+  z-index: 45;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  display: none;
+  align-items: center;
+  gap: 5px;
+}
+.fab-mask.show { display: inline-flex; }
+.fab-mask.on { background: var(--warn); color: #fff; }
+.fab-mask:active { transform: scale(0.95); }
+
+/* ================= TAB 1: MOBILE MIND MAP ================= */
+.map-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.radial-touch {
+  width: 100%;
+  height: calc(100vh - 235px - var(--safe-t) - var(--safe-b));
+  min-height: 390px;
+  max-height: 620px;
+  background: radial-gradient(circle at center, var(--surface) 0%, var(--surface-alt) 100%);
+  touch-action: none;
+  position: relative;
+  overflow: hidden;
+}
+.radial-touch svg { width: 100%; height: 100%; display: block; }
+.map-tip {
+  position: absolute;
+  top: 8px; left: 8px; right: 8px;
+  text-align: center;
+  pointer-events: none;
+}
+.map-tip span {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 999px;
+  opacity: 0.92;
+}
+.zoom-fab {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.zoom-fab button {
+  width: 38px; height: 38px;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 18px; font-weight: 800;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  display: flex; align-items: center; justify-content: center;
+}
+.wing-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin-top: 10px;
+}
+.wing-chip {
+  padding: 7px 4px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 800;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.wing-chip small { display: block; font-size: 10px; opacity: 0.85; font-weight: 600; }
+
+/* Accordion Tree Mind Map (Mobile Native) */
+.acc-wing {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.acc-wing-head {
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+}
+.acc-ch {
+  border-top: 1px solid var(--border);
+}
+.acc-ch-head {
+  padding: 11px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 14.5px;
+  background: var(--surface);
+}
+.acc-ch-body {
+  background: var(--surface-alt);
+  padding: 8px 12px 10px;
+  border-top: 1px dashed var(--border);
+}
+.acc-leaf {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin-bottom: 7px;
+  font-size: 14px;
+  border-left: 3.5px solid transparent;
+}
+.acc-leaf:last-child { margin-bottom: 0; }
+
+/* Bottom Sheet Drawer for Map Chapter Inspection */
+.sheet-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  z-index: 80;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sheet-mask.open { display: flex; }
+.sheet-drawer {
+  background: var(--surface);
+  width: 100%;
+  max-width: 680px;
+  max-height: 82vh;
+  border-radius: 20px 20px 0 0;
+  padding: 10px 14px calc(18px + var(--safe-b));
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.22s ease;
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: none; } }
+.drawer-handle {
+  width: 40px; height: 4px;
+  border-radius: 99px;
+  background: var(--border);
+  margin: 0 auto 10px;
+  flex-shrink: 0;
+}
+.drawer-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 2px;
+}
+
+/* ================= TAB 2: LAWS / PK / MNEMONICS ================= */
+.m-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.m-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.m-law-rule { font-size: 15.5px; font-weight: 800; line-height: 1.48; margin-bottom: 10px; }
+.m-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.m-chip {
+  font-size: 12.5px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+.m-trap {
+  background: var(--accent-soft);
+  border: 1px dashed var(--accent);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.pk-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.pk-item:last-child { border-bottom: none; padding-bottom: 2px; }
+.pk-q { font-size: 13.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+.pk-a { font-size: 15px; }
+.chant-box {
+  background: linear-gradient(135deg, var(--warn-soft), var(--accent-soft));
+  border: 1px solid var(--warn);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.chant-box span { color: var(--accent); }
+.mn-row {
+  background: var(--surface-alt);
+  border-radius: 9px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  font-size: 13.8px;
+}
+.mn-row:last-child { margin-bottom: 0; }
+.mn-k { font-weight: 800; display: block; margin-bottom: 2px; }
+
+/* ================= TAB 3: CLOZE LIST ================= */
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.filter-row {
+  display: flex;
+  gap: 7px;
+}
+.m-select, .m-input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 13.5px;
+  outline: none;
+}
+.m-select:focus, .m-input:focus { border-color: var(--accent); }
+.dir-btn {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cloze-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 13px 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.cloze-card.is-known { border-left: 4px solid var(--ok); opacity: 0.82; }
+.cloze-card.is-hard { border-left: 4px solid var(--accent); background: var(--accent-soft); }
+.cloze-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+.cloze-text {
+  font-size: 15.5px;
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+.cloze-foot {
+  display: flex;
+  gap: 8px;
+}
+.thumb-btn {
+  flex: 1;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+}
+.thumb-btn.ok-on { background: var(--ok); border-color: var(--ok); color: #fff; }
+.thumb-btn.hard-on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ================= TAB 4: SWIPE FLASHCARDS ================= */
+.fc-top-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.swipe-stage {
+  position: relative;
+  min-height: 330px;
+  margin-bottom: 14px;
+  touch-action: pan-y;
+}
+.swipe-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  min-height: 330px;
+  padding: 26px 20px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.09);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  user-select: none;
+}
+.swipe-card.dragging { transition: none; }
+.swipe-stamp {
+  position: absolute;
+  top: 16px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 900;
+  opacity: 0;
+  pointer-events: none;
+}
+.swipe-stamp.left { left: 16px; background: var(--accent); color: #fff; }
+.swipe-stamp.right { right: 16px; background: var(--ok); color: #fff; }
+.fc-q { font-size: 19px; font-weight: 800; line-height: 1.55; }
+.fc-a {
+  font-size: 17.5px;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px dashed var(--accent);
+  padding: 12px 16px;
+  border-radius: 13px;
+  width: 100%;
+  line-height: 1.5;
+}
+.fc-action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.big-thumb {
+  height: 50px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 800;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.big-thumb.hard { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.big-thumb.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.big-thumb:active { transform: scale(0.97); }
+
+/* ================= TAB 5: MOBILE QUIZ ================= */
+.quiz-menu-btn {
+  width: 100%;
+  padding: 15px 16px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  text-align: left;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+.quiz-menu-btn strong { font-size: 15.5px; display: block; }
+.quiz-menu-btn small { font-size: 12.5px; color: var(--text-muted); }
+.quiz-opt-m {
+  width: 100%;
+  text-align: left;
+  padding: 14px 15px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-alt);
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  line-height: 1.48;
+}
+.quiz-opt-m.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.quiz-opt-m.wrong { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.next-big-btn {
+  width: 100%;
+  height: 48px;
+  border-radius: 13px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 800;
+  margin-top: 10px;
+}
+
+/* Modal */
+.modal-bg {
+  position: fixed; inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 90;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-bg.open { display: flex; }
+.modal-card {
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 18px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 82vh;
+  overflow-y: auto;
+}
+.step-row {
+  background: var(--surface-alt);
+  border-radius: 11px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+}
+.step-row b { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header class="m-header">
+  <div class="m-header-bar">
+    <div class="m-brand">
+      <div class="m-logo">习</div>
+      <div class="m-title">新思想速记 · 手机版</div>
+    </div>
+    <div class="m-head-right">
+      <span class="m-stat">✅<span id="m-ok">0</span>/<span id="m-all">0</span> 🔥<span id="m-hard">0</span></span>
+      <button class="m-icon-btn" id="btn-cheat" title="考前10分钟速览">📄</button>
+      <button class="m-icon-btn" id="btn-guide" title="今晚攻略">⏱️</button>
+      <button class="m-icon-btn" id="btn-dark" title="日夜切换">🌙</button>
+    </div>
+  </div>
+  <div class="m-progress-bar"><div class="m-progress-fill" id="m-prog"></div></div>
+</header>
+
+<main class="m-main">
+  <!-- TAB 1: MAP -->
+  <section id="p-map" class="m-panel active">
+    <div class="seg-bar">
+      <button class="pill active" id="m-map-radial">🌐 放射扩散图</button>
+      <button class="pill" id="m-map-acc">🌿 折叠脑图（全展开）</button>
+      <button class="pill" id="m-map-mask">🙈 导图挖空：关</button>
+    </div>
+
+    <div id="m-radial-wrap">
+      <div class="map-box">
+        <div class="radial-touch" id="radial-touch">
+          <svg id="m-svg" viewBox="-690 -540 1380 1080"></svg>
+          <div class="map-tip"><span>👆 单指拖动 · 双指缩放 · 点任意章弹出考点</span></div>
+          <div class="zoom-fab">
+            <button id="mz-in">+</button>
+            <button id="mz-out">−</button>
+            <button id="mz-reset">⟲</button>
+          </div>
+        </div>
+      </div>
+      <div class="wing-strip" id="wing-strip"></div>
+    </div>
+
+    <div id="m-acc-wrap" style="display:none;"></div>
+  </section>
+
+  <!-- TAB 2: LAWS -->
+  <section id="p-laws" class="m-panel">
+    <div class="seg-bar">
+      <button class="pill active" data-lsec="all">全部规律</button>
+      <button class="pill" data-lsec="iron">🔥 5大铁律</button>
+      <button class="pill" data-lsec="pk">⚔️ 10组易混PK</button>
+      <button class="pill" data-lsec="mnem">🎵 9大口诀卡</button>
+    </div>
+    <div id="m-laws-body"></div>
+  </section>
+
+  <!-- TAB 3: CLOZE LIST -->
+  <section id="p-cloze" class="m-panel">
+    <div class="filter-bar">
+      <div class="filter-row">
+        <select class="m-select" id="f-ch"></select>
+        <select class="m-select" id="f-st" style="max-width:118px;">
+          <option value="all">全部状态</option>
+          <option value="todo">未掌握</option>
+          <option value="hard">🔥易忘</option>
+          <option value="known">✅已会</option>
+        </select>
+      </div>
+      <div class="filter-row">
+        <input class="m-input" id="f-q" placeholder="搜索关键词 / 帽子词..." />
+        <button class="dir-btn" id="btn-dir">🔄 遮结论</button>
+      </div>
+    </div>
+    <div id="m-cloze-body"></div>
+  </section>
+
+  <!-- TAB 4: SWIPE FLASHCARDS -->
+  <section id="p-flash" class="m-panel">
+    <div class="filter-row" style="margin-bottom:10px;">
+      <select class="m-select" id="fc-ch"></select>
+      <select class="m-select" id="fc-st" style="max-width:115px;">
+        <option value="todo">刷未掌握</option>
+        <option value="hard">只刷🔥易忘</option>
+        <option value="all">全部卡片</option>
+      </select>
+      <button class="dir-btn" id="fc-dir">🔄 正背</button>
+    </div>
+    <div id="m-flash-body"></div>
+  </section>
+
+  <!-- TAB 5: QUIZ -->
+  <section id="p-quiz" class="m-panel">
+    <div id="m-quiz-body"></div>
+  </section>
+</main>
+
+<!-- Floating Thumb Mask Button -->
+<button class="fab-mask" id="fab-mask">🙈 遮答案：关</button>
+
+<!-- Bottom Navigation Bar -->
+<nav class="m-tabbar">
+  <button class="m-tab active" data-t="map"><span class="m-tab-ico">🧭</span><span>导图</span></button>
+  <button class="m-tab" data-t="laws"><span class="m-tab-ico">⚡</span><span>规律</span></button>
+  <button class="m-tab" data-t="cloze"><span class="m-tab-ico">📝</span><span>挖空</span></button>
+  <button class="m-tab" data-t="flash"><span class="m-tab-ico">🃏</span><span>闪卡</span></button>
+  <button class="m-tab" data-t="quiz"><span class="m-tab-ico">🧪</span><span>刷题</span></button>
+</nav>
+
+<!-- Chapter Bottom Sheet Drawer -->
+<div class="sheet-mask" id="ch-drawer-mask">
+  <div class="sheet-drawer">
+    <div class="drawer-handle"></div>
+    <div class="drawer-body" id="ch-drawer-body"></div>
+  </div>
+</div>
+
+<!-- Quick Cheat Sheet Bottom Sheet -->
+<div class="sheet-mask" id="cheat-mask">
+  <div class="sheet-drawer" style="max-height:88vh;">
+    <div class="drawer-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong style="font-size:16px;">📄 考前 10 分钟极简速览</strong>
+      <button class="pill" onclick="closeCheat()">关闭</button>
+    </div>
+    <div class="drawer-body" id="cheat-body"></div>
+  </div>
+</div>
+
+<!-- Guide Modal -->
+<div class="modal-bg" id="guide-modal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong style="font-size:17px;">⏱️ 手机考前速记攻略</strong>
+      <button class="pill" onclick="document.getElementById('guide-modal').classList.remove('open')">关闭</button>
+    </div>
+    <div class="step-row"><b>第 1 步（20分）：</b>在「🧭 导图」用双指缩放看全书 5 大板块 17 章的位置，点章节弹出考点扫一遍。</div>
+    <div class="step-row"><b>第 2 步（40分）：</b>去「⚡ 规律」点右下角 <b>🙈 遮答案</b>，死磕 5 条通杀铁律 + 10 组易混帽子 + 9 套顺口溜。</div>
+    <div class="step-row"><b>第 3 步（50分）：</b>去「🃏 闪卡」单手左右滑：<b>右滑=记住了</b>，<b>左滑=容易忘</b>；再去「🧪 刷题」连刷 2 组高频易混专测。</div>
+    <div class="step-row"><b>第 4 步（考前10分）：</b>点右上角 <b>📄</b> 打开极简速览，专门扫 5 大雷区和 9 大口诀，直接上考场！</div>
+    <div class="m-trap" style="margin-top:8px;font-size:12.5px;">
+      💡 <strong>微信打开小提示：</strong>如果是通过微信发到手机打开的，建议点微信右上角 <strong>··· ➔ 在浏览器中打开</strong>（Safari / Chrome / 系统浏览器），全屏更流畅，背诵进度也会永久保存不丢失！
+    </div>
+  </div>
+</div>
+
+<script>
+const WINGS = [
+  { id: 'w1', name: '顶层引领', sub: '思想 · 目标 · 党 · 人民', color: '#c83e37', bg: 'var(--w1-bg)', angle: -90 },
+  { id: 'w2', name: '动力引擎', sub: '改革开放 · 科教人才', color: '#d97706', bg: 'var(--w2-bg)', angle: -18 },
+  { id: 'w3', name: '五位一体', sub: '经济 · 民主 · 法治 · 文化 · 民生 · 生态', color: '#2563eb', bg: 'var(--w3-bg)', angle: 54 },
+  { id: 'w4', name: '安全外部', sub: '国安 · 强军 · 统一 · 外交', color: '#059669', bg: 'var(--w4-bg)', angle: 126 },
+  { id: 'w5', name: '自身建设', sub: '全面从严治党 · 自我革命', color: '#7c3aed', bg: 'var(--w5-bg)', angle: 198 }
+];
+
+const CHAPTERS = [
+  // Wing 1: 顶层引领
+  { id: 'c01', wing: 'w1', short: '总论 · 新思想', title: '导论/总论：习近平新时代中国特色社会主义思想', key: true, note: '高频考点：两个结合、魂脉/根脉、六个必须坚持(6×3对应)、十八大开启vs十九大提出。' },
+  { id: 'c02', wing: 'w1', short: '第2章 中国式现代化', title: '第二章：中国梦与中国式现代化（重点章）', key: true, note: '高频考点：中国梦本质、中国式现代化5大特征、共同富裕(本质特征/区别西方)、人与自然(鲜明特点)、团结奋斗。' },
+  { id: 'c03', wing: 'w1', short: '第3章 党的领导', title: '第三章：坚持党的全面领导', key: false, note: '记牢通杀律：最本质特征、最大优势、根本保证、最高原则(党中央集中统一领导)。' },
+  { id: 'c04', wing: 'w1', short: '第4章 人民为中心', title: '第四章：坚持以人民为中心（原稿附第3章下）', key: false, note: '原稿未单列标题。核心围绕人民立场(区别其他政党)、群众路线(生命线/工作方法)、调查研究(源头活水)。' },
+
+  // Wing 2: 动力引擎
+  { id: 'c05', wing: 'w2', short: '第5章 改革开放', title: '第五章：全面深化改革开放（重点章）', key: true, note: '超级大重点！含十一届三中全会、三解放、改革发展稳定、进一步全面深化改革5定位+6原则、各领域对中国式现代化定位。' },
+  { id: 'c07', wing: 'w2', short: '第7章 科教人才', title: '第七章：教育、科技、人才战略', key: false, note: '必背两组对仗：教本/科关/才基；科第1生产力/才第1资源/创第1动力；教育强国立德树人；人才工作3支柱。' },
+
+  // Wing 3: 五位一体
+  { id: 'c06', wing: 'w3', short: '第6章 高质量发展', title: '第六章：推动高质量发展（重点章）', key: true, note: '全书体量最大！拆4块背：新发展理念(5)、高质量发展(7)+新质生产力(5)、统一大市场与新格局、乡村振兴与农业强国(11)。' },
+  { id: 'c08', wing: 'w3', short: '第8章 全过程民主', title: '第八章：发展全过程人民民主（重点章）', key: true, note: '分两半背：前半是民主三统一+全过程人民民主+协商民主；后半是统一战线(法宝/大团结/党外人士/求同存异/民族团结)。' },
+  { id: 'c09', wing: 'w3', short: '第9章 依法治国', title: '第九章：全面依法治国', key: false, note: '合并了原稿第3页的法治国家/政府/社会。牢记：根本问题(党和法)、总抓手(法治体系)、首要任务(实施宪法)。' },
+  { id: 'c10', wing: 'w3', short: '第10章 文化强国', title: '第十章：建设社会主义文化强国', key: false, note: '原稿标黄重点：中华优秀传统文化是区别于其他国家和民族的根本特征！外加文化自信、哲社、新闻舆论、核心价值观。' },
+  { id: 'c11', wing: 'w3', short: '第11章 民生与社会', title: '第十一章：保障和改善民生与社会建设', key: false, note: '记准“民生之基/源/基本”：民生=幸福之基、收入分配=民生之源、就业=最基本民生；外加共建(基)共治(关)共享(标)。' },
+  { id: 'c12', wing: 'w3', short: '第12章 生态文明', title: '第十二章：建设社会主义生态文明', key: false, note: '精简5条全必背：根源(发展与生活方式)、两山论、三条红线(保底上)、治本之策(绿色低碳)、重中之重(制度建设)。' },
+
+  // Wing 4: 安全外部
+  { id: 'c13', wing: 'w4', short: '第13章 国家安全', title: '第十三章：维护和塑造国家安全', key: false, note: '背熟总体国家安全观口诀：宗民、本政、基经、保军科文社、托国际；外加头等大事、国土=立国之基。' },
+  { id: 'c14', wing: 'w4', short: '第14章 强军国防', title: '第十四章：建设巩固国防和强大人民军队', key: false, note: '记牢强军三要素：听党指挥(灵魂)、能打胜仗(核心)、作风优良(保证)；绝对领导(建军之本强军之魂)；政治建军(立军之本)。' },
+  { id: 'c15', wing: 'w4', short: '第15章 一国两制统一', title: '第十五章：坚持“一国两制”和推进祖国完全统一', key: false, note: '已修正原稿笔误“安全统一→完全统一”。后半段是解决台湾问题10条定位，直接用5+5口诀秒杀！' },
+  { id: 'c16', wing: 'w4', short: '第16章 大国外交', title: '第十六章：中国特色大国外交与人类命运共同体', key: false, note: '🚨全书唯一特例：对外工作出发点和落脚点=维护国家主权、安全、发展利益！外加主线、三大倡议、一带一路。' },
+
+  // Wing 5: 自身建设
+  { id: 'c17', wing: 'w5', short: '第17章 从严治党·自我革命', title: '第十七章：全面从严治党与党的自我革命（原稿附第16章下）', key: true, note: '原稿未单列标题但体量很大！分3块：从严治党(核基关要+政治/思想/作风/纪律)、反腐与跳出周期率2个答案、自我革命9条定位。' }
+];
+
+// Full verified dataset covering 100% of all 11 pages (deduplicated & typo-fixed)
+const ITEMS = [
+  // ===== c01 总论·新思想 =====
+  { id:'c01_01', ch:'c01', k:'“两个结合”', rel:'是', v:'推动马克思主义中国化时代化的根本途径', hat:'根本途径', grp:'c01_core' },
+  { id:'c01_02', ch:'c01', k:'理论创新的“魂脉”与“根脉”', rel:'分别是', v:'魂脉=马克思主义；根脉=中华优秀传统文化', hat:'根与魂', grp:'hat_genhun' },
+  { id:'c01_03', ch:'c01', k:'坚守好“根”与“魂”', rel:'是', v:'理论创新的基础与前提', hat:'基础与前提', grp:'c01_core' },
+  { id:'c01_04', ch:'c01', k:'六个必须坚持 · 人民至上', rel:'=', v:'价值立场 = 历史唯物主义群众史观', hat:'价值立场', grp:'six_must' },
+  { id:'c01_05', ch:'c01', k:'六个必须坚持 · 自信自立', rel:'=', v:'内在精神特质 = 客观规律 + 主观能动性', hat:'精神特质', grp:'six_must' },
+  { id:'c01_06', ch:'c01', k:'六个必须坚持 · 守正创新', rel:'=', v:'理论品格 = 变与不变、继承与发展', hat:'理论品格', grp:'six_must' },
+  { id:'c01_07', ch:'c01', k:'六个必须坚持 · 问题导向', rel:'=', v:'实践要求 = 矛盾的普遍性和客观性', hat:'实践要求', grp:'six_must' },
+  { id:'c01_08', ch:'c01', k:'六个必须坚持 · 系统观念', rel:'=', v:'基本思想和工作方法 = 辩证唯物主义普遍联系', hat:'工作方法', grp:'six_must' },
+  { id:'c01_09', ch:'c01', k:'六个必须坚持 · 胸怀天下', rel:'=', v:'境界格局 = 马克思主义追求人类进步和解放的崇高理想', hat:'境界格局', grp:'six_must' },
+  { id:'c01_10', ch:'c01', k:'新时代中国特色社会主义思想（两大定位）', rel:'是', v:'①中华民族伟大复兴的行动指南；②新时代党和国家事业发展的根本遵循', hat:'行动指南/根本遵循', grp:'c01_core' },
+  { id:'c01_11', ch:'c01', k:'社会主义必然代替资本主义的客观规律', rel:'是', v:'我们坚定“四个自信”的理论支撑和根本依据', hat:'根本依据', grp:'c01_core' },
+  { id:'c01_12', ch:'c01', k:'“新时代”的时间节点（易错！）', rel:'：', v:'党的十八大开启中国特色社会主义新时代；直到党的十九大才正式提出“新时代”说法', hat:'时间陷阱', grp:'hat_time', star:true },
+  { id:'c01_13', ch:'c01', k:'党的基本理论', rel:'是', v:'坚持和发展中国特色社会主义的行动指南', hat:'行动指南', grp:'c01_core' },
+  { id:'c01_14', ch:'c01', k:'党的基本路线', rel:'是', v:'国家的生命线、人民的幸福线', hat:'生命线', grp:'hat_life', star:true },
+
+  // ===== c02 第二章 中国式现代化 =====
+  { id:'c02_01', ch:'c02', k:'实现中华民族伟大复兴中国梦的本质', rel:'是', v:'国家富强、民族振兴、人民幸福', hat:'本质', grp:'c02_mod', star:true },
+  { id:'c02_02', ch:'c02', k:'全面建成小康社会', rel:'是', v:'实现中华民族伟大复兴中国梦的关键一步', hat:'关键一步', grp:'c02_mod' },
+  { id:'c02_03', ch:'c02', k:'中国式现代化', rel:'是', v:'强国建设、民族复兴的唯一正确道路', hat:'唯一正确道路', grp:'hat_road', star:true },
+  { id:'c02_04', ch:'c02', k:'中国式现代化的五个中国特色', rel:'是', v:'人口规模巨大、全体人民共同富裕、物质文明和精神文明相协调、人与自然和谐共生、走和平发展道路', hat:'五大特征', grp:'c02_mod', star:true },
+  { id:'c02_05', ch:'c02', k:'全体人民共同富裕', rel:'是', v:'中国式现代化的本质特征，也是区别于西方现代化的显著标志', hat:'区别于西方', grp:'hat_diff', star:true },
+  { id:'c02_06', ch:'c02', k:'尊重自然、顺应自然、保护自然，促进人与自然和谐共生', rel:'是', v:'中国式现代化的鲜明特点', hat:'鲜明特点', grp:'hat_mark' },
+  { id:'c02_07', ch:'c02', k:'团结奋斗（跨第2/8章重复重点）', rel:'是', v:'中国共产党和中国人民最显著的精神标识，是中国人民创造历史伟业的必由之路', hat:'精神标识/必由之路', grp:'hat_road', star:true },
+
+  // ===== c03 第三章 党的领导 =====
+  { id:'c03_01', ch:'c03', k:'中国共产党的领导（跨章高频三连）', rel:'是', v:'中国特色社会主义最本质的特征、中国特色社会主义制度的最大优势、实现中华民族伟大复兴的根本保证', hat:'最本质/最大优势', grp:'hat_party', star:true },
+  { id:'c03_02', ch:'c03', k:'中国共产党', rel:'是', v:'中国特色社会主义事业的坚强领导核心', hat:'领导核心', grp:'hat_party' },
+  { id:'c03_03', ch:'c03', k:'党中央集中统一领导', rel:'是', v:'党的领导的最高原则', hat:'最高原则', grp:'hat_party', star:true },
+
+  // ===== c04 第四章 以人民为中心 =====
+  { id:'c04_01', ch:'c04', k:'人民性', rel:'是', v:'马克思主义的本质属性和鲜明品格', hat:'本质属性', grp:'c04_ppl' },
+  { id:'c04_02', ch:'c04', k:'坚持以人民为中心', rel:'是', v:'新时代坚持和发展中国特色社会主义的根本立场，是贯穿党治国理政全部活动的一条红线', hat:'根本立场/红线', grp:'c04_ppl' },
+  { id:'c04_03', ch:'c04', k:'人民（执政与力量定位）', rel:'是', v:'我们党执政的最大底气和最深厚的根基，是我们党的生命之根、执政之基、力量之源', hat:'最大底气/根基', grp:'c04_ppl' },
+  { id:'c04_04', ch:'c04', k:'人民立场', rel:'是', v:'中国共产党的根本政治立场，是我们党区别于其他政党的显著标志', hat:'区别其他政党', grp:'hat_diff', star:true },
+  { id:'c04_05', ch:'c04', k:'坚持人民至上', rel:'是', v:'我们党百年奋斗的宝贵历史经验，新时代党治国理政的根本价值取向（人民是最终评判者）', hat:'根本价值取向', grp:'c04_ppl' },
+  { id:'c04_06', ch:'c04', k:'让群众满意', rel:'是', v:'我们党做好一切工作的价值取向和根本标准', hat:'根本标准', grp:'c04_ppl' },
+  { id:'c04_07', ch:'c04', k:'人民群众', rel:'是', v:'共产党的安身立命之本', hat:'安身立命之本', grp:'hat_genhun' },
+  { id:'c04_08', ch:'c04', k:'民心', rel:'是', v:'最大的政治，决定事业兴衰成败', hat:'最大政治', grp:'c04_ppl' },
+  { id:'c04_09', ch:'c04', k:'群众路线', rel:'是', v:'党的生命线和根本工作路线、重要传家宝，是党始终坚持的根本工作方法', hat:'生命线/工作方法', grp:'hat_life', star:true },
+  { id:'c04_10', ch:'c04', k:'调查研究', rel:'是', v:'获得真知灼见的源头活水，是贯彻群众路线的有效途径', hat:'源头活水', grp:'c04_ppl' },
+
+  // ===== c05 第五章 改革开放 =====
+  { id:'c05_01', ch:'c05', k:'党的十一届三中全会', rel:'：', v:'开启了改革开放和社会主义现代化建设新时期', hat:'时间陷阱', grp:'hat_time', star:true },
+  { id:'c05_02', ch:'c05', k:'社会主义改革开放的出发点和落脚点', rel:'是', v:'为了更好实现和维护人民利益、为了让老百姓过上好日子', hat:'出发点落脚点', grp:'hat_start' },
+  { id:'c05_03', ch:'c05', k:'解放思想', rel:'是', v:'开启改革开放事业的思想前提，也是新时代全面深化改革开放的思想前提', hat:'思想前提', grp:'c05_ref' },
+  { id:'c05_04', ch:'c05', k:'解放和发展社会生产力', rel:'是', v:'改革开放的鲜明特征和首要任务，也是新时代贯彻新发展理念、构建新发展格局、推动高质量发展的必然要求', hat:'首要任务', grp:'hat_shouyao', star:true },
+  { id:'c05_05', ch:'c05', k:'解放和增强社会活力', rel:'是', v:'社会主义改革的内在要求和基本目的，也是新时代全面深化改革的关键所在', hat:'基本目的/关键', grp:'c05_ref' },
+  { id:'c05_06', ch:'c05', k:'统筹推进各领域各方面改革开放', rel:'：', v:'以全面深化改革总目标为引领、制度建设为主线、经济体制改革为重点、重要领域和关键环节改革为突破口', hat:'引领/主线/重点/突破口', grp:'c05_ref' },
+  { id:'c05_07', ch:'c05', k:'改革、发展、稳定三者关系', rel:'：', v:'改革是强大动力；发展是解决一切经济社会问题的关键；稳定是改革发展的前提', hat:'动力/关键/前提', grp:'hat_power', star:true },
+  { id:'c05_08', ch:'c05', k:'全面深化改革开放', rel:'是', v:'新时代坚持和发展中国特色社会主义的根本动力', hat:'根本动力', grp:'hat_power', star:true },
+  { id:'c05_09', ch:'c05', k:'进一步全面深化改革的“六个坚持”原则', rel:'：', v:'坚持党的全面领导、以人民为中心、守正创新、以制度建设为主线、全面依法治国、系统观念', hat:'六大原则', grp:'c05_ref' },
+  { id:'c05_10', ch:'c05', k:'进一步全面深化改革的五大定位', rel:'：', v:'主题=推进中国式现代化；重点/牵引=深化经济体制改革；出发点落脚点=促进社会公平正义、增进人民福祉；主线=制度建设', hat:'五定位', grp:'c05_ref', star:true },
+  { id:'c05_11', ch:'c05', k:'高水平社会主义市场经济体制', rel:'是', v:'中国式现代化的重要保障', hat:'重要保障', grp:'c05_modloc' },
+  { id:'c05_12', ch:'c05', k:'科学的宏观调控、有效的政府治理', rel:'是', v:'发挥社会主义市场经济体制优势的内在要求', hat:'内在要求', grp:'c05_modloc' },
+  { id:'c05_13', ch:'c05', k:'城乡融合发展', rel:'是', v:'中国式现代化的必然要求', hat:'必然要求', grp:'c05_modloc' },
+  { id:'c05_14', ch:'c05', k:'开放（原稿标黄重点！）', rel:'是', v:'中国式现代化的鲜明标识', hat:'鲜明标识', grp:'hat_mark', star:true },
+  { id:'c05_15', ch:'c05', k:'发展全过程人民民主', rel:'是', v:'中国式现代化的本质要求', hat:'本质要求', grp:'c05_modloc' },
+  { id:'c05_16', ch:'c05', k:'法治（对中国式现代化的定位）', rel:'是', v:'中国式现代化的重要保障', hat:'重要保障', grp:'c05_modloc' },
+  { id:'c05_17', ch:'c05', k:'国防和军队现代化', rel:'是', v:'中国式现代化的重要组成部分', hat:'重要组成部分', grp:'c05_modloc' },
+  { id:'c05_18', ch:'c05', k:'党的领导（对进一步全面深化改革的定位）', rel:'是', v:'进一步全面深化改革、推进中国式现代化的根本保证', hat:'根本保证', grp:'hat_party' },
+
+  // ===== c07 第七章 科教人才 =====
+  { id:'c07_01', ch:'c07', k:'教育、科技、人才（跨第5/7章重复重点）', rel:'是', v:'中国式现代化的基础性、战略性支撑', hat:'战略性支撑', grp:'c05_modloc', star:true },
+  { id:'c07_02', ch:'c07', k:'全面建设社会主义现代化国家中的教、科、才', rel:'：', v:'教育是根本；科技是关键；人才是基础', hat:'根本/关键/基础', grp:'c07_edu', star:true },
+  { id:'c07_03', ch:'c07', k:'三个“第一”（科技、人才、创新）', rel:'：', v:'科技是第一生产力；人才是第一资源；创新是第一动力', hat:'三个第一', grp:'hat_first', star:true },
+  { id:'c07_04', ch:'c07', k:'教育强国的根本任务与根本目标', rel:'：', v:'根本任务=立德树人；根本目标=为党育人、为国育才', hat:'立德树人', grp:'c07_edu', star:true },
+  { id:'c07_05', ch:'c07', k:'教育强国的使命、核心与地位', rel:'：', v:'使命=复兴中华民族；核心=支撑引领中国式现代化；具有基础性、先导性、全局性地位（经济社会发展支撑力量）', hat:'使命/核心/地位', grp:'c07_edu' },
+  { id:'c07_06', ch:'c07', k:'基础研究', rel:'是', v:'科技创新的源头', hat:'源头', grp:'c07_edu' },
+  { id:'c07_07', ch:'c07', k:'国家战略科技力量', rel:'是', v:'世界科技强国竞争的着力点', hat:'着力点', grp:'c07_edu' },
+  { id:'c07_08', ch:'c07', k:'做好人才工作的根本保证', rel:'是', v:'坚持党对人才工作的全面领导', hat:'根本保证', grp:'hat_party' },
+  { id:'c07_09', ch:'c07', k:'做好人才工作的重要保障', rel:'是', v:'坚持深化人才发展体制机制改革', hat:'重要保障', grp:'c07_edu' },
+  { id:'c07_10', ch:'c07', k:'做好人才工作的社会条件', rel:'是', v:'坚持营造识才、爱才、敬才、用才的环境', hat:'社会条件', grp:'c07_edu' },
+
+  // ===== c06 第六章 高质量发展 =====
+  { id:'c06_01', ch:'c06', k:'新发展理念 · 创新', rel:'是', v:'引领发展的第一动力', hat:'第一动力', grp:'hat_first', star:true },
+  { id:'c06_02', ch:'c06', k:'新发展理念 · 协调', rel:'是', v:'持续健康发展的内在要求', hat:'内在要求', grp:'c06_idea' },
+  { id:'c06_03', ch:'c06', k:'新发展理念 · 绿色', rel:'是', v:'永续发展的必要条件和人民对美好生活追求的重要体现', hat:'必要条件', grp:'c06_idea' },
+  { id:'c06_04', ch:'c06', k:'新发展理念 · 开放', rel:'是', v:'国家繁荣发展的必由之路', hat:'必由之路', grp:'hat_road' },
+  { id:'c06_05', ch:'c06', k:'新发展理念 · 共享', rel:'是', v:'中国特色社会主义的本质要求', hat:'本质要求', grp:'c06_idea' },
+  { id:'c06_06', ch:'c06', k:'高质量发展（三大总定位）', rel:'是', v:'新时代经济社会发展的鲜明主题；全面建设社会主义现代化国家的首要任务；遵循经济规律发展的必然要求', hat:'首要任务/鲜明主题', grp:'hat_shouyao', star:true },
+  { id:'c06_07', ch:'c06', k:'推动高质量发展的主线', rel:'是', v:'深化供给侧结构性改革', hat:'主线', grp:'hat_mainline', star:true },
+  { id:'c06_08', ch:'c06', k:'推动高质量发展的根本动力', rel:'是', v:'改革创新', hat:'根本动力', grp:'hat_power' },
+  { id:'c06_09', ch:'c06', k:'加快实现高水平科技自立自强', rel:'是', v:'推动高质量发展的必由之路', hat:'必由之路', grp:'hat_road' },
+  { id:'c06_10', ch:'c06', k:'加快构建新发展格局', rel:'是', v:'推动高质量发展的战略基点', hat:'战略基点', grp:'c06_hqd' },
+  { id:'c06_11', ch:'c06', k:'推进农业现代化', rel:'是', v:'实现高质量发展的必然要求', hat:'必然要求', grp:'c06_hqd' },
+  { id:'c06_12', ch:'c06', k:'人民幸福安康', rel:'是', v:'推动高质量发展的最终目的', hat:'最终目的', grp:'hat_start' },
+  { id:'c06_13', ch:'c06', k:'发展新质生产力', rel:'是', v:'推动高质量发展的内在要求和重要着力点', hat:'重要着力点', grp:'c06_hqd' },
+  { id:'c06_14', ch:'c06', k:'新质生产力的基本内涵', rel:'是', v:'劳动者、劳动资料、劳动对象及其优化组合的跃升', hat:'基本内涵', grp:'c06_xinzhi', star:true },
+  { id:'c06_15', ch:'c06', k:'新质生产力的核心标志', rel:'是', v:'全要素生产率大幅提升', hat:'核心标志', grp:'c06_xinzhi', star:true },
+  { id:'c06_16', ch:'c06', k:'新质生产力的特点、关键、本质', rel:'分别是', v:'特点是创新；关键在质优；本质是先进生产力', hat:'创新/质优/先进', grp:'c06_xinzhi', star:true },
+  { id:'c06_17', ch:'c06', k:'构建高水平社会主义市场经济体制的关键', rel:'是', v:'处理好政府和市场的关系', hat:'关键', grp:'hat_key', star:true },
+  { id:'c06_18', ch:'c06', k:'构建全国统一大市场（三大定位）', rel:'是', v:'构建高水平市场经济体制的内在要求、构建新发展格局的基础支撑、推动高质量发展的重要保障', hat:'三定位', grp:'c06_mkt' },
+  { id:'c06_19', ch:'c06', k:'构建新发展格局的主体', rel:'是', v:'全国统一大市场基础上的国内大循环', hat:'主体', grp:'c06_mkt' },
+  { id:'c06_20', ch:'c06', k:'发展经济的着力点', rel:'是', v:'实体经济', hat:'着力点', grp:'c06_mkt', star:true },
+  { id:'c06_21', ch:'c06', k:'构建新发展格局最本质的特征', rel:'是', v:'实现高水平的自立自强', hat:'最本质特征', grp:'c06_mkt', star:true },
+  { id:'c06_22', ch:'c06', k:'农业强国', rel:'是', v:'社会主义现代化强国的根基', hat:'根基', grp:'hat_genhun' },
+  { id:'c06_23', ch:'c06', k:'乡村振兴战略的总目标', rel:'是', v:'农业农村现代化', hat:'总目标', grp:'c06_rural' },
+  { id:'c06_24', ch:'c06', k:'乡村振兴战略的总方针', rel:'是', v:'坚持农业农村优先发展', hat:'总方针', grp:'c06_rural' },
+  { id:'c06_25', ch:'c06', k:'乡村振兴战略的总要求（20字）', rel:'是', v:'产业兴旺、生态宜居、乡风文明、治理有效、生活富裕', hat:'总要求', grp:'c06_rural', star:true },
+  { id:'c06_26', ch:'c06', k:'乡村振兴战略的制度保障', rel:'是', v:'建立健全城乡融合发展体制机制和政策体系', hat:'制度保障', grp:'c06_rural' },
+  { id:'c06_27', ch:'c06', k:'完善城乡融合发展体制机制的重要切入点', rel:'是', v:'县域', hat:'切入点', grp:'c06_rural', star:true },
+  { id:'c06_28', ch:'c06', k:'新时代建设农业强国的重要任务', rel:'是', v:'全面推进乡村振兴', hat:'重要任务', grp:'c06_rural' },
+  { id:'c06_29', ch:'c06', k:'全面推进乡村振兴的底线任务', rel:'是', v:'巩固拓展脱贫攻坚成果', hat:'底线任务', grp:'hat_heavy', star:true },
+  { id:'c06_30', ch:'c06', k:'“三农”工作的中心任务', rel:'是', v:'增加农民收入', hat:'中心任务', grp:'c06_rural', star:true },
+  { id:'c06_31', ch:'c06', k:'建设农业强国的头等大事', rel:'是', v:'保障粮食和重要农产品稳定安全供给', hat:'头等大事', grp:'hat_heavy', star:true },
+  { id:'c06_32', ch:'c06', k:'城镇化的首要任务', rel:'是', v:'促进有能力在城镇稳定就业和生活的常住人口有序实现市民化', hat:'首要任务', grp:'hat_shouyao' },
+
+  // ===== c08 第八章 全过程人民民主 =====
+  { id:'c08_01', ch:'c08', k:'人民民主', rel:'是', v:'全面建设社会主义现代化国家的应有之义', hat:'应有之义', grp:'c08_dem' },
+  { id:'c08_02', ch:'c08', k:'党的领导、人民当家作主、依法治国三者定位', rel:'：', v:'党的领导=根本保证(走政治发展道路最根本)；人民当家作主=本质特征；依法治国=基本方式', hat:'三者统一', grp:'c08_dem', star:true },
+  { id:'c08_03', ch:'c08', k:'全过程人民民主', rel:'是', v:'新时代我国民主政治领域具有重大创新意义的标志性成果', hat:'标志性成果', grp:'c08_dem' },
+  { id:'c08_04', ch:'c08', k:'全过程人民民主建设的出发点和落脚点', rel:'是', v:'实现最广大人民根本利益', hat:'出发点落脚点', grp:'hat_start' },
+  { id:'c08_05', ch:'c08', k:'协商民主', rel:'是', v:'实践全过程人民民主的重要形式', hat:'重要形式', grp:'c08_dem', star:true },
+  { id:'c08_06', ch:'c08', k:'统一战线', rel:'是', v:'党夺取革命、建设、改革事业胜利的重要法宝，也是实现中华民族伟大复兴的重要法宝', hat:'重要法宝', grp:'c08_uf' },
+  { id:'c08_07', ch:'c08', k:'统战工作的本质要求', rel:'是', v:'大团结大联合（解决的就是人心和力量问题）', hat:'本质要求', grp:'c08_uf', star:true },
+  { id:'c08_08', ch:'c08', k:'统一战线的工作对象与重点', rel:'是', v:'工作对象是党外人士，重点是其中的代表人士', hat:'工作对象', grp:'c08_uf' },
+  { id:'c08_09', ch:'c08', k:'统战工作的关键', rel:'是', v:'坚持求同存异', hat:'关键', grp:'hat_key', star:true },
+  { id:'c08_10', ch:'c08', k:'统一战线最鲜明特征 / 最核心根本问题 / 加强统战根本', rel:'是', v:'党的领导 / 坚持党的领导', hat:'根本保证', grp:'hat_party' },
+  { id:'c08_11', ch:'c08', k:'民族团结与中华民族共同体意识', rel:'：', v:'民族团结是我国各族人民的生命线；中华民族共同体意识是民族团结之本', hat:'生命线/之本', grp:'hat_life', star:true },
+  { id:'c08_12', ch:'c08', k:'促进中华儿女大团结', rel:'是', v:'新时代爱国统一战线的历史责任', hat:'历史责任', grp:'c08_uf' },
+
+  // ===== c09 第九章 全面依法治国 =====
+  { id:'c09_01', ch:'c09', k:'法治国家、法治政府、法治社会关系（原稿附第5章）', rel:'：', v:'法治国家=法治建设的目标；法治政府=建设法治国家的重点；法治社会=构筑法治国家的基础', hat:'目标/重点/基础', grp:'c09_law', star:true },
+  { id:'c09_02', ch:'c09', k:'法治', rel:'是', v:'国家治理体系和治理能力的重要依托', hat:'重要依托', grp:'c09_law' },
+  { id:'c09_03', ch:'c09', k:'全面依法治国', rel:'是', v:'坚持和发展中国特色社会主义的本质要求和重要保障', hat:'本质要求/保障', grp:'c09_law' },
+  { id:'c09_04', ch:'c09', k:'党的领导（对社会主义法治的定位）', rel:'是', v:'社会主义法治最根本的保证', hat:'最根本保证', grp:'hat_party' },
+  { id:'c09_05', ch:'c09', k:'中国特色社会主义制度（对依法治国）', rel:'是', v:'中国特色社会主义法治体系的根本制度基础，全面推进依法治国的根本制度保障', hat:'根本制度保障', grp:'c09_law' },
+  { id:'c09_06', ch:'c09', k:'中国特色社会主义法治理论', rel:'是', v:'中国特色社会主义法治体系的理论指导和学理支撑，全面推进依法治国的行动指南', hat:'行动指南', grp:'c09_law' },
+  { id:'c09_07', ch:'c09', k:'全面依法治国的根本问题', rel:'是', v:'党和法的关系', hat:'根本问题', grp:'hat_key', star:true },
+  { id:'c09_08', ch:'c09', k:'全面推进依法治国的总抓手', rel:'是', v:'建设中国特色社会主义法治体系', hat:'总抓手', grp:'hat_key', star:true },
+  { id:'c09_09', ch:'c09', k:'建设社会主义法治国家的首要任务', rel:'是', v:'全面贯彻实施宪法', hat:'首要任务', grp:'hat_shouyao', star:true },
+
+  // ===== c10 第十章 文化强国 =====
+  { id:'c10_01', ch:'c10', k:'建设社会主义文化强国、推动文化繁荣兴盛的关键', rel:'在于', v:'坚定中国特色社会主义文化自信', hat:'关键', grp:'hat_key', star:true },
+  { id:'c10_02', ch:'c10', k:'中华优秀传统文化（原稿标黄重点！）', rel:'是', v:'我们区别于其他国家和民族的根本特征', hat:'区别他国民族', grp:'hat_diff', star:true },
+  { id:'c10_03', ch:'c10', k:'中国特色社会主义伟大实践', rel:'是', v:'我们坚定文化自信的现实基础', hat:'现实基础', grp:'c10_cul' },
+  { id:'c10_04', ch:'c10', k:'坚持为人民服务、为社会主义服务的根本方向', rel:'是', v:'决定社会主义文化事业前途命运的关键', hat:'前途命运关键', grp:'c10_cul' },
+  { id:'c10_05', ch:'c10', k:'坚持以马克思主义为指导', rel:'是', v:'当代中国哲学社会科学区别于其他哲学社会科学的根本标志', hat:'区别其他哲社', grp:'hat_diff', star:true },
+  { id:'c10_06', ch:'c10', k:'做好新闻舆论工作的第一位要求与根本原则', rel:'分别是', v:'第一位要求=坚持正确的政治方向；根本原则=党性原则', hat:'第一位/根本原则', grp:'c10_cul', star:true },
+  { id:'c10_07', ch:'c10', k:'一个国家的文化软实力，从根本上说取决于', rel:'：', v:'其核心价值观的生命力、凝聚力、感召力', hat:'核心价值观', grp:'c10_cul', star:true },
+
+  // ===== c11 第十一章 民生与社会建设 =====
+  { id:'c11_01', ch:'c11', k:'民生', rel:'是', v:'人民幸福之基', hat:'幸福之基', grp:'hat_genhun' },
+  { id:'c11_02', ch:'c11', k:'在发展中保障和改善民生（跨第5/11章重点）', rel:'是', v:'中国式现代化的重大任务', hat:'重大任务', grp:'c05_modloc' },
+  { id:'c11_03', ch:'c11', k:'增进民生福祉（三大定位）', rel:'是', v:'立党为公执政为民的本质要求、社会主义生产的根本目的、全面建设社会主义现代化国家的应有之义', hat:'三定位', grp:'c11_soc' },
+  { id:'c11_04', ch:'c11', k:'现代化建设的出发点和落脚点', rel:'是', v:'实现人民对美好生活的向往，让人民生活越过越好', hat:'出发点落脚点', grp:'hat_start' },
+  { id:'c11_05', ch:'c11', k:'保障和改善民生的重要前提 / 重中之重 / 重要方针', rel:'分别是', v:'前提=正确把握民生和发展关系；重中之重=解决群众最关心最直接最现实利益问题；方针=坚持尽力而为、量力而行', hat:'前提/重中之重/方针', grp:'hat_heavy', star:true },
+  { id:'c11_06', ch:'c11', k:'收入分配', rel:'是', v:'民生之源，是改善民生、实现发展成果由人民共享最重要最直接的方式', hat:'民生之源', grp:'c11_soc', star:true },
+  { id:'c11_07', ch:'c11', k:'分配制度', rel:'是', v:'促进共同富裕的基础性制度', hat:'基础性制度', grp:'c11_soc' },
+  { id:'c11_08', ch:'c11', k:'就业', rel:'是', v:'最基本的民生', hat:'最基本民生', grp:'c11_soc', star:true },
+  { id:'c11_09', ch:'c11', k:'中国特色社会保障体系的根本出发点和落脚点', rel:'是', v:'增进民生福祉、促进社会公平', hat:'出发点落脚点', grp:'hat_start' },
+  { id:'c11_10', ch:'c11', k:'健全和完善社会保障体系', rel:'是', v:'新时代加强社会建设的重要着力点', hat:'重要着力点', grp:'c11_soc' },
+  { id:'c11_11', ch:'c11', k:'人民健康（四大定位）', rel:'是', v:'社会文明进步的基础、民族昌盛和国家富强的重要标志、促进人的全面发展的必然要求、社会主义现代化的重要标志', hat:'重要标志', grp:'c11_soc' },
+  { id:'c11_12', ch:'c11', k:'社会治理体系', rel:'是', v:'进行社会治理的基础，提高社会治理效能的保障', hat:'基础/保障', grp:'c11_gov' },
+  { id:'c11_13', ch:'c11', k:'社会治理的理念（共建共治共享）', rel:'：', v:'共建是基础；共治是关键；共享是目标', hat:'基础/关键/目标', grp:'c11_gov', star:true },
+  { id:'c11_14', ch:'c11', k:'基层治理与城乡社区', rel:'：', v:'基层治理是国家治理的基石；城乡社区是社会治理最基本的单元', hat:'基石/最基本单元', grp:'c11_gov', star:true },
+
+  // ===== c12 第十二章 生态文明 =====
+  { id:'c12_01', ch:'c12', k:'生态环境问题', rel:'归根到底是', v:'经济发展方式和生活方式问题', hat:'根源', grp:'c12_eco', star:true },
+  { id:'c12_02', ch:'c12', k:'绿水青山就是金山银山', rel:'是', v:'重要的发展理念，也是推进现代化建设的重大原则', hat:'理念/重大原则', grp:'c12_eco' },
+  { id:'c12_03', ch:'c12', k:'生态文明建设的三条红线', rel:'是', v:'生态保护红线、环境质量底线、资源利用上线', hat:'三条红线', grp:'c12_eco', star:true },
+  { id:'c12_04', ch:'c12', k:'解决生态环境问题的治本之策', rel:'是', v:'绿色低碳发展', hat:'治本之策', grp:'hat_zhiben', star:true },
+  { id:'c12_05', ch:'c12', k:'生态文明建设的重中之重', rel:'是', v:'制度建设', hat:'重中之重', grp:'hat_heavy', star:true },
+
+  // ===== c13 第十三章 国家安全 =====
+  { id:'c13_01', ch:'c13', k:'国家安全与社会稳定', rel:'：', v:'国家安全是民族复兴的根基（中国式现代化行稳致远的重要基础，是头等大事）；社会稳定是国家强盛的前提', hat:'根基/头等大事', grp:'hat_heavy', star:true },
+  { id:'c13_02', ch:'c13', k:'总体国家安全观', rel:'是', v:'新时代国家安全工作的基本遵循', hat:'基本遵循', grp:'c13_sec' },
+  { id:'c13_03', ch:'c13', k:'“十个坚持”中，坚持党对国家安全工作的绝对领导', rel:'是', v:'“根”和“魂”', hat:'根和魂', grp:'hat_genhun', star:true },
+  { id:'c13_04', ch:'c13', k:'总体国家安全观的宗旨', rel:'是', v:'人民安全（居于中心地位）', hat:'宗旨', grp:'c13_five', star:true },
+  { id:'c13_05', ch:'c13', k:'总体国家安全观的根本', rel:'是', v:'政治安全（最根本需求、生存发展基础条件、维护人民安全和国家利益根本保证）', hat:'根本', grp:'c13_five', star:true },
+  { id:'c13_06', ch:'c13', k:'总体国家安全观的基础', rel:'是', v:'经济安全', hat:'基础', grp:'c13_five' },
+  { id:'c13_07', ch:'c13', k:'总体国家安全观的保障', rel:'是', v:'军事、科技、文化、社会安全', hat:'保障', grp:'c13_five' },
+  { id:'c13_08', ch:'c13', k:'总体国家安全观的依托', rel:'是', v:'国际安全', hat:'依托', grp:'c13_five' },
+  { id:'c13_09', ch:'c13', k:'国家利益至上', rel:'是', v:'实现政治安全和人民安全的要求和原则', hat:'要求和原则', grp:'c13_sec' },
+  { id:'c13_10', ch:'c13', k:'牢牢守住安全发展这条底线', rel:'是', v:'构建新发展格局的重要前提和保障', hat:'重要前提保障', grp:'c13_sec' },
+  { id:'c13_11', ch:'c13', k:'应对各领域安全风险挑战的首要任务', rel:'是', v:'维护政治安全', hat:'首要任务', grp:'hat_shouyao', star:true },
+  { id:'c13_12', ch:'c13', k:'构建统筹各领域安全的新安全格局的主阵地、主战场', rel:'是', v:'维护重点领域国家安全', hat:'主阵地主战场', grp:'c13_sec' },
+  { id:'c13_13', ch:'c13', k:'国土安全', rel:'是', v:'立国之基', hat:'立国之基', grp:'hat_genhun' },
+
+  // ===== c14 第十四章 强军国防 =====
+  { id:'c14_01', ch:'c14', k:'新时代的强军目标', rel:'是', v:'建设一支听党指挥、能打胜仗、作风优良的人民军队，把人民军队建设成为世界一流军队', hat:'强军目标', grp:'c14_mil', star:true },
+  { id:'c14_02', ch:'c14', k:'强军目标三要素（也是着力点）', rel:'：', v:'听党指挥=灵魂(政治方向)；能打胜仗=核心(根本职能/指向)；作风优良=保证(性质宗旨本色)', hat:'灵魂/核心/保证', grp:'c14_mil', star:true },
+  { id:'c14_03', ch:'c14', k:'坚持党对人民军队的绝对领导', rel:'是', v:'马克思主义建党建军的一条基本原则，是建军之本、强军之魂', hat:'建军之本强军之魂', grp:'hat_genhun', star:true },
+  { id:'c14_04', ch:'c14', k:'军委主席负责制', rel:'是', v:'坚持党对人民军队绝对领导的根本制度和根本实现形式', hat:'根本制度', grp:'c14_mil' },
+  { id:'c14_05', ch:'c14', k:'政治建军', rel:'是', v:'人民军队的立军之本', hat:'立军之本', grp:'hat_genhun', star:true },
+
+  // ===== c15 第十五章 一国两制与祖国完全统一 =====
+  { id:'c15_01', ch:'c15', k:'“一国两制”的根本宗旨', rel:'是', v:'维护国家主权、安全、发展利益，保持香港、澳门长期繁荣稳定', hat:'根本宗旨', grp:'c15_hk', star:true },
+  { id:'c15_02', ch:'c15', k:'维护国家主权、安全、发展利益', rel:'是', v:'“一国两制”方针的最高原则', hat:'最高原则', grp:'c15_hk', star:true },
+  { id:'c15_03', ch:'c15', k:'“爱国者治港”“爱国者治澳”', rel:'是', v:'事关港澳长期繁荣稳定的根本原则，保证港澳长治久安的必然要求', hat:'根本原则', grp:'c15_hk' },
+  { id:'c15_04', ch:'c15', k:'“一国两制”的提出', rel:'首先是为了', v:'实现和维护国家统一', hat:'初衷', grp:'c15_hk' },
+  { id:'c15_05', ch:'c15', k:'坚持党中央对对台工作的集中统一领导', rel:'是', v:'祖国统一的根本保证', hat:'根本保证', grp:'c15_tw' },
+  { id:'c15_06', ch:'c15', k:'坚持在中华民族伟大复兴进程中推进祖国统一', rel:'是', v:'祖国统一的历史方位', hat:'历史方位', grp:'c15_tw' },
+  { id:'c15_07', ch:'c15', k:'坚持在祖国大陆发展进步基础上解决台湾问题', rel:'是', v:'祖国统一的战略思路', hat:'战略思路', grp:'c15_tw' },
+  { id:'c15_08', ch:'c15', k:'坚持“和平统一、一国两制”基本方针', rel:'是', v:'祖国统一的大政方针，也是实现两岸统一的最佳方式', hat:'大政方针/最佳方式', grp:'c15_tw', star:true },
+  { id:'c15_09', ch:'c15', k:'坚持一个中国原则和“九二共识”', rel:'是', v:'祖国统一的政治基础', hat:'政治基础', grp:'c15_tw', star:true },
+  { id:'c15_10', ch:'c15', k:'坚持推动两岸关系和平发展、融合发展', rel:'是', v:'祖国统一的实践途径', hat:'实践途径', grp:'c15_tw' },
+  { id:'c15_11', ch:'c15', k:'坚持团结台湾同胞、争取台湾民心', rel:'是', v:'祖国统一的根本动力', hat:'根本动力', grp:'c15_tw' },
+  { id:'c15_12', ch:'c15', k:'坚持粉碎“台独”分裂图谋', rel:'是', v:'祖国统一的必然要求', hat:'必然要求', grp:'c15_tw' },
+  { id:'c15_13', ch:'c15', k:'坚持反对外部势力干涉', rel:'是', v:'祖国统一的外部条件', hat:'外部条件', grp:'c15_tw' },
+  { id:'c15_14', ch:'c15', k:'坚持决不承诺放弃使用武力', rel:'是', v:'祖国统一的战略支撑', hat:'战略支撑', grp:'c15_tw', star:true },
+
+  // ===== c16 第十六章 大国外交 =====
+  { id:'c16_01', ch:'c16', k:'中国特色大国外交的主线', rel:'是', v:'服务民族复兴、促进人类进步', hat:'主线', grp:'hat_mainline', star:true },
+  { id:'c16_02', ch:'c16', k:'坚持走和平发展道路', rel:'是', v:'根据时代发展潮流和我国根本利益作出的战略抉择，是新时代中国外交的基本原则', hat:'基本原则', grp:'c16_dip' },
+  { id:'c16_03', ch:'c16', k:'推动构建新型国际关系的原则', rel:'是', v:'相互尊重、公平正义、合作共赢', hat:'新型国际关系', grp:'c16_dip' },
+  { id:'c16_04', ch:'c16', k:'我国的大国关系格局', rel:'是', v:'和平共处、总体稳定、均衡发展', hat:'大国关系', grp:'c16_dip' },
+  { id:'c16_05', ch:'c16', k:'我国的周边外交方针', rel:'是', v:'亲诚惠容和与邻为善、以邻为伴', hat:'周边外交', grp:'c16_dip' },
+  { id:'c16_06', ch:'c16', k:'我国对外工作的出发点和落脚点（🚨全书唯一特例！）', rel:'是', v:'维护国家主权、安全、发展利益', hat:'唯一特例', grp:'hat_start', star:true },
+  { id:'c16_07', ch:'c16', k:'推动构建人类命运共同体的重要依托', rel:'是', v:'发展、安全、文明三大倡议', hat:'重要依托', grp:'c16_dip', star:true },
+  { id:'c16_08', ch:'c16', k:'共建“一带一路”', rel:'是', v:'中国与世界实现开放共赢路径的顶层设计，推动构建人类命运共同体的实践平台', hat:'顶层设计/实践平台', grp:'c16_dip', star:true },
+
+  // ===== c17 第十七章 全面从严治党与自我革命 =====
+  { id:'c17_01', ch:'c17', k:'全面建设社会主义现代化国家、推进民族复兴的关键', rel:'在于', v:'关键在党，关键在全面从严治党', hat:'关键在党', grp:'c17_pty' },
+  { id:'c17_02', ch:'c17', k:'党要管党、从严治党', rel:'是', v:'党的建设的一贯要求和根本方针', hat:'根本方针', grp:'c17_pty' },
+  { id:'c17_03', ch:'c17', k:'全面从严治党', rel:'是', v:'党永葆生机活力、走好新的赶考之路的必由之路，新时代党的建设的鲜明主题', hat:'必由之路/鲜明主题', grp:'hat_road', star:true },
+  { id:'c17_04', ch:'c17', k:'全面从严治党“四要素”（核、基、关、要）', rel:'：', v:'核心是加强党的领导；基础在全面；关键在严；要害在治', hat:'核基关要', grp:'c17_pty', star:true },
+  { id:'c17_05', ch:'c17', k:'党的政治建设', rel:'是', v:'党的根本性建设（新时代摆在首位）', hat:'根本性建设/首位', grp:'c17_pty', star:true },
+  { id:'c17_06', ch:'c17', k:'旗帜鲜明讲政治', rel:'是', v:'我们党作为马克思主义政党的根本要求', hat:'根本要求', grp:'c17_pty' },
+  { id:'c17_07', ch:'c17', k:'党的政治建设的首要任务', rel:'是', v:'保证全党服从中央，维护党中央权威和集中统一领导', hat:'首要任务', grp:'hat_shouyao', star:true },
+  { id:'c17_08', ch:'c17', k:'党内政治生活的首要任务（加强思想教育和理论武装）', rel:'是', v:'加强思想教育和理论武装（也是保证全党步调一致的前提）', hat:'首要任务', grp:'hat_shouyao', star:true },
+  { id:'c17_09', ch:'c17', k:'作风问题的核心', rel:'是', v:'党同人民群众的关系问题', hat:'核心', grp:'c17_pty', star:true },
+  { id:'c17_10', ch:'c17', k:'加强纪律建设', rel:'是', v:'全面从严治党的治本之策', hat:'治本之策', grp:'hat_zhiben', star:true },
+  { id:'c17_11', ch:'c17', k:'深化党的建设制度改革的四大定位', rel:'：', v:'科学指引=新思想；根本原则=坚持党的全面领导；重要目标=提高领导水平和长期执政能力；着力点=调动全党抓改革促发展积极性主动性创造性', hat:'四定位', grp:'c17_pty' },
+  { id:'c17_12', ch:'c17', k:'反腐败与标本兼治、反腐倡廉核心', rel:'：', v:'反腐败=最彻底的自我革命、全面从严治党“必答题”；标本兼治=鲜明特征；反腐倡廉核心=制度制约和监督权力', hat:'反腐败', grp:'c17_pty', star:true },
+  { id:'c17_13', ch:'c17', k:'跳出历史周期率的“两个答案”', rel:'分别是', v:'第一个答案=让人民来监督政府；第二个答案=党的自我革命', hat:'两个答案', grp:'c17_pty', star:true },
+  { id:'c17_14', ch:'c17', k:'勇于自我革命', rel:'是', v:'中国共产党区别于其他政党的显著标志，也是我们党最大的优势、最鲜明的品格', hat:'区别其他政党', grp:'hat_diff', star:true },
+  { id:'c17_15', ch:'c17', k:'党的自我革命 · 根本保证', rel:'是', v:'坚持党中央集中统一领导', hat:'根本保证', grp:'c17_rev' },
+  { id:'c17_16', ch:'c17', k:'党的自我革命 · 根本目的', rel:'是', v:'引领伟大社会革命', hat:'根本目的', grp:'c17_rev' },
+  { id:'c17_17', ch:'c17', k:'党的自我革命 · 根本遵循', rel:'是', v:'新时代中国特色社会主义思想', hat:'根本遵循', grp:'c17_rev' },
+  { id:'c17_18', ch:'c17', k:'党的自我革命 · 战略目标', rel:'是', v:'跳出历史周期率', hat:'战略目标', grp:'c17_rev' },
+  { id:'c17_19', ch:'c17', k:'党的自我革命 · 主攻方向', rel:'是', v:'解决大党独有难题', hat:'主攻方向', grp:'c17_rev', star:true },
+  { id:'c17_20', ch:'c17', k:'党的自我革命 · 有效途径', rel:'是', v:'健全全面从严治党体系', hat:'有效途径', grp:'c17_rev' },
+  { id:'c17_21', ch:'c17', k:'党的自我革命 · 重要着力点', rel:'是', v:'锻造坚强组织、建设过硬队伍', hat:'重要着力点', grp:'c17_rev' },
+  { id:'c17_22', ch:'c17', k:'党的自我革命 · 重要抓手', rel:'是', v:'正风肃纪反腐', hat:'重要抓手', grp:'c17_rev' },
+  { id:'c17_23', ch:'c17', k:'党的自我革命 · 强大动力', rel:'是', v:'自我监督和人民监督相结合', hat:'强大动力', grp:'c17_rev' }
+];
+
+// ===== TAB 2 DATA: 5 IRON LAWS =====
+const IRON_LAWS = [
+  {
+    badge: '铁律 ① · 横跨 10 章通杀',
+    color: '#c83e37',
+    bg: 'var(--w1-bg)',
+    rule: '看到「根本保证 / 最本质特征 / 最大优势 / 最高原则」➔ 95% 选【党的领导 / 党中央集中统一领导】',
+    hits: [
+      '中特最本质特征 & 最大优势', '民族复兴根本保证', '进一步深化改革推进中国式现代化根本保证',
+      '人才工作根本保证', '人民当家作主和依法治国根本保证', '统战工作最鲜明特征/核心根本',
+      '社会主义法治最根本保证', '国安工作的“根”和“魂”', '建军之本强军之魂',
+      '祖国统一根本保证', '党的自我革命根本保证', '党的领导最高原则=党中央集中统一领导'
+    ],
+    trap: '🚨 仅有的 3 个例外要记死：①【政治安全】是维护人民安全和国家利益的根本保证；②【维护国家主权、安全、发展利益】是“一国两制”方针的最高原则；③【实现高水平的自立自强】是构建新发展格局最本质的特征！'
+  },
+  {
+    badge: '铁律 ② · 人民中心通杀',
+    color: '#d97706',
+    bg: 'var(--w2-bg)',
+    rule: '看到「出发点和落脚点 / 最终目的 / 根本目的 / 根本立场」➔ 几乎全是【人民利益 / 民生福祉 / 美好生活】',
+    hits: [
+      '改革开放出发点落脚点=维护人民利益、过上好日子',
+      '进一步深化改革出发点落脚点=公平正义、增进人民福祉',
+      '全过程人民民主出发点落脚点=最广大人民根本利益',
+      '现代化建设出发点落脚点=人民对美好生活的向往',
+      '社保体系出发点落脚点=增进民生福祉、促进社会公平',
+      '高质量发展最终目的=人民幸福安康',
+      '社会主义生产根本目的=增进民生福祉'
+    ],
+    trap: '🚨 全书唯一反常识特例（考场超级爱挖坑）：第16章【我国对外工作的出发点和落脚点】= 维护国家主权、安全、发展利益！（对外讲国家利益，对内讲人民福祉！）'
+  },
+  {
+    badge: '铁律 ③ · 制度建设归位律',
+    color: '#2563eb',
+    bg: 'var(--w3-bg)',
+    rule: '看到改革「主线」、生态「重中之重」、反腐「核心」➔ 全指向【制度 / 制度建设】',
+    hits: [
+      '全面深化改革 & 进一步全面深化改革主线 = 制度建设',
+      '生态文明建设的重中之重 = 制度建设',
+      '反腐倡廉的核心 = 制度制约和监督权力',
+      '全面依法治国根本制度基础/保障 = 中国特色社会主义制度',
+      '促进共同富裕的基础性制度 = 分配制度'
+    ],
+    trap: '⚠️ 注意区分主线：改革主线=制度建设；高质量发展主线=深化供给侧结构性改革；大国外交主线=服务民族复兴、促进人类进步。'
+  },
+  {
+    badge: '铁律 ④ · “第一”与“科教才”对仗律',
+    color: '#059669',
+    bg: 'var(--w4-bg)',
+    rule: '现代化「教本、科关、才基」；三个第一「科生、才资、创动」',
+    hits: [
+      '教育 = 根本（教育强国根本任务：立德树人）',
+      '科技 = 关键 = 第一生产力（基础研究=创新源头）',
+      '人才 = 基础 = 第一资源',
+      '创新 = 第一动力（引领发展的第一动力）',
+      '教育科技人才合体 = 中国式现代化的基础性、战略性支撑'
+    ],
+    trap: '⚠️ 额外 1 个“第一位”：第10章做好新闻舆论工作的【第一位要求】= 坚持正确的政治方向（根本原则=党性原则）。'
+  },
+  {
+    badge: '铁律 ⑤ · 三大历史节点防串律',
+    color: '#7c3aed',
+    bg: 'var(--w5-bg)',
+    rule: '「十一届三中全会」开新时期；「十八大」开新时代；「十九大」正式提“新时代”',
+    hits: [
+      '十一届三中全会 ➔ 开启改革开放和社会主义现代化建设【新时期】',
+      '党的十八大 ➔ 开启中国特色社会主义【新时代】',
+      '党的十九大 ➔ 【正式提出】“中国特色社会主义进入新时代”说法'
+    ],
+    trap: '🚨 单选题经典陷阱：问“开启新时代”选【十八大】，问“正式提出新时代说法”选【十九大】，问“开启改革开放新时期”选【十一届三中全会】！'
+  }
+];
+
+// ===== TAB 2 DATA: 10 CONFUSABLE HAT PK GROUPS =====
+const PK_GROUPS = [
+  {
+    title: '① 「区别于……的显著标志 / 根本特征」（全书仅 5 处！）',
+    tag: '必考高频',
+    rows: [
+      ['中国式现代化 区别于西方现代化的显著标志', '全体人民共同富裕'],
+      ['中国共产党 区别于其他政党的显著标志（之1）', '人民立场'],
+      ['中国共产党 区别于其他政党的显著标志（之2）', '勇于自我革命'],
+      ['我们 区别于其他国家和民族的根本特征 ⭐原稿标黄', '中华优秀传统文化'],
+      ['当代中国哲学社会科学 区别于其他哲社的根本标志', '坚持以马克思主义为指导']
+    ]
+  },
+  {
+    title: '② 「首要任务」7 兄弟大集合（最易选串！）',
+    tag: '极易混淆',
+    rows: [
+      ['全面建设社会主义现代化国家 首要任务', '高质量发展'],
+      ['改革开放的鲜明特征和 首要任务', '解放和发展社会生产力'],
+      ['城镇化的 首要任务', '促进有能力常住人口有序实现市民化'],
+      ['建设社会主义法治国家的 首要任务', '全面贯彻实施宪法'],
+      ['应对各领域安全风险挑战的 首要任务', '维护政治安全'],
+      ['党的政治建设的 首要任务', '保证全党服从中央，维护党中央权威和集中统一领导'],
+      ['党内政治生活的 首要任务', '加强思想教育和理论武装']
+    ]
+  },
+  {
+    title: '③ 「主线」3 兄弟 & 「治本之策」2 兄弟',
+    tag: '对比秒杀',
+    rows: [
+      ['全面深化改革 / 进一步全面深化改革 主线', '制度建设'],
+      ['推动高质量发展 主线', '深化供给侧结构性改革'],
+      ['中国特色大国外交 主线', '服务民族复兴、促进人类进步'],
+      ['解决生态环境问题的 治本之策', '绿色低碳发展'],
+      ['全面从严治党的 治本之策', '加强纪律建设']
+    ]
+  },
+  {
+    title: '④ 「生命线」3 兄弟',
+    tag: '三选一坑',
+    rows: [
+      ['国家的生命线、人民的幸福线', '党的基本路线'],
+      ['我国各族人民的生命线', '民族团结（其本=中华民族共同体意识）'],
+      ['党的生命线和根本工作路线', '群众路线']
+    ]
+  },
+  {
+    title: '⑤ 「重中之重 / 头等大事 / 底线任务 / 中心任务」',
+    tag: '权重词PK',
+    rows: [
+      ['保障和改善民生的 重中之重', '解决人民群众最关心最直接最现实的利益问题'],
+      ['生态文明建设的 重中之重', '制度建设'],
+      ['建设农业强国的 头等大事', '保障粮食和重要农产品稳定安全供给'],
+      ['国家安全定位（重大战略问题）', '头等大事'],
+      ['全面推进乡村振兴的 底线任务', '巩固拓展脱贫攻坚成果'],
+      ['“三农”工作的 中心任务', '增加农民收入']
+    ]
+  },
+  {
+    title: '⑥ 「必由之路」4 兄弟 vs 「唯一正确道路」',
+    tag: '道路类PK',
+    rows: [
+      ['强国建设、民族复兴的 唯一正确道路', '中国式现代化'],
+      ['中国人民创造历史伟业的 必由之路', '团结奋斗'],
+      ['国家繁荣发展的 必由之路', '开放'],
+      ['推动高质量发展的 必由之路', '加快实现高水平科技自立自强'],
+      ['党永葆生机活力、走好新赶考之路的 必由之路', '全面从严治党']
+    ]
+  },
+  {
+    title: '⑦ 「各类动力」6 兄弟（第一 / 根本 / 强大）',
+    tag: '动力类PK',
+    rows: [
+      ['引领发展的 第一动力', '创新'],
+      ['新时代坚持和发展中国特色社会主义的 根本动力', '全面深化改革开放'],
+      ['推动高质量发展的 根本动力', '改革创新'],
+      ['经济社会发展的 强大动力（vs发展关键/稳定前提）', '改革'],
+      ['祖国统一的 根本动力', '团结台湾同胞、争取台湾民心'],
+      ['党的自我革命的 强大动力', '自我监督和人民监督相结合']
+    ]
+  },
+  {
+    title: '⑧ 「根与魂 / 立X之本 / 之基 / 根基」',
+    tag: '根基类PK',
+    rows: [
+      ['理论创新 魂脉 / 根脉', '魂=马克思主义；根=中华优秀传统文化'],
+      ['国家安全工作的 “根”和“魂”', '坚持党对国家安全工作的绝对领导'],
+      ['建军之本、强军之魂', '党对人民军队的绝对领导'],
+      ['人民军队的 立军之本', '政治建军'],
+      ['立国之基 / 现代化强国根基 / 民族复兴根基', '国土安全 / 农业强国 / 国家安全'],
+      ['人民幸福之基 / 民生之源 / 最基本民生', '民生 / 收入分配 / 就业'],
+      ['党的安身立命之本 / 民族团结之本', '人民群众 / 中华民族共同体意识']
+    ]
+  },
+  {
+    title: '⑨ 「关键 / 根本问题 / 总抓手 / 核心」',
+    tag: '中枢词PK',
+    rows: [
+      ['构建高水平社会主义市场经济体制 关键', '处理好政府和市场的关系'],
+      ['统战工作的 关键', '坚持求同存异'],
+      ['建设社会主义文化强国的 关键', '坚定中国特色社会主义文化自信'],
+      ['全面依法治国的 根本问题 / 总抓手', '党和法的关系 / 建设中国特色社会主义法治体系'],
+      ['作风问题的 核心 / 反腐倡廉的 核心', '党同人民群众的关系问题 / 制度制约和监督权力'],
+      ['全面从严治党的 核心', '加强党的领导（基础全面、关键严、要害治）']
+    ]
+  },
+  {
+    title: '⑩ 「鲜明标识 / 精神标识 / 鲜明特点 / 鲜明特征」',
+    tag: '标识类PK',
+    rows: [
+      ['中国式现代化的 鲜明标识 ⭐原稿标黄', '开放'],
+      ['党和中国人民最显著的 精神标识', '团结奋斗'],
+      ['中国式现代化的 鲜明特点', '尊重顺应保护自然，促进人与自然和谐共生'],
+      ['新时代推进反腐败斗争的 鲜明特征', '标本兼治'],
+      ['新时代经济社会发展的 鲜明主题', '高质量发展'],
+      ['新时代党的建设的 鲜明主题', '全面从严治党']
+    ]
+  }
+];
+
+// ===== TAB 2 DATA: 9 BIG BLOCK MNEMONIC CARDS =====
+const MNEMONICS = [
+  {
+    title: '① 六个必须坚持（6×3 精准对应）',
+    ch: '总论',
+    chant: '六项：<span>民自守，问系胸</span> ➔ 六帽：<span>立特品，要法局</span>（立场·特质·品格·要求·方法·格局）',
+    cols: 3,
+    rows: [
+      ['人民至上', '价值立场', '历史唯物主义群众史观'],
+      ['自信自立', '内在精神特质', '客观规律 + 主观能动性'],
+      ['守正创新', '理论品格', '变与不变、继承与发展'],
+      ['问题导向', '实践要求', '矛盾的普遍性和客观性'],
+      ['系统观念', '基本思想工作方法', '辩证唯物主义普遍联系'],
+      ['胸怀天下', '境界格局', '追求人类进步和解放的崇高理想']
+    ]
+  },
+  {
+    title: '② 中国式现代化 5 特征 + 11 领域帽子',
+    ch: '第2/5章',
+    chant: '5特征：<span>人富双和和</span>（人口大、共同富裕、双文明、人自然、和平）；11领域：<span>双保障(市/法)，支撑(科教才)，开放(鲜明标识)</span>',
+    cols: 2,
+    rows: [
+      ['重要保障（2个）', '高水平社会主义市场经济体制；法治'],
+      ['基础性战略性支撑', '教育、科技、人才'],
+      ['首要任务 / 重大任务', '高质量发展 / 在发展中保障和改善民生'],
+      ['鲜明标识 / 鲜明特点', '开放 ⭐标黄 / 人与自然和谐共生'],
+      ['本质特征 / 本质要求', '全体人民共同富裕 / 发展全过程人民民主'],
+      ['必然要求 / 重要基础', '城乡融合发展 / 国家安全（行稳致远）'],
+      ['重要组成 / 根本保证', '国防和军队现代化 / 党的领导']
+    ]
+  },
+  {
+    title: '③ 改革全套（三关系 + 统筹 + 进一步深化改革）',
+    ch: '第5章',
+    chant: '改发稳：<span>动关前</span>；进一步改革5句：<span>主现、重牵经、出公福、线制度</span>；6原则：<span>党民守，制法系</span>',
+    cols: 2,
+    rows: [
+      ['改 / 发 / 稳', '改革=强大动力；发展=解决一切问题关键；稳定=前提'],
+      ['统筹 4 句', '总目标引领、制度主线、经济体制重点、重要关键突破口'],
+      ['进一步改革主题', '推进中国式现代化'],
+      ['重点 & 牵引', '深化经济体制改革 / 以经济体制改革为牵引'],
+      ['出发点落脚点', '促进社会公平正义、增进人民福祉'],
+      ['主线 & 6原则', '制度建设；党领导、人民中心、守正创新、制度主线、依法治国、系统观念']
+    ]
+  },
+  {
+    title: '④ 新发展理念(5) + 高质量发展(7) + 新质生产力(5)',
+    ch: '第6章',
+    chant: '新理念：<span>创动、协内、绿必美、开必路、享本质</span>；新质生产力：<span>内跃升、标全率、特创新、关质优、本先进</span>',
+    cols: 2,
+    rows: [
+      ['高质量发展 7 定位', '主线=供给侧；根本动力=改革创新；必由之路=科技自立自强；基点=新发展格局；必然=农业现代化；目的=人民幸福安康；着力点=新质生产力'],
+      ['新质 · 基本内涵', '劳动者、劳动资料、劳动对象及其优化组合的跃升'],
+      ['新质 · 核心标志', '全要素生产率大幅提升'],
+      ['新质 · 特 / 关 / 本', '特点=创新；关键=质优；本质=先进生产力'],
+      ['统一大市场 3 定位', '市场经济内在要求、新格局基础支撑、高质量发展重要保障'],
+      ['新格局主体/着力点/本质', '主体=国内大循环；发展经济着力点=实体经济；最本质=高水平自立自强']
+    ]
+  },
+  {
+    title: '⑤ 乡村振兴 & 农业强国 & 城镇化（11 句打包）',
+    ch: '第6章',
+    chant: '口诀：<span>目现代、针优先、要20字(产宜风治富)、保融合、切县域、底脱贫、心增收、头粮食、城落户</span>',
+    cols: 2,
+    rows: [
+      ['总目标 / 总方针', '农业农村现代化 / 坚持农业农村优先发展'],
+      ['总要求（20字）', '产业兴旺、生态宜居、乡风文明、治理有效、生活富裕'],
+      ['制度保障 / 切入点', '城乡融合发展体制机制和政策体系 / 县域'],
+      ['农业强国定位 / 重要任务', '社会主义现代化强国根基 / 全面推进乡村振兴'],
+      ['底线 / 中心 / 头等大事', '巩固拓展脱贫攻坚成果 / 增加农民收入 / 保障粮食和重要农产品供给'],
+      ['城镇化首要任务', '促进有能力常住人口有序实现市民化']
+    ]
+  },
+  {
+    title: '⑥ 教育科技人才 & 教育强国',
+    ch: '第7章',
+    chant: '现代化：<span>教本、科关、才基</span>；三第一：<span>科生、才资、创动</span>；人才3柱：<span>党保证、改保障、境条件</span>',
+    cols: 2,
+    rows: [
+      ['教育强国 · 任/目', '根本任务=立德树人；根本目标=为党育人、为国育才'],
+      ['教育强国 · 使/核/位', '使命=复兴中华民族；核心=支撑引领中国式现代化；基础性先导性全局性地位'],
+      ['科技 2 句', '基础研究=科技创新源头；国家战略科技力量=科技强国竞争着力点'],
+      ['人才工作 3 柱', '党全面领导=根本保证；体制机制改革=重要保障；识爱敬用环境=社会条件']
+    ]
+  },
+  {
+    title: '⑦ 国安观(5) + 强军(3) + 法治(3) + 社会治理(3)',
+    ch: '第9/11/13/14章',
+    chant: '国安：<span>宗民、本政、基经、保军科文社、托国际</span>；强军：<span>听魂、打核、风保</span>；法治：<span>国标政重社基</span>；治理：<span>建基治关享标</span>',
+    cols: 2,
+    rows: [
+      ['总体国家安全观 5 维', '宗旨=人民安全；根本=政治安全；基础=经济安全；保障=军科文社；依托=国际安全'],
+      ['强军目标 3 要素', '听党指挥=灵魂；能打胜仗=核心；作风优良=保证（目标：世界一流军队）'],
+      ['法治 3 体', '法治国家=目标；法治政府=重点；法治社会=基础'],
+      ['社会治理 3 共', '共建=基础；共治=关键；共享=目标（基层治理=基石；城乡社区=最基本单元）']
+    ]
+  },
+  {
+    title: '⑧ 解决台湾问题总体方略 10 条定位（超级易考！）',
+    ch: '第15章',
+    chant: '5+5对仗口诀：<span>党保、复兴位、大陆思、和一方针(最佳)、九二基；融合途、民心动、反独要、反外条、不弃武撑</span>',
+    cols: 2,
+    rows: [
+      ['1. 党中央集中统一领导', '统一的【根本保证】'],
+      ['2. 民族复兴进程中推进', '统一的【历史方位】'],
+      ['3. 祖国大陆发展进步基础上', '统一的【战略思路】'],
+      ['4. “和平统一、一国两制”', '统一的【大政方针】 & 实现两岸统一【最佳方式】'],
+      ['5. 一个中国原则和“九二共识”', '统一的【政治基础】'],
+      ['6. 两岸和平发展、融合发展', '统一的【实践途径】'],
+      ['7. 团结台湾同胞、争取台湾民心', '统一的【根本动力】'],
+      ['8. 粉碎“台独”分裂图谋', '统一的【必然要求】'],
+      ['9. 反对外部势力干涉', '统一的【外部条件】'],
+      ['10. 决不承诺放弃使用武力', '统一的【战略支撑】']
+    ]
+  },
+  {
+    title: '⑨ 全面从严治党 & 自我革命“九个以”',
+    ch: '第17章',
+    chant: '从严治党：<span>核党、基全、关严、要治</span>；自我革命9条：<span>党保、社目、思循、周标、难攻、体途、队着、腐抓、监动</span>',
+    cols: 2,
+    rows: [
+      ['1. 党中央集中统一领导', '自我革命【根本保证】'],
+      ['2. 引领伟大社会革命', '自我革命【根本目的】'],
+      ['3. 新时代中国特色社会主义思想', '自我革命【根本遵循】'],
+      ['4. 跳出历史周期率', '自我革命【战略目标】（1人民监督 / 2自我革命）'],
+      ['5. 解决大党独有难题', '自我革命【主攻方向】'],
+      ['6. 健全全面从严治党体系', '自我革命【有效途径】'],
+      ['7. 锻造坚强组织建设过硬队伍', '自我革命【重要着力点】'],
+      ['8. 正风肃纪反腐', '自我革命【重要抓手】'],
+      ['9. 自我监督和人民监督相结合', '自我革命【强大动力】']
+    ]
+  }
+];
+
+// ===== MOBILE APP STATE =====
+const STORE_KEY = 'xigai_mobile_state_v1';
+const st = {
+  known: {},
+  hard: {},
+  theme: 'light',
+  tab: 'map',
+  mapSub: 'radial', // 'radial' | 'acc'
+  mapMask: false,
+  lawSec: 'all',
+  lawMask: false,
+  clozeCh: 'all',
+  clozeSt: 'all',
+  clozeQ: '',
+  clozeMask: true,
+  clozeDir: 'v',
+  fcCh: 'all',
+  fcSt: 'todo',
+  fcDir: 'v',
+  fcIdx: 0,
+  fcFlipped: false,
+  accOpen: { c01: true },
+  drawerCh: null,
+  quiz: null
+};
+
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    if (s.known) st.known = s.known;
+    if (s.hard) st.hard = s.hard;
+    if (s.theme) st.theme = s.theme;
+  } catch(e) {}
+  document.documentElement.setAttribute('data-theme', st.theme);
+  document.getElementById('btn-dark').textContent = st.theme === 'dark' ? '☀️' : '🌙';
+}
+
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({ known: st.known, hard: st.hard, theme: st.theme }));
+  } catch(e) {}
+  updateHeaderStats();
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function getW(id) { return WINGS.find(w => w.id === id); }
+function getC(id) { return CHAPTERS.find(c => c.id === id); }
+function getChItems(id) { return ITEMS.filter(x => x.ch === id); }
+function clozeHtml(txt, masked) {
+  return `<span class="cloze${masked ? ' force-mask' : ''}" onclick="event.stopPropagation();this.classList.toggle('revealed')">${esc(txt)}</span>`;
+}
+
+function updateHeaderStats() {
+  const ok = Object.keys(st.known).filter(k => st.known[k]).length;
+  const hd = Object.keys(st.hard).filter(k => st.hard[k]).length;
+  document.getElementById('m-ok').textContent = ok;
+  document.getElementById('m-all').textContent = ITEMS.length;
+  document.getElementById('m-hard').textContent = hd;
+  document.getElementById('m-prog').style.width = Math.round((ok / ITEMS.length) * 100) + '%';
+}
+
+function markKnown(id) {
+  st.known[id] = !st.known[id];
+  if (st.known[id]) delete st.hard[id];
+  save();
+  refreshAll();
+}
+function markHard(id) {
+  st.hard[id] = !st.hard[id];
+  if (st.hard[id]) delete st.known[id];
+  save();
+  refreshAll();
+}
+
+function refreshAll() {
+  updateHeaderStats();
+  if (st.tab === 'map') {
+    if (st.mapSub === 'radial') { renderRadial(); renderWingStrip(); }
+    else renderAccordion();
+    if (st.drawerCh) renderChapterDrawer(st.drawerCh);
+  } else if (st.tab === 'laws') {
+    renderLaws();
+  } else if (st.tab === 'cloze') {
+    renderCloze();
+  } else if (st.tab === 'flash') {
+    renderFlash();
+  } else if (st.tab === 'quiz') {
+    renderQuiz();
+  }
+  updateFab();
+}
+
+function updateFab() {
+  const fab = document.getElementById('fab-mask');
+  if (st.tab === 'laws') {
+    fab.classList.add('show');
+    fab.classList.toggle('on', st.lawMask);
+    fab.textContent = st.lawMask ? '🙈 遮答案：开' : '👁️ 遮答案：关';
+  } else if (st.tab === 'cloze') {
+    fab.classList.add('show');
+    fab.classList.toggle('on', st.clozeMask);
+    fab.textContent = st.clozeMask ? '🙈 挖空：开' : '👁️ 挖空：关';
+  } else {
+    fab.classList.remove('show');
+  }
+}
+
+document.getElementById('fab-mask').onclick = () => {
+  if (st.tab === 'laws') { st.lawMask = !st.lawMask; renderLaws(); }
+  else if (st.tab === 'cloze') { st.clozeMask = !st.clozeMask; renderCloze(); }
+  updateFab();
+};
+
+// ===== BOTTOM TAB NAVIGATION =====
+document.querySelectorAll('.m-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    st.tab = btn.dataset.t;
+    document.querySelectorAll('.m-tab').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.m-panel').forEach(p => p.classList.toggle('active', p.id === 'p-' + st.tab));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    refreshAll();
+  });
+});
+
+// ===== TAB 1: TOUCH RADIAL MIND MAP =====
+let vb = { x: -690, y: -540, w: 1380, h: 1080 };
+function applyVB() {
+  document.getElementById('m-svg').setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+}
+
+function initTouchRadial() {
+  const el = document.getElementById('radial-touch');
+  let mode = null; // 'pan' | 'pinch'
+  let p0 = null, dist0 = 0, vb0 = null;
+
+  function touchDist(t1, t2) {
+    return Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
+  }
+
+  el.addEventListener('touchstart', e => {
+    if (e.target.closest('.zoom-fab')) return;
+    if (e.touches.length === 1) {
+      mode = 'pan';
+      p0 = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      vb0 = { ...vb };
+    } else if (e.touches.length === 2) {
+      mode = 'pinch';
+      dist0 = touchDist(e.touches[0], e.touches[1]);
+      vb0 = { ...vb };
+    }
+  }, { passive: true });
+
+  el.addEventListener('touchmove', e => {
+    if (!mode || !vb0) return;
+    if (e.touches.length === 1 && mode === 'pan') {
+      const rx = e.touches[0].clientX - p0.x;
+      const ry = e.touches[0].clientY - p0.y;
+      if (Math.hypot(rx, ry) < 5) return;
+      const rect = el.getBoundingClientRect();
+      const dx = rx * (vb0.w / rect.width);
+      const dy = ry * (vb0.h / rect.height);
+      vb.x = vb0.x - dx;
+      vb.y = vb0.y - dy;
+      applyVB();
+    } else if (e.touches.length === 2 && mode === 'pinch') {
+      e.preventDefault();
+      const d = touchDist(e.touches[0], e.touches[1]);
+      if (d > 10 && dist0 > 10) {
+        const scale = dist0 / d;
+        const nw = Math.max(460, Math.min(2200, vb0.w * scale));
+        const nh = Math.max(360, Math.min(1750, vb0.h * scale));
+        vb.x = vb0.x + (vb0.w - nw) / 2;
+        vb.y = vb0.y + (vb0.h - nh) / 2;
+        vb.w = nw; vb.h = nh;
+        applyVB();
+      }
+    }
+  }, { passive: false });
+
+  el.addEventListener('touchend', () => { mode = null; });
+
+  // Also support desktop mouse drag & wheel just in case user previews on PC
+  let mDrag = false, mStart = null;
+  el.addEventListener('mousedown', e => {
+    if (e.target.closest('.m-node') || e.target.closest('.zoom-fab')) return;
+    mDrag = true; mStart = { x: e.clientX, y: e.clientY };
+  });
+  window.addEventListener('mousemove', e => {
+    if (!mDrag) return;
+    const rect = el.getBoundingClientRect();
+    vb.x -= (e.clientX - mStart.x) * (vb.w / rect.width);
+    vb.y -= (e.clientY - mStart.y) * (vb.h / rect.height);
+    mStart = { x: e.clientX, y: e.clientY };
+    applyVB();
+  });
+  window.addEventListener('mouseup', () => { mDrag = false; });
+  el.addEventListener('wheel', e => {
+    e.preventDefault();
+    const f = e.deltaY > 0 ? 1.12 : 0.89;
+    const nw = Math.max(460, Math.min(2200, vb.w * f));
+    const nh = Math.max(360, Math.min(1750, vb.h * f));
+    vb.x += (vb.w - nw) / 2; vb.y += (vb.h - nh) / 2;
+    vb.w = nw; vb.h = nh; applyVB();
+  }, { passive: false });
+
+  document.getElementById('mz-in').onclick = () => {
+    const nw = Math.max(460, vb.w * 0.78), nh = Math.max(360, vb.h * 0.78);
+    vb.x += (vb.w - nw) / 2; vb.y += (vb.h - nh) / 2; vb.w = nw; vb.h = nh; applyVB();
+  };
+  document.getElementById('mz-out').onclick = () => {
+    const nw = Math.min(2200, vb.w * 1.24), nh = Math.min(1750, vb.h * 1.24);
+    vb.x += (vb.w - nw) / 2; vb.y += (vb.h - nh) / 2; vb.w = nw; vb.h = nh; applyVB();
+  };
+  document.getElementById('mz-reset').onclick = () => {
+    vb = { x: -690, y: -540, w: 1380, h: 1080 }; applyVB();
+  };
+}
+
+function renderRadial() {
+  const svg = document.getElementById('m-svg');
+  const dark = st.theme === 'dark';
+  const surf = dark ? '#162033' : '#ffffff';
+  const ink = dark ? '#f1f5f9' : '#1e293b';
+  const muted = dark ? '#94a3b8' : '#64748b';
+  const ring = dark ? '#2c3b55' : '#e4e2da';
+
+  const groups = WINGS.map(w => ({ wing: w, chs: CHAPTERS.filter(c => c.wing === w.id) }));
+  const gapWeight = 0.55;
+  const totalSlots = CHAPTERS.length + WINGS.length * gapWeight;
+  let cursor = -Math.PI / 2 - (Math.PI * 2 * (groups[0].chs.length / 2)) / totalSlots;
+
+  const wPos = {}, cPos = {};
+  const Rx1 = 225, Ry1 = 195, Rx2 = 555, Ry2 = 450;
+
+  groups.forEach(g => {
+    const angs = [];
+    g.chs.forEach((ch, idx) => {
+      const a = cursor + ((idx + 0.5) / totalSlots) * Math.PI * 2;
+      angs.push(a);
+      cPos[ch.id] = { x: Math.cos(a) * Rx2, y: Math.sin(a) * Ry2 };
+    });
+    const mid = (angs[0] + angs[angs.length - 1]) / 2;
+    wPos[g.wing.id] = { x: Math.cos(mid) * Rx1, y: Math.sin(mid) * Ry1 };
+    cursor += ((g.chs.length + gapWeight) / totalSlots) * Math.PI * 2;
+  });
+
+  let out = '';
+  out += `<ellipse cx="0" cy="0" rx="${Rx1}" ry="${Ry1}" fill="none" stroke="${ring}" stroke-dasharray="6 6" stroke-width="1.5"/>`;
+  out += `<ellipse cx="0" cy="0" rx="${Rx2}" ry="${Ry2}" fill="none" stroke="${ring}" stroke-dasharray="5 7" stroke-width="1.3"/>`;
+
+  WINGS.forEach(w => {
+    const wp = wPos[w.id];
+    out += `<path d="M 0 0 Q ${wp.x*0.5} ${wp.y*0.5} ${wp.x} ${wp.y}" fill="none" stroke="${w.color}" stroke-width="3.2" opacity="0.65"/>`;
+  });
+  CHAPTERS.forEach(ch => {
+    const w = getW(ch.wing), wp = wPos[w.id], cp = cPos[ch.id];
+    const cx1 = wp.x + (cp.x - wp.x) * 0.45, cy1 = wp.y + (cp.y - wp.y) * 0.25;
+    const cx2 = wp.x + (cp.x - wp.x) * 0.65, cy2 = cp.y;
+    out += `<path d="M ${wp.x} ${wp.y} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${cp.x} ${cp.y}" fill="none" stroke="${w.color}" stroke-width="2" opacity="0.48"/>`;
+  });
+
+  WINGS.forEach(w => {
+    const wp = wPos[w.id];
+    const wi = ITEMS.filter(x => getC(x.ch).wing === w.id);
+    const wk = wi.filter(x => st.known[x.id]).length;
+    out += `<g class="m-node" onclick="focusWing('${w.id}')">
+      <rect x="${wp.x-68}" y="${wp.y-26}" width="136" height="52" rx="15" fill="${w.color}" stroke="#fff" stroke-width="2.2"/>
+      <text x="${wp.x}" y="${wp.y-2}" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">${esc(w.name)}</text>
+      <text x="${wp.x}" y="${wp.y+17}" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="12" font-weight="600">${wk}/${wi.length}</text>
+    </g>`;
+  });
+
+  CHAPTERS.forEach(ch => {
+    const w = getW(ch.wing), cp = cPos[ch.id];
+    const list = getChItems(ch.id);
+    const kn = list.filter(x => st.known[x.id]).length;
+    const hd = list.filter(x => st.hard[x.id]).length;
+    const pw = 144, ph = 44;
+    const pct = list.length ? Math.round((kn / list.length) * (pw - 20)) : 0;
+    out += `<g class="m-node" onclick="openChapterDrawer('${ch.id}')">
+      <rect x="${cp.x-pw/2}" y="${cp.y-ph/2}" width="${pw}" height="${ph}" rx="12" fill="${surf}" stroke="${w.color}" stroke-width="2"/>
+      <text x="${cp.x}" y="${cp.y-4}" text-anchor="middle" fill="${ink}" font-size="13" font-weight="800">${ch.key?'★':''}${esc(ch.short)}</text>
+      <text x="${cp.x}" y="${cp.y+13}" text-anchor="middle" fill="${muted}" font-size="11" font-weight="600">${kn}/${list.length}${hd?' · 🔥'+hd:''}</text>
+      <rect x="${cp.x-pw/2+10}" y="${cp.y+ph/2-5}" width="${pw-20}" height="3" rx="1.5" fill="${ring}"/>
+      <rect x="${cp.x-pw/2+10}" y="${cp.y+ph/2-5}" width="${pct}" height="3" rx="1.5" fill="${w.color}"/>
+    </g>`;
+  });
+
+  out += `<g class="m-node" onclick="document.getElementById('mz-reset').click()">
+    <circle cx="0" cy="0" r="82" fill="#c83e37" stroke="#fff" stroke-width="4"/>
+    <text x="0" y="-12" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">中国式现代化</text>
+    <text x="0" y="12" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">&amp; 民族复兴</text>
+    <text x="0" y="32" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-size="11.5">点章节查考点</text>
+  </g>`;
+
+  svg.innerHTML = out;
+  applyVB();
+}
+
+function focusWing(wId) {
+  const chs = CHAPTERS.filter(c => c.wing === wId);
+  if (chs.length) openChapterDrawer(chs[0].id, wId);
+}
+
+function renderWingStrip() {
+  document.getElementById('wing-strip').innerHTML = WINGS.map(w => {
+    const chs = CHAPTERS.filter(c => c.wing === w.id);
+    return `<button class="wing-chip" style="border-color:${w.color};color:${w.color};" onclick="focusWing('${w.id}')">
+      ${esc(w.name)}<small>${chs.length}章</small>
+    </button>`;
+  }).join('');
+}
+
+function openChapterDrawer(chId, showWingTabs) {
+  st.drawerCh = chId;
+  renderChapterDrawer(chId);
+  document.getElementById('ch-drawer-mask').classList.add('open');
+}
+function closeChapterDrawer() {
+  st.drawerCh = null;
+  document.getElementById('ch-drawer-mask').classList.remove('open');
+}
+document.getElementById('ch-drawer-mask').addEventListener('click', e => {
+  if (e.target.id === 'ch-drawer-mask') closeChapterDrawer();
+});
+
+function renderChapterDrawer(chId) {
+  const ch = getC(chId);
+  const w = getW(ch.wing);
+  const sibs = CHAPTERS.filter(c => c.wing === ch.wing);
+  const list = getChItems(chId);
+  const body = document.getElementById('ch-drawer-body');
+  body.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+      <span class="m-badge" style="background:${w.bg};color:${w.color};margin:0;">${esc(w.name)}</span>
+      <div style="display:flex;gap:6px;">
+        <button class="pill ${st.mapMask?'active':''}" style="padding:4px 10px;font-size:12px;" onclick="toggleMapMask()">${st.mapMask?'🙈 挖空开':'👁️ 挖空关'}</button>
+        <button class="pill" style="padding:4px 10px;font-size:12px;" onclick="closeChapterDrawer()">关闭</button>
+      </div>
+    </div>
+    ${sibs.length > 1 ? `<div class="seg-bar" style="padding-bottom:8px;">
+      ${sibs.map(s => `<button class="pill ${s.id===chId?'active':''}" style="padding:5px 10px;font-size:12px;" onclick="openChapterDrawer('${s.id}')">${esc(s.short)}</button>`).join('')}
+    </div>` : ''}
+    <div style="font-size:16.5px;font-weight:800;margin-bottom:6px;">${esc(ch.title)}</div>
+    <div style="font-size:12.5px;color:var(--text-muted);background:var(--surface-alt);padding:8px 10px;border-radius:9px;margin-bottom:10px;border-left:3px solid ${w.color};">💡 ${esc(ch.note)}</div>
+    <div class="${st.mapMask?'masked':''}">
+      ${list.map((it, idx) => `
+        <div class="cloze-card ${st.known[it.id]?'is-known':''} ${st.hard[it.id]?'is-hard':''}" style="margin-bottom:8px;">
+          <div class="cloze-text" style="margin-bottom:8px;"><strong>${idx+1}. ${esc(it.k)}</strong>${esc(it.rel)}${clozeHtml(it.v, st.mapMask)}</div>
+          <div class="cloze-foot">
+            <button class="thumb-btn ${st.known[it.id]?'ok-on':''}" onclick="markKnown('${it.id}')">✅ 会了</button>
+            <button class="thumb-btn ${st.hard[it.id]?'hard-on':''}" onclick="markHard('${it.id}')">🔥 易忘</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>`;
+}
+
+function toggleMapMask() {
+  st.mapMask = !st.mapMask;
+  const b = document.getElementById('m-map-mask');
+  b.classList.toggle('active', st.mapMask);
+  b.textContent = `🙈 导图挖空：${st.mapMask ? '开' : '关'}`;
+  if (st.mapSub === 'acc') renderAccordion();
+  if (st.drawerCh) renderChapterDrawer(st.drawerCh);
+}
+
+function renderAccordion() {
+  const wrap = document.getElementById('m-acc-wrap');
+  wrap.innerHTML = `<div class="${st.mapMask?'masked':''}">` + WINGS.map(w => {
+    const chs = CHAPTERS.filter(c => c.wing === w.id);
+    return `
+      <div class="acc-wing">
+        <div class="acc-wing-head" style="background:${w.color};">
+          <span>${esc(w.name)}</span>
+          <span style="font-size:12px;opacity:0.9;">${esc(w.sub)}</span>
+        </div>
+        ${chs.map(ch => {
+          const list = getChItems(ch.id);
+          const open = !!st.accOpen[ch.id];
+          const kn = list.filter(x => st.known[x.id]).length;
+          return `
+            <div class="acc-ch">
+              <div class="acc-ch-head" onclick="toggleAcc('${ch.id}')">
+                <span>${open?'▾':'▸'} ${ch.key?'⭐ ':''}${esc(ch.short)}</span>
+                <span style="font-size:12px;color:${w.color};">${kn}/${list.length}</span>
+              </div>
+              ${open ? `<div class="acc-ch-body">
+                ${list.map((it, i) => `
+                  <div class="acc-leaf" style="border-left-color:${w.color}">
+                    <strong>${i+1}. ${esc(it.k)}</strong>${esc(it.rel)}${clozeHtml(it.v, st.mapMask)}
+                  </div>`).join('')}
+              </div>` : ''}
+            </div>`;
+        }).join('')}
+      </div>`;
+  }).join('') + `</div>`;
+}
+function toggleAcc(id) { st.accOpen[id] = !st.accOpen[id]; renderAccordion(); }
+
+document.getElementById('m-map-radial').onclick = function() {
+  st.mapSub = 'radial';
+  this.classList.add('active');
+  document.getElementById('m-map-acc').classList.remove('active');
+  document.getElementById('m-radial-wrap').style.display = 'block';
+  document.getElementById('m-acc-wrap').style.display = 'none';
+  renderRadial(); renderWingStrip();
+};
+document.getElementById('m-map-acc').onclick = function() {
+  st.mapSub = 'acc';
+  this.classList.add('active');
+  document.getElementById('m-map-radial').classList.remove('active');
+  document.getElementById('m-radial-wrap').style.display = 'none';
+  document.getElementById('m-acc-wrap').style.display = 'block';
+  renderAccordion();
+};
+document.getElementById('m-map-mask').onclick = toggleMapMask;
+
+// ===== TAB 2: LAWS / PK / MNEMONICS =====
+function renderLaws() {
+  const root = document.getElementById('m-laws-body');
+  const m = st.lawMask, sec = st.lawSec;
+  let html = '';
+
+  if (sec === 'all' || sec === 'iron') {
+    html += `<div style="font-weight:800;font-size:16px;margin:4px 0 10px;">🔥 5 大跨章通杀铁律</div>`;
+    html += IRON_LAWS.map(law => `
+      <div class="m-card">
+        <span class="m-badge" style="background:${law.bg};color:${law.color};">${esc(law.badge)}</span>
+        <div class="m-law-rule">${esc(law.rule)}</div>
+        <div class="m-chips">${law.hits.map(h => `<span class="m-chip">${esc(h)}</span>`).join('')}</div>
+        <div class="m-trap">${esc(law.trap)}</div>
+      </div>`).join('');
+  }
+  if (sec === 'all' || sec === 'pk') {
+    html += `<div style="font-weight:800;font-size:16px;margin:14px 0 10px;">⚔️ 10 组易混“帽子”大 PK</div>`;
+    html += `<div class="${m?'masked':''}">` + PK_GROUPS.map(g => `
+      <div class="m-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:14.8px;">${esc(g.title)}</strong>
+          <span class="tag">${esc(g.tag)}</span>
+        </div>
+        ${g.rows.map(r => `
+          <div class="pk-item">
+            <div class="pk-q">${esc(r[0])}</div>
+            <div class="pk-a">➔ ${clozeHtml(r[1], m)}</div>
+          </div>`).join('')}
+      </div>`).join('') + `</div>`;
+  }
+  if (sec === 'all' || sec === 'mnem') {
+    html += `<div style="font-weight:800;font-size:16px;margin:14px 0 10px;">🎵 9 大成套口诀卡</div>`;
+    html += `<div class="${m?'masked':''}">` + MNEMONICS.map(c => `
+      <div class="m-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:15px;">${esc(c.title)}</strong>
+          <span class="tag">${esc(c.ch)}</span>
+        </div>
+        <div class="chant-box">${c.chant}</div>
+        ${c.rows.map(r => c.cols === 3 ? `
+          <div class="mn-row">
+            <span class="mn-k">${esc(r[0])}</span>
+            ${clozeHtml(r[1], m)} &nbsp;|&nbsp; ${clozeHtml(r[2], m)}
+          </div>` : `
+          <div class="mn-row">
+            <span class="mn-k">${esc(r[0])}</span>
+            ${clozeHtml(r[1], m)}
+          </div>`).join('')}
+      </div>`).join('') + `</div>`;
+  }
+  root.innerHTML = html;
+}
+document.querySelectorAll('[data-lsec]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    st.lawSec = btn.dataset.lsec;
+    document.querySelectorAll('[data-lsec]').forEach(b => b.classList.toggle('active', b === btn));
+    renderLaws();
+  });
+});
+
+// ===== TAB 3: MOBILE CLOZE LIST =====
+function fillChapterSelect(selEl) {
+  let o = '<option value="all">全部章节（17章）</option>';
+  WINGS.forEach(w => {
+    o += `<optgroup label="${esc(w.name)}">`;
+    CHAPTERS.filter(c => c.wing === w.id).forEach(c => {
+      o += `<option value="${c.id}">${c.key?'★ ':''}${esc(c.short)}</option>`;
+    });
+    o += '</optgroup>';
+  });
+  selEl.innerHTML = o;
+}
+
+function filterList(ch, status, q) {
+  const kw = (q || '').trim().toLowerCase();
+  return ITEMS.filter(it => {
+    if (ch !== 'all' && it.ch !== ch) return false;
+    if (status === 'known' && !st.known[it.id]) return false;
+    if (status === 'hard' && !st.hard[it.id]) return false;
+    if (status === 'todo' && st.known[it.id]) return false;
+    if (kw && !(it.k.toLowerCase().includes(kw) || it.v.toLowerCase().includes(kw) || (it.hat||'').toLowerCase().includes(kw))) return false;
+    return true;
+  });
+}
+
+function renderCloze() {
+  const list = filterList(st.clozeCh, st.clozeSt, st.clozeQ);
+  const root = document.getElementById('m-cloze-body');
+  if (!list.length) {
+    root.innerHTML = `<div class="m-card" style="text-align:center;color:var(--text-muted);padding:30px;">当前筛选下没有考点哦，换个条件试试~</div>`;
+    return;
+  }
+  root.innerHTML = `
+    <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;">
+      共 <strong>${list.length}</strong> 条 · 点黑条揭晓答案 · 右下角可一键开关挖空
+    </div>
+    <div class="${st.clozeMask?'masked':''}">
+      ${list.map((it, idx) => {
+        const ch = getC(it.ch), w = getW(ch.wing);
+        const left = st.clozeDir === 'k' ? clozeHtml(it.k, st.clozeMask) : `<strong>${esc(it.k)}</strong>`;
+        const right = st.clozeDir === 'v' ? clozeHtml(it.v, st.clozeMask) : `<strong style="color:var(--accent)">${esc(it.v)}</strong>`;
+        return `
+          <div class="cloze-card ${st.known[it.id]?'is-known':''} ${st.hard[it.id]?'is-hard':''}">
+            <div class="cloze-meta">
+              <span class="tag" style="background:${w.bg};color:${w.color};">${esc(ch.short)}</span>
+              ${it.hat ? `<span class="tag"># ${esc(it.hat)}</span>` : ''}
+              ${it.star ? `<span class="tag" style="background:var(--warn-soft);color:var(--warn);">⭐高频</span>` : ''}
+            </div>
+            <div class="cloze-text">${idx+1}. ${left}${esc(it.rel)}${right}</div>
+            <div class="cloze-foot">
+              <button class="thumb-btn ${st.known[it.id]?'ok-on':''}" onclick="markKnown('${it.id}')">✅ 会了</button>
+              <button class="thumb-btn ${st.hard[it.id]?'hard-on':''}" onclick="markHard('${it.id}')">🔥 易忘</button>
+            </div>
+          </div>`;
+      }).join('')}
+    </div>`;
+}
+
+document.getElementById('f-ch').onchange = e => { st.clozeCh = e.target.value; renderCloze(); };
+document.getElementById('f-st').onchange = e => { st.clozeSt = e.target.value; renderCloze(); };
+document.getElementById('f-q').oninput = e => { st.clozeQ = e.target.value; renderCloze(); };
+document.getElementById('btn-dir').onclick = function() {
+  st.clozeDir = st.clozeDir === 'v' ? 'k' : 'v';
+  this.textContent = st.clozeDir === 'v' ? '🔄 遮结论' : '🔄 遮主体';
+  renderCloze();
+};
+
+// ===== TAB 4: SWIPEABLE FLASHCARDS =====
+function renderFlash() {
+  const deck = filterList(st.fcCh, st.fcSt, '');
+  const root = document.getElementById('m-flash-body');
+  if (!deck.length) {
+    root.innerHTML = `<div class="m-card" style="text-align:center;padding:34px 16px;">
+      <div style="font-size:34px;margin-bottom:8px;">🎉</div>
+      <strong>当前筛选的卡片已经全部刷完啦！</strong>
+      <div style="margin-top:12px;"><button class="pill active" onclick="st.fcSt='all';document.getElementById('fc-st').value='all';st.fcIdx=0;renderFlash();">切换为刷全部卡片</button></div>
+    </div>`;
+    return;
+  }
+  if (st.fcIdx >= deck.length) st.fcIdx = 0;
+  const it = deck[st.fcIdx];
+  const ch = getC(it.ch), w = getW(ch.wing);
+  const qTxt = st.fcDir === 'v' ? `${it.k}${it.rel}（ ？ ）` : `（ ？ ）${it.rel}${it.v}`;
+  const aTxt = st.fcDir === 'v' ? it.v : it.k;
+
+  root.innerHTML = `
+    <div class="fc-top-info">
+      <span>第 <strong>${st.fcIdx + 1}</strong> / ${deck.length} 张</span>
+      <span>👈 左滑易忘 · 点卡翻面 · 右滑会了 👉</span>
+    </div>
+    <div class="swipe-stage">
+      <div class="swipe-card" id="swipe-card">
+        <span class="swipe-stamp left" id="st-left">🔥 容易忘</span>
+        <span class="swipe-stamp right" id="st-right">✅ 记住了</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+          <span class="tag" style="background:${w.bg};color:${w.color};">${esc(ch.short)}</span>
+          ${it.hat ? `<span class="tag"># ${esc(it.hat)}</span>` : ''}
+          ${st.hard[it.id] ? `<span class="tag" style="background:var(--accent-soft);color:var(--accent);">🔥易忘</span>` : ''}
+        </div>
+        <div class="fc-q">${esc(qTxt)}</div>
+        ${st.fcFlipped ? `<div class="fc-a">${esc(aTxt)}</div>` : `<div style="font-size:13px;color:var(--text-muted);">👆 点击卡片揭晓答案</div>`}
+      </div>
+    </div>
+    <div class="fc-action-grid">
+      <button class="big-thumb hard" onclick="fcRate('${it.id}','hard')">🔥 容易忘（左滑）</button>
+      <button class="big-thumb ok" onclick="fcRate('${it.id}','known')">✅ 记住了（右滑）</button>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;">
+      <button class="pill" onclick="fcStep(-1)">← 上一张</button>
+      <button class="pill" onclick="st.fcFlipped=!st.fcFlipped;renderFlash()">👁️ 翻面</button>
+      <button class="pill" onclick="fcStep(1)">下一张 →</button>
+      <button class="pill" onclick="st.fcIdx=Math.floor(Math.random()*${deck.length});st.fcFlipped=false;renderFlash()">🔀 随机</button>
+    </div>`;
+
+  bindSwipeGesture(it.id);
+}
+
+function bindSwipeGesture(itemId) {
+  const card = document.getElementById('swipe-card');
+  if (!card) return;
+  const stL = document.getElementById('st-left');
+  const stR = document.getElementById('st-right');
+  let sx = 0, sy = 0, dx = 0, dragging = false, moved = false;
+
+  card.addEventListener('touchstart', e => {
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    dx = 0; dragging = true; moved = false;
+    card.classList.add('dragging');
+  }, { passive: true });
+
+  card.addEventListener('touchmove', e => {
+    if (!dragging) return;
+    const cx = e.touches[0].clientX - sx;
+    const cy = e.touches[0].clientY - sy;
+    if (Math.abs(cx) > 10 && Math.abs(cx) > Math.abs(cy)) {
+      moved = true;
+      dx = cx;
+      card.style.transform = `translateX(${dx}px) rotate(${dx * 0.04}deg)`;
+      stR.style.opacity = dx > 25 ? Math.min(1, dx / 95) : 0;
+      stL.style.opacity = dx < -25 ? Math.min(1, -dx / 95) : 0;
+    }
+  }, { passive: true });
+
+  card.addEventListener('touchend', () => {
+    if (!dragging) return;
+    dragging = false;
+    card.classList.remove('dragging');
+    if (dx > 85) {
+      card.style.transform = 'translateX(360px) rotate(14deg)';
+      setTimeout(() => fcRate(itemId, 'known'), 140);
+    } else if (dx < -85) {
+      card.style.transform = 'translateX(-360px) rotate(-14deg)';
+      setTimeout(() => fcRate(itemId, 'hard'), 140);
+    } else {
+      card.style.transform = '';
+      stL.style.opacity = 0; stR.style.opacity = 0;
+    }
+  });
+
+  // Single unified tap/click handler (avoids mobile touchend+click double-toggle)
+  card.addEventListener('click', () => {
+    if (moved) { moved = false; return; }
+    st.fcFlipped = !st.fcFlipped;
+    renderFlash();
+  });
+}
+
+function fcStep(d) {
+  const deck = filterList(st.fcCh, st.fcSt, '');
+  if (!deck.length) return;
+  st.fcIdx = (st.fcIdx + d + deck.length) % deck.length;
+  st.fcFlipped = false;
+  renderFlash();
+}
+function fcRate(id, kind) {
+  if (kind === 'known') { st.known[id] = true; delete st.hard[id]; }
+  else { st.hard[id] = true; delete st.known[id]; }
+  save();
+  st.fcFlipped = false;
+  const nextDeck = filterList(st.fcCh, st.fcSt, '');
+  if (kind === 'hard' && st.fcSt !== 'known') st.fcIdx = (st.fcIdx + 1) % Math.max(1, nextDeck.length);
+  else if (st.fcIdx >= nextDeck.length) st.fcIdx = 0;
+  renderFlash();
+}
+
+document.getElementById('fc-ch').onchange = e => { st.fcCh = e.target.value; st.fcIdx = 0; st.fcFlipped = false; renderFlash(); };
+document.getElementById('fc-st').onchange = e => { st.fcSt = e.target.value; st.fcIdx = 0; st.fcFlipped = false; renderFlash(); };
+document.getElementById('fc-dir').onclick = function() {
+  st.fcDir = st.fcDir === 'v' ? 'k' : 'v';
+  this.textContent = st.fcDir === 'v' ? '🔄 正背' : '🔄 反背';
+  st.fcFlipped = false;
+  renderFlash();
+};
+
+// ===== TAB 5: SMART MOBILE QUIZ =====
+function shuffle(a) {
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+}
+
+function makeQ(item) {
+  const canRev = !item.k.includes('·') && !item.k.includes('（') && item.k.length <= 20 && item.v.length <= 36;
+  const dir = (canRev && Math.random() < 0.35) ? 'k' : 'v';
+  const ans = dir === 'v' ? item.v : item.k;
+  const qText = dir === 'v' ? `${item.k}${item.rel}（ &nbsp;&nbsp;&nbsp; ）` : `（ &nbsp;&nbsp;&nbsp; ）${item.rel}${item.v}`;
+
+  const pool = [
+    ...shuffle(ITEMS.filter(x => x.id !== item.id && x.grp === item.grp)),
+    ...shuffle(ITEMS.filter(x => x.id !== item.id && x.ch === item.ch && x.grp !== item.grp)),
+    ...shuffle(ITEMS.filter(x => x.id !== item.id && x.ch !== item.ch && x.grp !== item.grp))
+  ];
+  const opts = [ans];
+  const seen = new Set([ans]);
+  for (const c of pool) {
+    if (opts.length >= 4) break;
+    const t = dir === 'v' ? c.v : c.k;
+    if (t && !seen.has(t)) { seen.add(t); opts.push(t); }
+  }
+  return { item, qText, ans, opts: shuffle(opts), chosen: null };
+}
+
+function startQuiz(mode) {
+  let pool = [];
+  if (mode === 'hot') pool = shuffle(ITEMS.filter(x => x.star || (x.grp && x.grp.startsWith('hat_')))).slice(0, 20);
+  else if (mode === 'all') pool = shuffle(ITEMS).slice(0, 20);
+  else if (mode === 'hard') {
+    pool = shuffle(ITEMS.filter(x => st.hard[x.id]));
+    if (!pool.length) { alert('还没有 🔥 易忘题目，先来一组高频易混专测吧！'); return; }
+  } else if (mode === 'retry' && st.quiz) {
+    pool = shuffle(st.quiz.wrongs);
+  } else if (mode.startsWith('ch:')) {
+    pool = shuffle(getChItems(mode.slice(3)));
+  }
+  st.quiz = { qs: pool.map(makeQ), i: 0, score: 0, wrongs: [], done: false };
+  renderQuiz();
+}
+
+function pickOpt(idx) {
+  const q = st.quiz.qs[st.quiz.i];
+  if (q.chosen !== null) return;
+  q.chosen = idx;
+  if (q.opts[idx] === q.ans) {
+    st.quiz.score++;
+  } else {
+    st.quiz.wrongs.push(q.item);
+    st.hard[q.item.id] = true;
+    delete st.known[q.item.id];
+    save();
+  }
+  renderQuiz();
+}
+
+function nextQ() {
+  if (st.quiz.i + 1 < st.quiz.qs.length) st.quiz.i++;
+  else st.quiz.done = true;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const root = document.getElementById('m-quiz-body');
+  const hdCount = Object.keys(st.hard).filter(k => st.hard[k]).length;
+
+  if (!st.quiz) {
+    root.innerHTML = `
+      <div style="margin-bottom:12px;">
+        <div style="font-size:18px;font-weight:900;">🧪 考前高仿真刷题</div>
+        <div style="font-size:13px;color:var(--text-muted);">专挑同款“帽子”做干扰项，答错自动收进 🔥 易忘</div>
+      </div>
+      <button class="quiz-menu-btn" style="border-color:var(--ok);" onclick="startQuiz('hot')">
+        <div><strong style="color:var(--ok);">⚔️ 高频易混“帽子”专测</strong><small>精选 20 道最爱挖坑的高频考点</small></div>
+        <span style="font-size:20px;">→</span>
+      </button>
+      <button class="quiz-menu-btn" style="border-color:var(--w3);" onclick="startQuiz('all')">
+        <div><strong style="color:var(--w3);">🎲 全书随机综合测</strong><small>从 204 条考点中随机抽取 20 题</small></div>
+        <span style="font-size:20px;">→</span>
+      </button>
+      <button class="quiz-menu-btn" style="border-color:var(--accent);" onclick="startQuiz('hard')">
+        <div><strong style="color:var(--accent);">🔥 专刷“容易忘”错题（${hdCount} 题）</strong><small>考前消灭所有易错盲区</small></div>
+        <span style="font-size:20px;">→</span>
+      </button>
+      <div class="m-card" style="margin-top:14px;">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:9px;">📚 单章专项突破：</div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;">
+          ${CHAPTERS.map(c => `<button class="pill" style="font-size:12.5px;padding:6px 11px;" onclick="startQuiz('ch:${c.id}')">${esc(c.short)}</button>`).join('')}
+        </div>
+      </div>`;
+    return;
+  }
+
+  if (st.quiz.done) {
+    const n = st.quiz.qs.length;
+    const pct = Math.round((st.quiz.score / n) * 100);
+    root.innerHTML = `
+      <div class="m-card" style="text-align:center;padding:22px 16px;">
+        <div style="font-size:44px;font-weight:900;color:${pct>=80?'var(--ok)':'var(--accent)'};">${pct}%</div>
+        <div style="font-size:16px;font-weight:800;margin-bottom:14px;">答对 ${st.quiz.score} / ${n} 题</div>
+        ${st.quiz.wrongs.length ? `<button class="next-big-btn" onclick="startQuiz('retry')">🔁 立刻重刷 ${st.quiz.wrongs.length} 道错题</button>` : ''}
+        <button class="big-thumb" style="width:100%;margin-top:10px;" onclick="st.quiz=null;renderQuiz()">返回选择新题组</button>
+      </div>
+      ${st.quiz.wrongs.length ? `
+        <div style="font-weight:800;color:var(--accent);margin:12px 0 8px;">❌ 本次错题（已自动标为🔥易忘）：</div>
+        ${st.quiz.wrongs.map((it, idx) => `
+          <div class="cloze-card is-hard">
+            <div style="font-size:14.5px;"><strong>${idx+1}. ${esc(it.k)}</strong>${esc(it.rel)}<strong style="color:var(--accent)">${esc(it.v)}</strong></div>
+          </div>`).join('')}` : ''}`;
+    return;
+  }
+
+  const q = st.quiz.qs[st.quiz.i];
+  const ch = getC(q.item.ch), w = getW(ch.wing);
+  const L = ['A', 'B', 'C', 'D'];
+  root.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;color:var(--text-muted);">
+      <span>第 <strong>${st.quiz.i + 1}</strong> / ${st.quiz.qs.length} 题 · 对 ${st.quiz.score}</span>
+      <button class="pill" style="padding:4px 10px;font-size:12px;" onclick="st.quiz=null;renderQuiz()">退出</button>
+    </div>
+    <div class="m-card">
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <span class="tag" style="background:${w.bg};color:${w.color};">${esc(ch.short)}</span>
+        ${q.item.hat ? `<span class="tag"># ${esc(q.item.hat)}</span>` : ''}
+      </div>
+      <div style="font-size:17px;font-weight:800;line-height:1.55;margin-bottom:16px;">${q.qText}</div>
+      ${q.opts.map((o, idx) => {
+        let cls = '';
+        if (q.chosen !== null) {
+          if (o === q.ans) cls = 'correct';
+          else if (idx === q.chosen) cls = 'wrong';
+        }
+        return `<button class="quiz-opt-m ${cls}" ${q.chosen!==null?'disabled':''} onclick="pickOpt(${idx})"><strong>${L[idx]}.</strong> ${esc(o)}</button>`;
+      }).join('')}
+      ${q.chosen !== null ? `
+        <div class="step-row" style="margin-top:8px;">
+          <div style="font-weight:800;margin-bottom:4px;color:${q.opts[q.chosen]===q.ans?'var(--ok)':'var(--accent)'};">
+            ${q.opts[q.chosen]===q.ans ? '✅ 回答正确！' : '❌ 答错了（已加入 🔥 易忘）'}
+          </div>
+          <div>${esc(q.item.k)}${esc(q.item.rel)}<strong style="color:var(--accent)">${esc(q.item.v)}</strong></div>
+        </div>
+        <button class="next-big-btn" onclick="nextQ()">${st.quiz.i + 1 < st.quiz.qs.length ? '下一题 →' : '查看成绩单 →'}</button>
+      ` : ''}
+    </div>`;
+}
+
+// ===== QUICK 10-MIN CHEAT SHEET DRAWER =====
+function openCheat() {
+  document.getElementById('cheat-body').innerHTML = `
+    <div class="m-trap" style="margin-bottom:12px;">
+      <strong>🚨 考前 30 秒必看 5 大雷区：</strong><br>
+      ① <strong>唯一特例</strong>：对内出发点落脚点全是人民/民生，唯独【对外工作=维护国家主权、安全、发展利益】<br>
+      ② <strong>时间陷阱</strong>：十一届三中全会开【新时期】，十八大开【新时代】，十九大【正式提出】新时代说法<br>
+      ③ <strong>4组区别于</strong>：中国式现代化区别西方=共同富裕；党区别他党=人民立场+勇于自我革命；区别他国民族=中华优秀传统文化；中国哲社=马克思主义指导<br>
+      ④ <strong>原稿两大标黄</strong>：开放=中国式现代化鲜明标识；中华优秀传统文化=区别于其他国家和民族根本特征<br>
+      ⑤ <strong>通杀律</strong>：根本保证/最本质特征/最大优势➔优先选【党的领导】（唯政治安全=维护人民安全和国家利益根本保证）
+    </div>
+    <div style="font-weight:800;font-size:15px;margin-bottom:8px;">🎵 9 大成套口诀极速过一遍</div>
+    ${MNEMONICS.map(mn => `<div class="step-row"><strong>${esc(mn.title.split('（')[0])}：</strong>${mn.chant}</div>`).join('')}
+    <div style="font-weight:800;font-size:15px;margin:14px 0 8px;">📋 全书 17 章极简清单</div>
+    ${CHAPTERS.map(ch => {
+      const w = getW(ch.wing);
+      return `<div class="m-card" style="padding:10px 12px;margin-bottom:9px;">
+        <div style="font-weight:800;color:${w.color};font-size:14px;margin-bottom:6px;">${ch.key?'★ ':''}${esc(ch.short)}</div>
+        ${getChItems(ch.id).map(it => `<div style="font-size:13px;padding:3px 0;border-bottom:1px dotted var(--border);"><b>${esc(it.k)}</b>${esc(it.rel)}<span style="color:var(--accent);font-weight:700;">${esc(it.v)}</span></div>`).join('')}
+      </div>`;
+    }).join('')}`;
+  document.getElementById('cheat-mask').classList.add('open');
+}
+function closeCheat() { document.getElementById('cheat-mask').classList.remove('open'); }
+document.getElementById('cheat-mask').addEventListener('click', e => {
+  if (e.target.id === 'cheat-mask') closeCheat();
+});
+
+// Top Header Buttons
+document.getElementById('btn-cheat').onclick = openCheat;
+document.getElementById('btn-guide').onclick = () => document.getElementById('guide-modal').classList.add('open');
+document.getElementById('guide-modal').addEventListener('click', e => {
+  if (e.target.id === 'guide-modal') e.target.classList.remove('open');
+});
+document.getElementById('btn-dark').onclick = () => {
+  st.theme = st.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', st.theme);
+  document.getElementById('btn-dark').textContent = st.theme === 'dark' ? '☀️' : '🌙';
+  save();
+  if (st.tab === 'map' && st.mapSub === 'radial') renderRadial();
+};
+
+// ===== BOOT =====
+load();
+fillChapterSelect(document.getElementById('f-ch'));
+fillChapterSelect(document.getElementById('fc-ch'));
+initTouchRadial();
+updateHeaderStats();
+renderRadial();
+renderWingStrip();
+updateFab();
+</script>
+</body>
+</html>
